@@ -720,6 +720,11 @@
     .gi-star::before { content: '✦'; }
     .profile-seal-estrella-polar { animation: seal-glint 3s ease-in-out infinite; }
     .profile-cosmetic-preview { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 2.6rem; flex: none; border: 1px solid var(--line); color: var(--gold); background: var(--cell); font-size: 1.35rem; }
+    .profile-cosmetic-preview.has-image .gi { display: none; }
+    .profile-plate-custom, .profile-cosmetic-preview.has-image { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .profile-plate-custom-animated, .profile-cosmetic-preview.has-image.animated { background-image: linear-gradient(135deg, #263D52, #758AA3) !important; }
+    }
     .profile-cosmetic-plate { width: 4rem; height: 2.7rem; border-color: rgba(111, 143, 191, 0.7); background:
       radial-gradient(1.5px 1.5px at 18px 22px, rgba(243, 222, 154, 0.9) 50%, transparent 60%),
       radial-gradient(1px 1px at 74px 13px, rgba(176, 211, 255, 0.85) 50%, transparent 60%),
@@ -1667,6 +1672,8 @@
     let framesReady = false;  // true cuando la base de datos ya guarda marcos
     let userProfileCosmetics = [];
     let profileCosmeticsReady = false;
+    let customProfileCosmetics = [];
+    let customProfileCosmeticIds = new Set();
     let SEASONS = [];         // temporadas (se recalculan en refreshGuild)
     let dmSeasonDraft = null; // temporadas en edición
     let grimView = (() => { try { return localStorage.getItem('lexium-grim-view') === 'guild' ? 'guild' : 'mine'; } catch (e) { return 'mine'; } })();
@@ -3266,7 +3273,7 @@
       if (!p || !s) { panel.innerHTML = ''; return; }
       const who = rankLine(s, true);
       panel.innerHTML = bannerHtml() + `
-        <div onclick="switchTab('character')" title="Ver tu personaje" class="frame rank-card ${profilePlateClass(p.id)} cursor-pointer bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border px-4 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div onclick="switchTab('character')" title="Ver tu personaje" class="frame rank-card ${profilePlateClass(p.id)} cursor-pointer bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border px-4 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center gap-x-5 gap-y-3" ${profilePlateStyle(p.id)}>
           <div class="shrink-0">${portrait(p, s)}</div>
           <div class="flex-1 min-w-[12rem]">
             <p class="word-title text-2xl sm:text-3xl text-paper-accent dark:text-night-accent truncate">${esc(p.display_name)}</p>
@@ -3692,7 +3699,7 @@
       { id: 'companion', name: 'Compañero', icon: 'raven' },
       { id: 'seal', name: 'Sello de epíteto', icon: 'laurel-crown' }
     ];
-    const PROFILE_COSMETICS = {
+    const BUILT_IN_PROFILE_COSMETICS = {
       'noche-estrellada': { slot: 'plate', name: 'Noche estrellada', icon: 'star', description: 'Un cielo invernal en tinta azul y oro, detrás de tu ficha.' },
       'vigilia-astral': { slot: 'plate', name: 'Vigilia astral', icon: 'star', description: 'Un cielo nocturno animado para envolver tu ficha.', type: 'animated', price: 3000 },
       'ventisca-eterna': { slot: 'plate', name: 'Ventisca eterna', icon: 'snowflake-2', description: 'Nieve que cae sobre un bosque bajo la luna.', type: 'animated', price: 3000 },
@@ -3704,6 +3711,37 @@
       'cuervo-solsticio': { slot: 'companion', name: 'Cuervo del solsticio', icon: 'raven', description: 'Un cuervo diminuto que orbita tu retrato.' },
       'estrella-polar': { slot: 'seal', name: 'Sello de la estrella polar', icon: 'star', description: 'Una estrella polar grabada junto a tu epíteto.' }
     };
+    let PROFILE_COSMETICS = { ...BUILT_IN_PROFILE_COSMETICS };
+    function safeProfileCosmeticImage(url) {
+      const value = str(url);
+      if (!value || value.length > 2048) return '';
+      try {
+        const parsed = new URL(value);
+        return parsed.protocol === 'https:' && !parsed.username && !parsed.password ? parsed.href : '';
+      } catch (e) { return ''; }
+    }
+    function normalizeProfileCosmeticCatalog(value) {
+      if (!Array.isArray(value)) return [];
+      const seen = new Set(Object.keys(BUILT_IN_PROFILE_COSMETICS));
+      return value.slice(0, 100).flatMap(row => {
+        if (!row || typeof row !== 'object') return [];
+        const id = str(row.id), name = str(row.name), image_url = safeProfileCosmeticImage(row.image_url);
+        const price = Number(row.price);
+        if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(id) || seen.has(id) || !name || name.length > 60 || !image_url ||
+          !Number.isInteger(price) || price < 1 || price > 1000000) return [];
+        seen.add(id);
+        return [{
+          id, slot: 'plate', name, icon: 'book-cover', description: str(row.description).slice(0, 180),
+          type: row.type === 'animated' ? 'animated' : 'static', price, for_sale: row.for_sale !== false, image_url
+        }];
+      });
+    }
+    function applyProfileCosmeticCatalog(value) {
+      customProfileCosmetics = normalizeProfileCosmeticCatalog(value);
+      customProfileCosmeticIds = new Set(customProfileCosmetics.map(item => item.id));
+      PROFILE_COSMETICS = { ...BUILT_IN_PROFILE_COSMETICS };
+      customProfileCosmetics.forEach(item => { PROFILE_COSMETICS[item.id] = item; });
+    }
     const profileCosmeticById = (slot, id) => {
       const cosmetic = PROFILE_COSMETICS[id];
       return cosmetic && cosmetic.slot === slot ? cosmetic : null;
@@ -3720,12 +3758,24 @@
     }
     function profilePlateClass(userId) {
       const id = equippedProfileCosmetic(userId, 'plate');
-      return id ? `profile-plate profile-plate-${id}` : '';
+      if (!id) return '';
+      const cosmetic = profileCosmeticById('plate', id);
+      return customProfileCosmeticIds.has(id)
+        ? `profile-plate profile-plate-custom${cosmetic.type === 'animated' ? ' profile-plate-custom-animated' : ''}`
+        : `profile-plate profile-plate-${id}`;
+    }
+    function profilePlateStyle(userId) {
+      const id = equippedProfileCosmetic(userId, 'plate'), cosmetic = profileCosmeticById('plate', id);
+      const image = customProfileCosmeticIds.has(id) && cosmetic ? safeProfileCosmeticImage(cosmetic.image_url) : '';
+      return image ? `style="background-image:linear-gradient(180deg,rgba(8,12,20,.48),rgba(8,12,20,.72)),url(&quot;${esc(image)}&quot;)"` : '';
     }
     function profileCosmeticPreview(slot, id) {
       const cosmetic = profileCosmeticById(slot, id);
       if (!cosmetic) return '';
-      return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}" aria-hidden="true"><i class="gi gi-${cosmetic.icon}"></i></span>`;
+      const image = customProfileCosmeticIds.has(id) ? safeProfileCosmeticImage(cosmetic.image_url) : '';
+      const imageClass = image ? ` has-image${cosmetic.type === 'animated' ? ' animated' : ''}` : '';
+      const imageStyle = image ? ` style="background-image:linear-gradient(180deg,rgba(8,12,20,.3),rgba(8,12,20,.55)),url(&quot;${esc(image)}&quot;)"` : '';
+      return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}${imageClass}"${imageStyle} aria-hidden="true"><i class="gi gi-${cosmetic.icon}"></i></span>`;
     }
     function profileEpithetMarkup(userId, className = 'quote text-sm') {
       const epithet = equippedEpithet(userId), sealId = equippedProfileCosmetic(userId, 'seal');
@@ -3736,7 +3786,7 @@
     function profileCosmeticUnlockText(slot, id) {
       const cosmetic = profileCosmeticById(slot, id);
       const ways = [];
-      if (cosmetic && cosmetic.price) ways.push(`Tienda · ${cosmetic.price.toLocaleString('es')} de oro`);
+      if (cosmetic && cosmetic.price && cosmetic.for_sale !== false) ways.push(`Tienda · ${cosmetic.price.toLocaleString('es')} de oro`);
       for (const season of SEASONS) {
         const day = adventDays(season).find(d => d.reward.type === 'cosmetic' && d.reward.slot === slot && d.reward.id === id);
         if (day) ways.push(`Adviento · día ${day.n}`);
@@ -3867,7 +3917,7 @@
       showToast(id ? `Llevas «${profileCosmeticById(slot, id).name}»` : `Has quitado el ${PROFILE_COSMETIC_SLOTS.find(s => s.id === slot).name.toLowerCase()}`);
     }
     function cosmeticShopBlock(me, section) {
-      const backgrounds = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === 'plate' && item.price);
+      const backgrounds = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === 'plate' && item.price && item.for_sale !== false);
       const ownedBackgrounds = profileCosmeticsReady ? new Set(profileCosmeticsOwned(currentUser.id, 'plate').map(item => item.id)) : new Set();
       const currentBackground = equippedProfileCosmetic(currentUser.id, 'plate');
       const backgroundProducts = backgrounds.map(([id, item]) => {
@@ -3938,7 +3988,7 @@
     async function buyProfileCosmetic(id) {
       const item = profileCosmeticById('plate', id);
       const me = currentUser ? guild[currentUser.id] : null;
-      if (!economyGuard() || !profileCosmeticsReady || !item || !item.price || !me) return;
+      if (!economyGuard() || !profileCosmeticsReady || !item || !item.price || item.for_sale === false || !me) return;
       if (cosmeticPurchases.has(id)) return;
       if (profileCosmeticsOwned(currentUser.id, 'plate').some(c => c.id === id)) { showToast('Ya tienes este fondo'); return; }
       const price = item.price;
@@ -4790,7 +4840,7 @@
       const perks = classPerks(p.id, s.cls).map(x => x.name);
       const row = (k, v) => `<div class="stat-row"><dt>${k}</dt><dd>${v}</dd></div>`;
       const hero = `
-        <div class="${box} ${profilePlateClass(p.id)}">
+        <div class="${box} ${profilePlateClass(p.id)}" ${profilePlateStyle(p.id)}>
           <div class="char-head char-head-e"><span class="word-title char-name">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'char-epi profile-epithet-line')}</div>
           <div class="sheet-level mt-2"><span>Nivel ${s.level}</span><span class="xp-bar"><span style="width:${s.progress}%"></span></span><span class="opacity-70">XP</span></div>
           <p class="text-xs text-paper-muted dark:text-night-muted mt-1 text-center">${xpLine(s)}</p>
@@ -4847,7 +4897,7 @@
         const tones = Object.entries(s.byTone).sort((a, b) => b[1] - a[1]).slice(0, 6);
         const earned = s.achievements.filter(Boolean).length;
         return `
-        <div class="frame member-card ${profilePlateClass(p.id)} flex flex-col bg-paper-card dark:bg-night-card border ${me ? 'border-paper-accent/60 dark:border-night-accent/50' : 'border-paper-border dark:border-night-border'} p-3 sm:p-5">
+        <div class="frame member-card ${profilePlateClass(p.id)} flex flex-col bg-paper-card dark:bg-night-card border ${me ? 'border-paper-accent/60 dark:border-night-accent/50' : 'border-paper-border dark:border-night-border'} p-3 sm:p-5" ${profilePlateStyle(p.id)}>
           <div class="text-center flex-1">
             ${portrait(p, s)}
             <p class="word-title text-2xl sm:text-3xl text-paper-accent dark:text-night-accent leading-tight break-words">${esc(p.display_name)}</p>
@@ -7639,7 +7689,7 @@
       configRows[key] = value;
       dmLog('Cambió ' + (CONFIG_LABELS[key] || key), key, before);
     }
-    const CONFIG_LABELS = { seasons: 'las temporadas', mission: 'la misión secundaria', collections: 'las colecciones', sets: 'los conjuntos', epithets: 'los epítetos', levels: 'los niveles', notice: 'el aviso al gremio', events: 'los eventos', rules: 'las reglas', classes: 'las clases y habilidades', titles: 'los títulos', achievements: 'los logros', featured: 'el objeto de la semana' };
+    const CONFIG_LABELS = { seasons: 'las temporadas', mission: 'la misión secundaria', collections: 'las colecciones', sets: 'los conjuntos', epithets: 'los epítetos', levels: 'los niveles', notice: 'el aviso al gremio', events: 'los eventos', rules: 'las reglas', classes: 'las clases y habilidades', titles: 'los títulos', achievements: 'los logros', featured: 'el objeto de la semana', profile_cosmetic_catalog: 'la tienda de fondos' };
 
     // Apunta una acción del máster. Si fue un cambio de configuración guarda lo que había, para poder deshacerlo.
     async function dmLog(action, key = null, before = null) {
@@ -7655,6 +7705,7 @@
       applyTitles(configRows.titles);
       applyAchievements(configRows.achievements);
       featured = configRows.featured && typeof configRows.featured === 'object' ? configRows.featured : { mode: 'off' };
+      applyProfileCosmeticCatalog(configRows.profile_cosmetic_catalog);
       applyEvents(configRows.events);
       applyLevels(configRows.levels);
       applyEpithets(configRows.epithets);
@@ -7766,6 +7817,8 @@
           </ul>
           <div class="flex justify-end mt-3"><button onclick="saveShop()" class="${DM_GOLD}">Guardar tienda</button></div>
 
+          ${dmProfileCosmeticCatalogBlock()}
+
           <div class="rule mt-6"><span class="quote text-xs">Objeto de la semana</span></div>
           <p class="text-xs text-paper-muted dark:text-night-muted mt-3">${f ? 'Esta semana: «' + esc(f.item.name) + '» por ' + f.price + ' de oro.' : 'Ahora mismo no hay ninguno.'} Cada persona puede comprarlo una vez. En automático cambia solo cada lunes; a mano vale para la semana en curso.</p>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-3">
@@ -7780,6 +7833,87 @@
           </div>
           <div class="flex justify-end mt-3"><button onclick="saveFeatured()" class="${DM_GOLD}">Guardar objeto de la semana</button></div>
         </div>`;
+    }
+
+    function dmProfileCosmeticCatalogBlock() {
+      return `
+        <div class="rule mt-6"><span class="quote text-xs">Fondos de perfil</span></div>
+        <p class="text-xs text-paper-muted dark:text-night-muted mt-3">Añade fondos a la tienda. Puedes subir PNG, JPG, GIF o WebP (máx. 2 MB) o pegar una URL HTTPS. El GIF conserva la animación.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div><label for="dmCosmeticName" class="text-xs">Nombre</label><input id="dmCosmeticName" maxlength="60" class="${DM_FIELD}" placeholder="Aurora boreal" /></div>
+          <div><label for="dmCosmeticDescription" class="text-xs">Descripción</label><input id="dmCosmeticDescription" maxlength="180" class="${DM_FIELD}" placeholder="Luces danzando sobre las montañas." /></div>
+          <div><label for="dmCosmeticType" class="text-xs">Tipo de fondo</label>
+            <select id="dmCosmeticType" class="${DM_FIELD}" onchange="document.getElementById('dmCosmeticPrice').value=this.value==='animated'?3000:2000"><option value="static">Estático · 2.000 de oro</option><option value="animated">Animado · 3.000 de oro</option></select></div>
+          <div><label for="dmCosmeticPrice" class="text-xs">Precio en oro</label><input type="number" id="dmCosmeticPrice" min="1" max="1000000" step="100" value="2000" class="${DM_FIELD}" /></div>
+          <div><label for="dmCosmeticFile" class="text-xs">Subir imagen</label><input type="file" id="dmCosmeticFile" accept="image/png,image/jpeg,image/gif,image/webp" class="${DM_FIELD}" /></div>
+          <div><label for="dmCosmeticUrl" class="text-xs">O pegar URL</label><input type="url" id="dmCosmeticUrl" maxlength="2048" placeholder="https://…" class="${DM_FIELD}" /></div>
+        </div>
+        <div class="flex justify-end mt-3"><button onclick="addProfileCosmeticToShop()" class="${DM_GOLD}">Añadir fondo a la tienda</button></div>
+        ${customProfileCosmetics.length ? `
+          <p class="text-xs text-paper-muted dark:text-night-muted mt-5">Fondos añadidos</p>
+          <ul class="mt-2 divide-y divide-paper-border/60 dark:divide-night-border/60">
+            ${customProfileCosmetics.map(item => `<li class="flex flex-wrap items-center gap-3 py-2">
+              ${profileCosmeticPreview('plate', item.id)}
+              <span class="flex-1 min-w-[8rem] text-sm">${esc(item.name)} <span class="block text-xs text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span></span>
+              <label class="flex items-center gap-1.5 text-xs"><input type="checkbox" id="profile-cosmetic-sale-${esc(item.id)}"${item.for_sale ? ' checked' : ''} /> En tienda</label>
+              <label class="flex items-center gap-1 text-xs">Oro <input type="number" id="profile-cosmetic-price-${esc(item.id)}" min="1" max="1000000" step="100" value="${item.price}" class="w-24 px-2 py-1 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm text-right" /></label>
+            </li>`).join('')}
+          </ul>
+          <div class="flex justify-end mt-3"><button onclick="saveProfileCosmeticCatalog()" class="${DM_GOLD}">Guardar cambios de fondos</button></div>` : ''}
+      `;
+    }
+
+    async function addProfileCosmeticToShop() {
+      if (!configGuard()) return;
+      const name = str(document.getElementById('dmCosmeticName').value).slice(0, 60);
+      const description = str(document.getElementById('dmCosmeticDescription').value).slice(0, 180);
+      const type = document.getElementById('dmCosmeticType').value === 'animated' ? 'animated' : 'static';
+      const price = Number(document.getElementById('dmCosmeticPrice').value);
+      const file = document.getElementById('dmCosmeticFile').files?.[0];
+      const imageInput = str(document.getElementById('dmCosmeticUrl').value);
+      if (customProfileCosmetics.length >= 100) { showToast('El catálogo admite hasta 100 fondos añadidos'); return; }
+      if (!name) { showToast('Ponle un nombre al fondo'); return; }
+      if (!Number.isInteger(price) || price < 1 || price > 1000000) { showToast('El precio debe estar entre 1 y 1.000.000 de oro'); return; }
+      const stem = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50).replace(/-+$/g, '');
+      if (!stem) { showToast('El nombre necesita alguna letra o número'); return; }
+      let id = 'tienda-' + stem, suffix = 2;
+      while (PROFILE_COSMETICS[id]) {
+        const suffixText = String(suffix++);
+        id = `tienda-${stem.slice(0, 52 - suffixText.length)}-${suffixText}`;
+      }
+      let image_url = '';
+      if (file) {
+        try { image_url = await uploadImage(file, 'profile-backgrounds', 1800); }
+        catch (e) { showToast(e.message); return; }
+      } else image_url = safeProfileCosmeticImage(imageInput);
+      if (!image_url) { showToast(file || !imageInput ? 'Sube una imagen o pega una URL HTTPS válida' : 'La URL debe usar HTTPS'); return; }
+      const next = [...customProfileCosmetics, { id, name, description, type, price, for_sale: true, image_url }];
+      try {
+        await saveConfig('profile_cosmetic_catalog', next);
+        applyProfileCosmeticCatalog(next);
+        renderGlossary();
+        renderDM();
+        showToast(`«${name}» ya está en la tienda`);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function saveProfileCosmeticCatalog() {
+      if (!configGuard()) return;
+      const next = [];
+      for (const item of customProfileCosmetics) {
+        const priceInput = document.getElementById('profile-cosmetic-price-' + item.id);
+        const saleInput = document.getElementById('profile-cosmetic-sale-' + item.id);
+        const price = Number(priceInput?.value);
+        if (!Number.isInteger(price) || price < 1 || price > 1000000) { showToast(`Revisa el precio de «${item.name}»`); return; }
+        next.push({ id: item.id, name: item.name, description: item.description, type: item.type, price, for_sale: Boolean(saleInput?.checked), image_url: item.image_url });
+      }
+      try {
+        await saveConfig('profile_cosmetic_catalog', next);
+        applyProfileCosmeticCatalog(next);
+        renderGlossary();
+        renderDM();
+        showToast('Tienda de fondos guardada');
+      } catch (e) { showToast(e.message); }
     }
 
     async function saveShop() {
