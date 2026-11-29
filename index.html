@@ -1651,6 +1651,7 @@
     let allowedEmails = [];   // emails invitados (solo los ve el máster)
     const dmOpen = new Set(); // desplegables abiertos en el panel de máster
     let dmTab = 'mazmorra';   // pestaña abierta del panel de máster
+    let dmObjectsTab = 'tienda';
     let dmAchDraft = null;    // logros en edición, antes de guardar
     let dmEvDraft = null;     // eventos en edición, antes de guardar
     let GAME_EVENTS = [];     // eventos temporales en vigor o programados
@@ -3737,9 +3738,22 @@
       });
     }
     function applyProfileCosmeticCatalog(value) {
-      customProfileCosmetics = normalizeProfileCosmeticCatalog(value);
+      const rows = Array.isArray(value) ? value : [];
+      const builtIns = { ...BUILT_IN_PROFILE_COSMETICS };
+      rows.forEach(row => {
+        const id = row && str(row.id), item = builtIns[id];
+        if (!item || item.slot !== 'plate' || !item.price) return;
+        const price = Number(row.price);
+        if (Number.isInteger(price) && price >= 1 && price <= 1000000) {
+          builtIns[id] = { ...item, price, for_sale: row.for_sale !== false };
+        }
+      });
+      customProfileCosmetics = normalizeProfileCosmeticCatalog(rows.filter(row => row && !BUILT_IN_PROFILE_COSMETICS[str(row.id)]));
       customProfileCosmeticIds = new Set(customProfileCosmetics.map(item => item.id));
-      PROFILE_COSMETICS = { ...BUILT_IN_PROFILE_COSMETICS };
+      PROFILE_COSMETICS = builtIns;
+      Object.entries(PROFILE_COSMETICS).forEach(([id, item]) => {
+        if (item.slot === 'plate' && item.price && item.for_sale == null) PROFILE_COSMETICS[id] = { ...item, for_sale: true };
+      });
       customProfileCosmetics.forEach(item => { PROFILE_COSMETICS[item.id] = item; });
     }
     const profileCosmeticById = (slot, id) => {
@@ -6978,6 +6992,26 @@
       applyGameContent(contentReady ? bRes.data : [], contentReady ? iRes.data : []);
     }
 
+    function dmObjectsBlock() {
+      const sections = {
+        tienda: ['Tienda', dmShopBlock],
+        objetos: ['Objetos', dmItemsBlock],
+        botin: ['Botín', dmLootBlock],
+        conjuntos: ['Conjuntos', dmSetsBlock],
+        colecciones: ['Colecciones', dmCollectionsBlock],
+        regalos: ['Regalos', dmGiftBlock]
+      };
+      if (!sections[dmObjectsTab]) dmObjectsTab = 'tienda';
+      return `<div class="space-y-4">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Objetos y tienda">
+          ${Object.entries(sections).map(([id, [label]]) => `<button role="tab" aria-selected="${id === dmObjectsTab}" onclick="setDmObjectsTab('${id}')" class="px-3.5 py-2 rounded-xl text-xs border ${id === dmObjectsTab ? 'border-paper-accent dark:border-night-accent text-paper-accent dark:text-night-accent' : 'border-paper-border dark:border-night-border'}">${label}</button>`).join('')}
+        </div>
+        ${sections[dmObjectsTab][1]()}
+      </div>`;
+    }
+
+    function setDmObjectsTab(tab) { dmObjectsTab = tab; renderDM(); }
+
     function renderDM() {
       const panel = document.getElementById('dmPanel');
       if (!isDM()) { panel.innerHTML = ''; return; }
@@ -7011,7 +7045,7 @@
         </div>`;
       const sections = {
         mazmorra: ['Mazmorra', () => monsters()],
-        objetos: ['Objetos y tienda', () => dmShopBlock() + dmItemsBlock() + dmLootBlock() + dmSetsBlock() + dmCollectionsBlock() + dmGiftBlock()],
+        objetos: ['Objetos y tienda', () => dmObjectsBlock()],
         jugadoras: ['Jugadoras', () => dmNoticeBlock() + dmPlayersBlock() + dmGuildBlock()],
         reglas: ['Reglas', () => dmMissionBlock() + dmLevelsBlock() + dmEventsBlock() + dmRulesBlock()],
         clases: ['Clases', () => dmClassesBlock() + dmTitlesBlock()],
@@ -7836,6 +7870,7 @@
     }
 
     function dmProfileCosmeticCatalogBlock() {
+      const backgrounds = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === 'plate' && item.price);
       return `
         <div class="rule mt-6"><span class="quote text-xs">Fondos de perfil</span></div>
         <p class="text-xs text-paper-muted dark:text-night-muted mt-3">Añade fondos a la tienda. Puedes subir PNG, JPG, GIF o WebP (máx. 2 MB) o pegar una URL HTTPS. El GIF conserva la animación.</p>
@@ -7849,18 +7884,36 @@
           <div><label for="dmCosmeticUrl" class="text-xs">O pegar URL</label><input type="url" id="dmCosmeticUrl" maxlength="2048" placeholder="https://…" class="${DM_FIELD}" /></div>
         </div>
         <div class="flex justify-end mt-3"><button onclick="addProfileCosmeticToShop()" class="${DM_GOLD}">Añadir fondo a la tienda</button></div>
-        ${customProfileCosmetics.length ? `
-          <p class="text-xs text-paper-muted dark:text-night-muted mt-5">Fondos añadidos</p>
+        ${backgrounds.length ? `
+          <p class="text-xs text-paper-muted dark:text-night-muted mt-5">Fondos en tienda</p>
           <ul class="mt-2 divide-y divide-paper-border/60 dark:divide-night-border/60">
-            ${customProfileCosmetics.map(item => `<li class="flex flex-wrap items-center gap-3 py-2">
-              ${profileCosmeticPreview('plate', item.id)}
+            ${backgrounds.map(([id, item]) => `<li class="flex flex-wrap items-center gap-3 py-2">
+              ${profileCosmeticPreview('plate', id)}
               <span class="flex-1 min-w-[8rem] text-sm">${esc(item.name)} <span class="block text-xs text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span></span>
-              <label class="flex items-center gap-1.5 text-xs"><input type="checkbox" id="profile-cosmetic-sale-${esc(item.id)}"${item.for_sale ? ' checked' : ''} /> En tienda</label>
-              <label class="flex items-center gap-1 text-xs">Oro <input type="number" id="profile-cosmetic-price-${esc(item.id)}" min="1" max="1000000" step="100" value="${item.price}" class="w-24 px-2 py-1 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm text-right" /></label>
+              <label class="flex items-center gap-1.5 text-xs"><input type="checkbox" id="profile-cosmetic-sale-${esc(id)}"${item.for_sale !== false ? ' checked' : ''} /> En tienda</label>
+              <label class="flex items-center gap-1 text-xs">Oro <input type="number" id="profile-cosmetic-price-${esc(id)}" min="1" max="1000000" step="100" value="${item.price}" class="w-24 px-2 py-1 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm text-right" /></label>
             </li>`).join('')}
           </ul>
           <div class="flex justify-end mt-3"><button onclick="saveProfileCosmeticCatalog()" class="${DM_GOLD}">Guardar cambios de fondos</button></div>` : ''}
       `;
+    }
+
+    function readProfileCosmeticCatalogEdits() {
+      const catalog = [];
+      for (const [id, item] of Object.entries(PROFILE_COSMETICS).filter(([, cosmetic]) => cosmetic.slot === 'plate' && cosmetic.price)) {
+        const priceInput = document.getElementById('profile-cosmetic-price-' + id);
+        const saleInput = document.getElementById('profile-cosmetic-sale-' + id);
+        const price = Number(priceInput && priceInput.value);
+        if (!priceInput || !saleInput || !Number.isInteger(price) || price < 1 || price > 1000000) {
+          throw new Error(`Revisa el precio de «${item.name}»`);
+        }
+        const entry = { id, price, for_sale: Boolean(saleInput.checked) };
+        if (customProfileCosmeticIds.has(id)) Object.assign(entry, {
+          name: item.name, description: item.description, type: item.type, image_url: item.image_url
+        });
+        catalog.push(entry);
+      }
+      return catalog;
     }
 
     async function addProfileCosmeticToShop() {
@@ -7887,7 +7940,9 @@
         catch (e) { showToast(e.message); return; }
       } else image_url = safeProfileCosmeticImage(imageInput);
       if (!image_url) { showToast(file || !imageInput ? 'Sube una imagen o pega una URL HTTPS válida' : 'La URL debe usar HTTPS'); return; }
-      const next = [...customProfileCosmetics, { id, name, description, type, price, for_sale: true, image_url }];
+      let next;
+      try { next = [...readProfileCosmeticCatalogEdits(), { id, name, description, type, price, for_sale: true, image_url }]; }
+      catch (e) { showToast(e.message); return; }
       try {
         await saveConfig('profile_cosmetic_catalog', next);
         applyProfileCosmeticCatalog(next);
@@ -7899,14 +7954,9 @@
 
     async function saveProfileCosmeticCatalog() {
       if (!configGuard()) return;
-      const next = [];
-      for (const item of customProfileCosmetics) {
-        const priceInput = document.getElementById('profile-cosmetic-price-' + item.id);
-        const saleInput = document.getElementById('profile-cosmetic-sale-' + item.id);
-        const price = Number(priceInput?.value);
-        if (!Number.isInteger(price) || price < 1 || price > 1000000) { showToast(`Revisa el precio de «${item.name}»`); return; }
-        next.push({ id: item.id, name: item.name, description: item.description, type: item.type, price, for_sale: Boolean(saleInput?.checked), image_url: item.image_url });
-      }
+      let next;
+      try { next = readProfileCosmeticCatalogEdits(); }
+      catch (e) { showToast(e.message); return; }
       try {
         await saveConfig('profile_cosmetic_catalog', next);
         applyProfileCosmeticCatalog(next);
