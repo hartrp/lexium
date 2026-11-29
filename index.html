@@ -696,6 +696,18 @@
       radial-gradient(1px 1px at 74px 63px, rgba(176, 211, 255, 0.85) 50%, transparent 60%),
       radial-gradient(1px 1px at 48px 98px, rgba(243, 222, 154, 0.75) 50%, transparent 60%),
       linear-gradient(135deg, rgba(28, 48, 79, 0.62), rgba(91, 83, 117, 0.3)); }
+    .profile-plate-vigilia-astral, .profile-cosmetic-vigilia-astral { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.48), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/starry-night.gif') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .profile-plate-ventisca-eterna, .profile-cosmetic-ventisca-eterna { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.5), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/snow.gif') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .profile-plate-profeta-estelar, .profile-cosmetic-profeta-estelar { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.48), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/prophet.jpg') !important; background-size: cover !important; background-position: center 35% !important; background-repeat: no-repeat !important; }
+    .profile-plate-caballero-carmesi, .profile-cosmetic-caballero-carmesi { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.48), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/red-knight.jpg') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .profile-plate-krampus-invierno, .profile-cosmetic-krampus-invierno { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.48), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/krampus.jpg') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .profile-plate-picos-nevados, .profile-cosmetic-picos-nevados { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.48), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/picos-nevados.jpg') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .profile-plate-nadjul-villamor, .profile-cosmetic-nadjul-villamor { background-image: linear-gradient(180deg, rgba(8, 12, 20, 0.48), rgba(8, 12, 20, 0.72)), url('assets/profile-backgrounds/nadjul-villamor.jpg') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .profile-cosmetic-vigilia-astral .gi, .profile-cosmetic-ventisca-eterna .gi, .profile-cosmetic-profeta-estelar .gi, .profile-cosmetic-caballero-carmesi .gi, .profile-cosmetic-krampus-invierno .gi, .profile-cosmetic-picos-nevados .gi, .profile-cosmetic-nadjul-villamor .gi { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .profile-plate-vigilia-astral, .profile-cosmetic-vigilia-astral { background-image: linear-gradient(135deg, #1C304F, #5B5375) !important; }
+      .profile-plate-ventisca-eterna, .profile-cosmetic-ventisca-eterna { background-image: linear-gradient(135deg, #263D52, #758AA3) !important; }
+    }
     .profile-companion { position: absolute; z-index: 4; left: 50%; top: 50%; width: 1em; height: 1em; margin: -0.5em 0; pointer-events: none; animation: companion-orbit 8s linear infinite; }
     .profile-companion .gi { display: block; color: #E8D596; font-size: 0.72em; line-height: 1; transform: translateX(1.7rem); filter: drop-shadow(0 0 4px rgba(145, 190, 245, 0.95)); }
     .profile-companion-cuervo-solsticio .gi { color: #F1E7C3; }
@@ -3682,6 +3694,13 @@
     ];
     const PROFILE_COSMETICS = {
       'noche-estrellada': { slot: 'plate', name: 'Noche estrellada', icon: 'star', description: 'Un cielo invernal en tinta azul y oro, detrás de tu ficha.' },
+      'vigilia-astral': { slot: 'plate', name: 'Vigilia astral', icon: 'star', description: 'Un cielo nocturno animado para envolver tu ficha.', type: 'animated', price: 3000 },
+      'ventisca-eterna': { slot: 'plate', name: 'Ventisca eterna', icon: 'snowflake-2', description: 'Nieve que cae sobre un bosque bajo la luna.', type: 'animated', price: 3000 },
+      'profeta-estelar': { slot: 'plate', name: 'El profeta estelar', icon: 'star', description: 'Una figura solitaria bajo un firmamento encendido.', type: 'static', price: 2000 },
+      'caballero-carmesi': { slot: 'plate', name: 'El caballero carmesí', icon: 'crossed-swords', description: 'Un retrato de guerra en rojo y negro.', type: 'static', price: 2000 },
+      'krampus-invierno': { slot: 'plate', name: 'Krampus, señor del invierno', icon: 'wolf-head', description: 'Una presencia oscura para las noches más largas.', type: 'static', price: 2000 },
+      'picos-nevados': { slot: 'plate', name: 'Picos nevados', icon: 'snowflake-2', description: 'Cumbres heladas al filo de la tormenta.', type: 'static', price: 2000 },
+      'nadjul-villamor': { slot: 'plate', name: 'Nadjul en Villamor', icon: 'fireplace', description: 'Una estampa cálida de invierno en Villamor.', type: 'static', price: 2000 },
       'cuervo-solsticio': { slot: 'companion', name: 'Cuervo del solsticio', icon: 'raven', description: 'Un cuervo diminuto que orbita tu retrato.' },
       'estrella-polar': { slot: 'seal', name: 'Sello de la estrella polar', icon: 'star', description: 'Una estrella polar grabada junto a tu epíteto.' }
     };
@@ -3715,11 +3734,14 @@
       return `<p class="${className} profile-epithet-line">${seal ? `<span class="profile-seal profile-seal-${sealId}" title="${esc(seal.name)}"><i class="gi gi-${seal.icon}" aria-hidden="true"></i></span>` : ''}${epithet ? `<span>${esc(epithetText(epithet, userId))}</span>` : ''}</p>`;
     }
     function profileCosmeticUnlockText(slot, id) {
+      const cosmetic = profileCosmeticById(slot, id);
+      const ways = [];
+      if (cosmetic && cosmetic.price) ways.push(`Tienda · ${cosmetic.price.toLocaleString('es')} de oro`);
       for (const season of SEASONS) {
         const day = adventDays(season).find(d => d.reward.type === 'cosmetic' && d.reward.slot === slot && d.reward.id === id);
-        if (day) return `Calendario de adviento · día ${day.n}`;
+        if (day) ways.push(`Adviento · día ${day.n}`);
       }
-      return 'Recompensa de temporada';
+      return ways.join(' · ') || 'Recompensa especial';
     }
     const cosmeticPurchases = new Set();
     function frameOptions(selected = '') {
@@ -3793,20 +3815,20 @@
       return `
         <div class="${box}">
           <div class="rule"><span class="quote text-xs">Detalles de perfil</span></div>
-          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Combina un fondo, un compañero y un sello. Los cosméticos del calendario se equipan automáticamente si el hueco está libre.</p>
+          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Combina un fondo, un compañero y un sello. Los fondos se compran en la tienda o se consiguen en el calendario; los regalos se equipan automáticamente si el hueco está libre.</p>
           <div class="grid sm:grid-cols-3 gap-3 mt-4">
             ${PROFILE_COSMETIC_SLOTS.map(slot => {
-              const cosmetic = Object.entries(PROFILE_COSMETICS).find(([, c]) => c.slot === slot.id);
+              const cosmetics = Object.entries(PROFILE_COSMETICS).filter(([, c]) => c.slot === slot.id);
               const owned = profileCosmeticsOwned(currentUser.id, slot.id);
               const current = equippedProfileCosmetic(currentUser.id, slot.id);
-              const choices = cosmetic ? (() => {
-                const [id, info] = cosmetic, ownedItem = owned.find(o => o.id === id);
+              const choices = cosmetics.map(([id, info]) => {
+                const ownedItem = owned.find(o => o.id === id);
                 return `<div class="flex items-center gap-3 border border-paper-border dark:border-night-border p-3">
                   ${profileCosmeticPreview(slot.id, id)}
                   <span class="flex-1 min-w-0"><span class="block text-sm">${esc(info.name)}</span><span class="block text-[10px] text-paper-muted dark:text-night-muted">${ownedItem ? esc(ownedItem.source === 'adviento' ? 'Del calendario de adviento' : ownedItem.source === 'tienda' ? 'De la tienda' : 'Recompensa especial') : esc(profileCosmeticUnlockText(slot.id, id))}</span></span>
                   ${ownedItem ? current === id ? '<span class="text-[10px] text-paper-muted dark:text-night-muted">Equipado</span>' : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
                 </div>`;
-              })() : '';
+              }).join('');
               return `<section><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mb-2"><i class="gi gi-${slot.icon} mr-1"></i>${esc(slot.name)}</p>
                 <button type="button" onclick="equipProfileCosmetic('${slot.id}', '')" class="plain text-xs text-paper-muted dark:text-night-muted mb-2"${current ? '' : ' disabled'}>Quitar</button>
                 ${choices || '<p class="text-xs text-paper-muted dark:text-night-muted">Aún no hay diseños.</p>'}
@@ -3845,16 +3867,29 @@
       showToast(id ? `Llevas «${profileCosmeticById(slot, id).name}»` : `Has quitado el ${PROFILE_COSMETIC_SLOTS.find(s => s.id === slot).name.toLowerCase()}`);
     }
     function cosmeticShopBlock(me, section) {
-      if (!framesReady) return `
-        <div class="${section}">
-          ${flourish('Galería de retratos')}
-          <p class="quote text-sm text-center mt-3">No se han podido cargar los cosméticos. Comprueba el esquema de marcos y vuelve a intentarlo.</p>
+      const backgrounds = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === 'plate' && item.price);
+      const ownedBackgrounds = profileCosmeticsReady ? new Set(profileCosmeticsOwned(currentUser.id, 'plate').map(item => item.id)) : new Set();
+      const currentBackground = equippedProfileCosmetic(currentUser.id, 'plate');
+      const backgroundProducts = backgrounds.map(([id, item]) => {
+        const owned = ownedBackgrounds.has(id), equipped = currentBackground === id, price = item.price;
+        const action = !profileCosmeticsReady
+          ? '<span class="text-xs text-paper-muted dark:text-night-muted">Migración de cosméticos pendiente</span>'
+          : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
+            : `<button onclick="equipProfileCosmetic('plate', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
+          : `<button onclick="buyProfileCosmetic('${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
+        return `<div class="shop-item">
+          <div class="shop-cosmetic-preview">${profileCosmeticPreview('plate', id)}</div>
+          <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span>
+          <p class="shop-item-name">${esc(item.name)}</p>
+          <p class="text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
+          ${action}
         </div>`;
-      const owned = new Set(framesOwned(currentUser.id).map(f => f.id));
-      const products = FRAME_SHOP.map(item => {
+      }).join('');
+      const ownedFrames = framesReady ? new Set(framesOwned(currentUser.id).map(f => f.id)) : new Set();
+      const frameProducts = FRAME_SHOP.map(item => {
         const price = priceFor({ price: item.price }, me);
         const equipped = equippedFrame(currentUser.id) === item.id;
-        const action = owned.has(item.id)
+        const action = ownedFrames.has(item.id)
           ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Lo llevas</span>'
             : `<button onclick="equipFrame('${item.id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
           : `<button onclick="buyCosmeticFrame('${item.id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price} de oro</button>`;
@@ -3868,8 +3903,12 @@
       return `
         <div class="${section}">
           ${flourish('Galería de retratos')}
-          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Marcos animados para el retrato. Los fondos, compañeros y sellos se ganan en el calendario; los marcos de temporada siguen siendo exclusivos.</p>
-          <div class="shop-grid mt-4">${products}</div>
+          <h3 class="title-outline text-2xl text-center mt-3">Escenarios de leyenda</h3>
+          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Elige el ambiente de tu ficha: fondos estáticos por 2.000 de oro y animados por 3.000.</p>
+          ${!profileCosmeticsReady ? '<p class="quote text-sm text-center mt-3">Ejecuta user_profile_cosmetics.sql en Supabase para comprar y guardar fondos.</p>' : ''}
+          ${backgroundProducts ? `<div class="shop-grid mt-4">${backgroundProducts}</div>` : ''}
+          <div class="rule mt-6"><span class="quote text-xs">Marcos del retrato</span></div>
+          ${!framesReady ? '<p class="quote text-sm text-center mt-3">No se han podido cargar los marcos. Comprueba el esquema de marcos y vuelve a intentarlo.</p>' : `<p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Marcos animados para el retrato; los de temporada siguen siendo exclusivos.</p><div class="shop-grid mt-4">${frameProducts}</div>`}
         </div>`;
     }
     async function equipFrame(id) {
@@ -3894,6 +3933,36 @@
         renderGlossary();
         showToast(`Has añadido «${FRAMES[id].name}» a tus marcos. Puedes equiparlo en Personaje.`);
       } catch (e) { showToast(e.message); }
+      finally { cosmeticPurchases.delete(id); }
+    }
+    async function buyProfileCosmetic(id) {
+      const item = profileCosmeticById('plate', id);
+      const me = currentUser ? guild[currentUser.id] : null;
+      if (!economyGuard() || !profileCosmeticsReady || !item || !item.price || !me) return;
+      if (cosmeticPurchases.has(id)) return;
+      if (profileCosmeticsOwned(currentUser.id, 'plate').some(c => c.id === id)) { showToast('Ya tienes este fondo'); return; }
+      const price = item.price;
+      if (me.gold < price) { showToast(`«${item.name}» cuesta ${price.toLocaleString('es')} de oro y no te llega`); return; }
+      cosmeticPurchases.add(id);
+      let charged = false, purchased = false;
+      try {
+        await spendGold(-price, 'Compra estética: ' + item.name);
+        charged = true;
+        const { data, error } = await sb.from('user_profile_cosmetics').insert({
+          slot: 'plate', cosmetic: id, source: 'tienda', equipped: !equippedProfileCosmetic(currentUser.id, 'plate')
+        }).select().single();
+        if (error) throw new Error('No se pudo comprar el fondo: ' + error.message);
+        userProfileCosmetics.push(data);
+        purchased = true;
+        renderGlossary();
+        showToast(`Has añadido «${item.name}» a tus fondos${data.equipped ? ' y se ha equipado' : ''}.`);
+      } catch (e) {
+        if (charged && !purchased) {
+          try { await spendGold(price, 'Reembolso por compra fallida: ' + item.name); }
+          catch (refundError) { showToast(`${e.message} No se pudo devolver el oro: ${refundError.message}`); return; }
+        }
+        showToast(e.message);
+      }
       finally { cosmeticPurchases.delete(id); }
     }
     async function adminGiveFrame(userId) {
@@ -3932,8 +4001,8 @@
     };
     const ADVENT_DEFAULT = [
       ['gold', 10], ['gold', 10], ['item', 'Ganzúa'], ['gold', 10], ['cosmetic', 'plate', 'noche-estrellada', 15], ['chest'], ['gold', 10], ['item', 'Pergamino de entrenamiento'],
-      ['gold', 10], ['cosmetic', 'companion', 'cuervo-solsticio', 15], ['gold', 10], ['chest'], ['item', 'Poción de vigilia'], ['gold', 10], ['cosmetic', 'seal', 'estrella-polar', 20], ['gold', 10],
-      ['item', 'Pergamino de duelo'], ['chest'], ['gold', 10], ['item', 'Veneno de tinta'], ['epithet', 'guardian-solsticio', 15], ['gold', 20], ['chest'], ['frame', 'escarcha']
+      ['cosmetic', 'plate', 'krampus-invierno', 10], ['cosmetic', 'companion', 'cuervo-solsticio', 15], ['gold', 10], ['chest'], ['item', 'Poción de vigilia'], ['cosmetic', 'plate', 'picos-nevados', 10], ['cosmetic', 'seal', 'estrella-polar', 20], ['gold', 10],
+      ['item', 'Pergamino de duelo'], ['chest'], ['cosmetic', 'plate', 'nadjul-villamor', 10], ['item', 'Veneno de tinta'], ['epithet', 'guardian-solsticio', 15], ['gold', 20], ['chest'], ['frame', 'escarcha']
     ];
     const SEASON_DEFAULTS = [{
       id: 'invierno-2026', name: 'Invierno de 2026', theme: 'invierno', icon: 'snowflake-2', from: '2026-12-01', to: '2027-01-06', decor: true, missions: true,
@@ -4118,7 +4187,7 @@
           userProfileCosmetics.push(res.data);
           cosmetic = { slot: r.slot, id: r.id };
           gold = r.value;
-        } else gold = GOLD.noLoot;
+        } else gold = Math.max(r.value, GOLD.noLoot);
       }
       if (!item && !frame && !epithet && !cosmetic) gold = r.type === 'gold' ? r.value : r.type === 'epithet' || r.type === 'cosmetic' ? gold : GOLD.noLoot;
       try {
@@ -7766,6 +7835,9 @@
             ${people.map(p => {
               const s = guild[p.id];
               const items = userItems.filter(u => u.user_id === p.id && itemsById[u.item_id]);
+              const profileOwned = profileCosmeticsOwned(p.id, 'plate');
+              const profileAvailable = Object.entries(PROFILE_COSMETICS).filter(([id, c]) => c.slot === 'plate' && !profileOwned.some(o => o.id === id));
+              const profileEquipped = equippedProfileCosmetic(p.id, 'plate');
               return `<details class="py-3"${dmOpen.has('p' + p.id) ? ' open' : ''} ontoggle="dmToggle('p${esc(p.id)}', this.open)">
               <summary class="cursor-pointer"><span class="word-title text-xl">${esc(p.display_name)}</span> <span class="text-xs text-paper-muted dark:text-night-muted">${esc(rankLine(s, true))}, ${s.gold} de oro, ${s.life.hearts} de ${LIFE.hearts} corazones${s.life.resting ? ', en reposo' : ''}</span></summary>
               <div class="mt-3 space-y-4">
@@ -7802,6 +7874,14 @@
                     <button onclick="adminGiveFrame('${esc(p.id)}')" class="${DM_SMALL}">Dar marco</button>
                   </div>
                 </div>` : ''}
+                ${profileCosmeticsReady ? `<div>
+                  <p class="text-xs text-paper-muted dark:text-night-muted">Fondos de personaje</p>
+                  <ul class="mt-1">${profileOwned.map(o => `<li class="flex items-center gap-2 py-1 text-sm"><span class="flex-1 min-w-0 truncate">${esc(profileCosmeticById('plate', o.id).name)} <span class="text-xs text-paper-muted dark:text-night-muted">${esc(o.source === 'adviento' ? 'Adviento' : o.source === 'tienda' ? 'Tienda' : 'Máster')}</span></span>${profileEquipped === o.id ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>' : `<button onclick="adminEquipProfileCosmetic('${esc(p.id)}', '${esc(o.id)}')" class="${DM_SMALL}">Equipar</button>`}<button onclick="adminRemoveProfileCosmetic('${esc(o.row.id)}')" class="${DM_SMALL}">Quitar</button></li>`).join('') || '<li class="text-sm">Ninguno.</li>'}</ul>
+                  <div class="flex gap-2 mt-2">
+                    <select id="adm-profile-cosmetic-${esc(p.id)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm"${profileAvailable.length ? '' : ' disabled'}>${profileAvailable.map(([id, c]) => `<option value="${esc(id)}">${esc(c.name)}</option>`).join('') || '<option value="">Todos los fondos concedidos</option>'}</select>
+                    <button onclick="adminGiveProfileCosmetic('${esc(p.id)}')" class="${DM_SMALL}"${profileAvailable.length ? '' : ' disabled'}>Dar fondo</button>
+                  </div>
+                </div>` : '<p class="text-xs text-paper-muted dark:text-night-muted">Ejecuta user_profile_cosmetics.sql para gestionar fondos desde Máster.</p>'}
                 </div>
               </div>
             </details>`; }).join('')}
@@ -7820,6 +7900,62 @@
       renderDM();
       dmLog(`Dio «${it.name}» a ${authorName(userId)}`);
       showToast(`«${it.name}» para ${authorName(userId)}`);
+    }
+
+    async function adminGiveProfileCosmetic(userId) {
+      const id = document.getElementById('adm-profile-cosmetic-' + userId)?.value || '';
+      const cosmetic = profileCosmeticById('plate', id);
+      if (!configGuard() || !profileCosmeticsReady || !profiles[userId] || !cosmetic) return;
+      if (profileCosmeticsOwned(userId, 'plate').some(o => o.id === id)) { showToast(`${authorName(userId)} ya tiene «${cosmetic.name}»`); return; }
+      const { data, error } = await sb.from('user_profile_cosmetics').insert({
+        user_id: userId, slot: 'plate', cosmetic: id, source: 'máster', equipped: !equippedProfileCosmetic(userId, 'plate')
+      }).select().single();
+      if (error) { showToast('No se pudo dar el fondo: ' + error.message); return; }
+      userProfileCosmetics.push(data);
+      dmLog(`Dio el fondo «${cosmetic.name}» a ${authorName(userId)}`);
+      renderGlossary();
+      renderDM();
+      showToast(`${authorName(userId)} ya tiene «${cosmetic.name}»`);
+    }
+
+    async function adminEquipProfileCosmetic(userId, id) {
+      const cosmetic = profileCosmeticById('plate', id);
+      if (!configGuard() || !profileCosmeticsReady || !profiles[userId] || !cosmetic || !profileCosmeticsOwned(userId, 'plate').some(o => o.id === id)) return;
+      const previous = equippedProfileCosmetic(userId, 'plate');
+      if (previous === id) return;
+      if (previous) {
+        const { error } = await sb.from('user_profile_cosmetics').update({ equipped: false })
+          .eq('user_id', userId).eq('slot', 'plate').eq('cosmetic', previous).select('id').single();
+        if (error) { showToast('No se pudo cambiar el fondo: ' + error.message); return; }
+      }
+      const { error } = await sb.from('user_profile_cosmetics').update({ equipped: true })
+        .eq('user_id', userId).eq('slot', 'plate').eq('cosmetic', id).select('id').single();
+      if (error) {
+        if (previous) {
+          const restore = await sb.from('user_profile_cosmetics').update({ equipped: true })
+            .eq('user_id', userId).eq('slot', 'plate').eq('cosmetic', previous);
+          if (restore.error) { showToast('No se pudo equipar el fondo ni restaurar el anterior: ' + restore.error.message); return; }
+        }
+        showToast('No se pudo equipar el fondo: ' + error.message);
+        return;
+      }
+      userProfileCosmetics = userProfileCosmetics.map(row => row.user_id === userId && row.slot === 'plate'
+        ? { ...row, equipped: row.cosmetic === id } : row);
+      dmLog(`Equipó «${cosmetic.name}» en el perfil de ${authorName(userId)}`);
+      renderGlossary();
+      renderDM();
+    }
+
+    async function adminRemoveProfileCosmetic(rowId) {
+      const row = userProfileCosmetics.find(c => c.id === rowId);
+      const cosmetic = row && profileCosmeticById(row.slot, row.cosmetic);
+      if (!configGuard() || !row || !cosmetic || !confirm(`¿Quitar «${cosmetic.name}» a ${authorName(row.user_id)}?`)) return;
+      const { error } = await sb.from('user_profile_cosmetics').delete().eq('id', row.id);
+      if (error) { showToast('No se pudo quitar el fondo: ' + error.message); return; }
+      userProfileCosmetics = userProfileCosmetics.filter(c => c.id !== row.id);
+      dmLog(`Quitó el fondo «${cosmetic.name}» a ${authorName(row.user_id)}`);
+      renderGlossary();
+      renderDM();
     }
 
     async function adminRemoveItem(userItemId) {
