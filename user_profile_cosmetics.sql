@@ -31,4 +31,16 @@ create policy "Users can equip their own profile cosmetics"
   using (user_id = auth.uid())
   with check (user_id = auth.uid());
 
-grant select, insert, update on public.user_profile_cosmetics to authenticated;
+drop policy if exists "Dungeon masters can manage profile cosmetics" on public.user_profile_cosmetics;
+create policy "Dungeon masters can manage profile cosmetics"
+  on public.user_profile_cosmetics for all to authenticated
+  using (exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.is_dm
+  ))
+  with check (exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.is_dm
+  ));
+
+grant select, insert, update, delete on public.user_profile_cosmetics to authenticated;
