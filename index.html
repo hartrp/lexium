@@ -568,6 +568,21 @@
     .guild-home-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(201, 162, 75, 0.12), transparent 68%), var(--cell); }
     .dark .guild-home-hero { background: linear-gradient(120deg, rgba(201, 162, 75, 0.09), transparent 68%), var(--cell); }
     .guild-home-mark { display: flex; width: 3.5rem; height: 3.5rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 9999px; color: var(--gold); box-shadow: inset 0 0 0 4px var(--cell), inset 0 0 0 5px rgba(201, 162, 75, 0.22); }
+    .guild-conquest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .guild-conquest-card { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 1rem 0.8rem; border: 1px solid var(--line); background: var(--cell); text-align: center; }
+    .guild-conquest-art { display: flex; width: 5rem; height: 5rem; align-items: center; justify-content: center; margin-bottom: 0.65rem; border: 1px solid rgba(201, 162, 75, 0.32); border-radius: 9999px; background: radial-gradient(circle, rgba(201, 162, 75, 0.12), transparent 72%); }
+    .guild-timeline { position: relative; margin-top: 1rem; }
+    .guild-timeline::before { content: ''; position: absolute; top: 1rem; bottom: 1rem; left: 1rem; width: 1px; background: var(--line); }
+    .guild-timeline-entry { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; padding: 0.45rem 0; }
+    .guild-timeline-mark { z-index: 1; display: flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.5); border-radius: 9999px; background: var(--cell); color: var(--gold); }
+    .guild-timeline-copy { min-width: 0; padding: 0.15rem 0 0.65rem; border-bottom: 1px solid var(--line); }
+    .bag-local-head { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; }
+    .bag-view-tabs { display: flex; gap: 1.25rem; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+    .bag-view-tab { flex: 0 0 auto; padding: 0.6rem 0.1rem; border-bottom: 2px solid transparent; color: var(--ink2); font-size: 0.75rem; white-space: nowrap; }
+    .bag-view-tab[aria-pressed="true"] { border-bottom-color: var(--gold); color: var(--gold); }
+    .character-subtabs { margin-top: 0.25rem; }
+    .adventure-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(111, 132, 180, 0.12), transparent 68%), var(--cell); }
+    .dark .adventure-hero { background: linear-gradient(120deg, rgba(111, 132, 180, 0.1), transparent 68%), var(--cell); }
     .shop-item .bag-cell { width: 3rem; cursor: default; }
     .shop-item-name { font-size: 0.95rem; line-height: 1.15; }
     .shop-item .btn-gold { margin-top: auto; }
@@ -3615,6 +3630,7 @@
     let bagFilter = 'all'; // 'all', un hueco o 'consumable'
     let bagSel = null;     // unidad (user_items.id) cuya ficha está abierta
     let bagShopCategory = 'equipment';
+    let bagView = 'inventory';
     let guildView = 'miembros';
     let adventureView = 'mazmorra';
     const LOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
@@ -4802,6 +4818,7 @@
 
     // ---------- PERSONAJE ----------
     let charSlot = null; // hueco del muñeco que se ha pulsado
+    let characterView = 'ficha';
     const SLOT_ICONS = { pluma: 'quill', amuleto: 'gem-pendant', capa: 'cape', anillo: 'diamond-ring', tintero: 'ink-swirl', marcapaginas: 'bookmark' };
     const RARITY_ORDER = ['común', 'raro', 'épico', 'legendario'];
 
@@ -4936,7 +4953,22 @@
           ${slotPanel()}
         </div>`;
       const epi = epiReady ? `<div class="${box}">${epithetChooser().replace('<div class="rule mt-6">', '<div class="rule">')}</div>` : '';
-      panel.innerHTML = hero + epi + attrsBlock() + bookBlock() + frameChooser() + profileCosmeticChooser() + classChooser() + achievementsLegend();
+      const views = {
+        ficha: ['Ficha', () => attrsBlock() + classChooser()],
+        aspecto: ['Aspecto', () => epi + frameChooser() + profileCosmeticChooser()],
+        colecciones: ['Colecciones', () => bookBlock() + achievementsLegend()]
+      };
+      if (!views[characterView]) characterView = 'ficha';
+      const tabs = `<div class="guild-view-tabs guild-view-tabs--guild character-subtabs" role="group" aria-label="Secciones del personaje">
+        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === characterView}" onclick="setCharacterView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
+      </div>`;
+      panel.innerHTML = hero + tabs + views[characterView][1]();
+    }
+
+    function setCharacterView(view) {
+      if (!['ficha', 'aspecto', 'colecciones'].includes(view)) return;
+      characterView = view;
+      renderCharacter();
     }
 
     function guildConquestsBlock() {
@@ -4945,23 +4977,33 @@
         if (!boss) return '';
         const when = new Date(r.defeated_at);
         const date = isNaN(when) ? '' : when.toLocaleDateString('es-ES');
-        return `<li class="flex items-center gap-3 py-2 border-b border-paper-border/50 dark:border-night-border/50 last:border-0">
-          ${art(boss.image, boss.icon, 'w-8 h-8 opacity-80', 'text-2xl text-paper-accent dark:text-night-accent')}
-          <span class="flex-1 min-w-0"><span class="word-title text-lg">${esc(boss.name)}</span><span class="block text-xs text-paper-muted dark:text-night-muted">Mazmorra${r.defeated_at ? ' · ' + esc(date) : ''}</span></span>
-          <i class="gi gi-trophy-cup text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
-        </li>`;
+        const finisher = r.defeated_by ? `Golpe final de ${authorName(r.defeated_by)}` : 'Gesta del gremio';
+        return `<article class="guild-conquest-card">
+          <div class="guild-conquest-art">${art(boss.image, boss.icon, 'w-14 h-14', 'text-5xl text-paper-accent dark:text-night-accent')}</div>
+          <p class="label-caps text-[8px] text-paper-muted dark:text-night-muted">Jefe derrotado</p>
+          <h3 class="word-title text-xl mt-1 leading-tight">${esc(boss.name)}</h3>
+          <p class="text-xs text-paper-muted dark:text-night-muted mt-1">Mazmorra${date ? ' · ' + esc(date) : ''}</p>
+          <p class="quote text-xs mt-2"><i class="gi gi-trophy-cup text-paper-accent dark:text-night-accent"></i> ${esc(finisher)}</p>
+        </article>`;
       }).filter(Boolean).join('');
       const seasonal = SEASONS.filter(se => se.boss && seasonState(se).defeated).map(se => `
-        <li class="flex items-center gap-3 py-2 border-b border-paper-border/50 dark:border-night-border/50 last:border-0">
-          <i class="gi gi-${se.icon} w-8 text-center text-2xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
-          <span class="flex-1 min-w-0"><span class="word-title text-lg">${esc(se.boss.name)}</span><span class="block text-xs text-paper-muted dark:text-night-muted">Temporada · ${esc(se.name)}</span></span>
-          <i class="gi gi-trophy-cup text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
-        </li>`).join('');
+        <article class="guild-conquest-card">
+          <div class="guild-conquest-art">${art(se.boss.image, se.boss.icon || se.icon, 'w-14 h-14', 'text-5xl text-paper-accent dark:text-night-accent')}</div>
+          <p class="label-caps text-[8px] text-paper-muted dark:text-night-muted">Jefe de temporada</p>
+          <h3 class="word-title text-xl mt-1 leading-tight">${esc(se.boss.name)}</h3>
+          <p class="text-xs text-paper-muted dark:text-night-muted mt-1">${esc(se.name)}</p>
+          <p class="quote text-xs mt-2"><i class="gi gi-trophy-cup text-paper-accent dark:text-night-accent"></i> Temporada conquistada</p>
+        </article>`).join('');
       return `
-        <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-4 sm:p-5">
-          <div class="rule"><span class="quote text-xs">Las gestas del gremio</span></div>
-          <h2 class="title-outline text-2xl text-center mt-3">Conquistas</h2>
-          ${fallen || seasonal ? `<ul class="mt-4 divide-y divide-paper-border/50 dark:divide-night-border/50">${fallen}${seasonal}</ul>` : '<p class="quote text-sm text-center mt-4">Aún no hay jefes derrotados. La primera leyenda está por escribirse.</p>'}
+        <div class="space-y-4">
+          <section class="guild-home-hero frame p-4 sm:p-5">
+            <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Las gestas del gremio</p>
+            <h2 class="title-outline text-3xl mt-1">Conquistas</h2>
+            <p class="quote text-sm mt-1">Cada jefe caído deja una historia y, a veces, una reliquia.</p>
+          </section>
+          <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-4 sm:p-5">
+            ${fallen || seasonal ? `<div class="guild-conquest-grid">${fallen}${seasonal}</div>` : '<p class="quote text-sm text-center py-6">Aún no hay jefes derrotados. La primera leyenda está por escribirse.</p>'}
+          </div>
         </div>
         ${relicsBlock()}`;
     }
@@ -5081,7 +5123,18 @@
       const tabs = `<div class="guild-view-tabs" role="group" aria-label="Secciones de aventuras">
         ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === adventureView}" onclick="setAdventureView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
       </div>`;
-      panel.innerHTML = tabs + views[adventureView][1]();
+      const intro = `<section class="adventure-hero frame p-4 sm:p-5">
+        <div class="flex items-center gap-4">
+          <span class="guild-home-mark"><i class="gi gi-crossed-swords text-3xl" aria-hidden="true"></i></span>
+          <div class="min-w-0">
+            <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">El camino aguarda</p>
+            <h2 class="title-outline text-3xl leading-tight">Aventuras</h2>
+            <p class="quote text-sm mt-1">Mazmorras, encargos y relatos por descubrir.</p>
+          </div>
+          <span class="ml-auto shrink-0 text-center"><span class="word-title text-2xl text-paper-accent dark:text-night-accent">04</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">capítulos</span></span>
+        </div>
+      </section>`;
+      panel.innerHTML = `<div class="space-y-4">${intro}${tabs}${views[adventureView][1]()}</div>`;
       if (adventureView === 'calendario') renderAdventView();
     }
 
@@ -5972,17 +6025,24 @@
 
     function chronicleBlock() {
       const events = chronicle();
-      if (events.length === 0) return '';
       return `
-        <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5">
-          <div class="rule"><span class="quote text-xs">Crónica del gremio</span></div>
-          <ul class="mt-3 space-y-2">
-            ${events.map(e => `<li class="flex items-baseline gap-2.5 text-sm">
-              <i class="gi gi-${e.icon} text-paper-accent dark:text-night-accent shrink-0"></i>
-              <span class="flex-1 min-w-0">${esc(e.text)}</span>
-              <span class="text-xs text-paper-muted dark:text-night-muted whitespace-nowrap">${esc(daysAgo(e.at))}</span>
-            </li>`).join('')}
-          </ul>
+        <div class="space-y-4">
+          <section class="guild-home-hero frame p-4 sm:p-5">
+            <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Memoria compartida</p>
+            <h2 class="title-outline text-3xl mt-1">Crónica del gremio</h2>
+            <p class="quote text-sm mt-1">Palabras, gestas y pequeños triunfos de la compañía.</p>
+          </section>
+          <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-4 sm:p-5">
+            ${events.length ? `<ol class="guild-timeline" aria-label="Actividad reciente">
+              ${events.map(e => `<li class="guild-timeline-entry">
+                <span class="guild-timeline-mark"><i class="gi gi-${e.icon}" aria-hidden="true"></i></span>
+                <div class="guild-timeline-copy">
+                  <p class="text-sm leading-relaxed">${esc(e.text)}</p>
+                  <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mt-1">${esc(daysAgo(e.at))}</p>
+                </div>
+              </li>`).join('')}
+            </ol>` : '<p class="quote text-sm text-center py-6">Todavía no hay actividad reciente. La crónica empieza con la próxima aventura.</p>'}
+          </div>
         </div>`;
     }
 
@@ -6481,14 +6541,38 @@
             </div>`;
       const shop = `<div class="space-y-3">
         <div class="${section} !p-3 sm:!p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">${flourish('Tienda')}<span class="text-xs text-paper-muted dark:text-night-muted">${me.gold.toLocaleString('es')} de oro</span></div>
+          <div class="bag-local-head">
+            <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tesoros y cosméticos</p><h3 class="title-outline text-2xl">Tienda del gremio</h3></div>
+            <span class="word-title text-lg text-paper-accent dark:text-night-accent">${me.gold.toLocaleString('es')} <span class="text-xs text-paper-muted dark:text-night-muted">oro</span></span>
           </div>
           <div class="mt-3">${shopTabs}</div>
         </div>
         ${shopProducts}
       </div>`;
-      panel.innerHTML = purse + chests + tradesBlock() + grid + setsBlock() + shop;
+      const views = {
+        inventory: ['Mi zurrón', () => purse + chests + tradesBlock() + grid],
+        collections: ['Conjuntos', () => setsBlock() || '<p class="quote text-sm text-center py-8">Las colecciones aparecerán aquí.</p>'],
+        shop: ['Tienda', () => shop]
+      };
+      if (!views[bagView]) bagView = 'inventory';
+      const tabs = `<div class="bag-view-tabs" role="group" aria-label="Secciones del zurrón">
+        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === bagView}" onclick="setBagView('${id}')" class="bag-view-tab">${label}</button>`).join('')}
+      </div>`;
+      const intro = `<section class="guild-home-hero frame p-4 sm:p-5">
+        <div class="flex items-center gap-4">
+          <span class="guild-home-mark"><i class="gi gi-swap-bag text-3xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Inventario y mercado</p><h2 class="title-outline text-3xl leading-tight">El zurrón</h2>
+            <p class="quote text-sm mt-1">Hallazgos, equipo y tesoros del gremio.</p></div>
+          <span class="ml-auto shrink-0 text-center"><span class="word-title text-xl text-paper-accent dark:text-night-accent">${me.gold.toLocaleString('es')}</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">de oro</span></span>
+        </div>
+      </section>`;
+      panel.innerHTML = `<div class="space-y-4">${intro}${tabs}${views[bagView][1]()}</div>`;
+    }
+
+    function setBagView(view) {
+      if (!['inventory', 'collections', 'shop'].includes(view)) return;
+      bagView = view;
+      renderBag();
     }
 
     function setBagShopCategory(category) {
