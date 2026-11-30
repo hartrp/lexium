@@ -1156,7 +1156,7 @@
     .hs-medal { position: absolute; z-index: 3; left: 50%; top: 5%; height: 82%; aspect-ratio: 1; transform: translateX(-50%); --fc: #E8C877; }
     .hs-aura { position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 200, 119, 0.5), rgba(232, 200, 119, 0.12) 55%, transparent 72%); }
     .hs-ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 5px rgba(232, 200, 119, 0.7)) drop-shadow(0 0 2px #000); }
-    .hs-photo { position: absolute; inset: 11.5%; z-index: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--hs-hi); font-size: 5rem; background: radial-gradient(circle at 50% 35%, #2a2160, #0a0820); box-shadow: 0 0 0 2px #06080F, 0 0 20px var(--fc), inset 0 0 24px rgba(0, 0, 0, 0.55); }
+    .hs-photo { position: absolute; inset: 4.5%; z-index: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--hs-hi); font-size: 5rem; background: radial-gradient(circle at 50% 35%, #2a2160, #0a0820); box-shadow: 0 0 0 2px #06080F, 0 0 20px var(--fc), inset 0 0 24px rgba(0, 0, 0, 0.55); }
     .hs-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hs-photo.is-empty { border: 2px dashed rgba(232, 200, 119, 0.6); flex-direction: column; gap: 0.5rem; }
     .hs-photo.is-empty > .gi { font-size: 4.2rem; opacity: 0.35; }
@@ -3826,7 +3826,7 @@
       const src = safeImage(p.avatar_url);
       const label = esc(stats.className || 'Sin clase');
       const sf = equippedFrame(p.id);
-      const effectId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
+      const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const look = ` ${sf ? 'sf sf-' + sf : 'frame-' + frameTier(stats)}${big ? ' portrait-xl' : ''}`;
       const crown = '';
@@ -3860,7 +3860,7 @@
     function bigPortrait(p, stats) {
       const src = safeImage(p.avatar_url);
       const sf = equippedFrame(p.id);
-      const effectId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
+      const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       return `<div class="big-portrait${sf ? ' sf sf-' + sf : ''}" title="${esc(stats.className || 'Sin clase')}">
           ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">` : `<i class="gi gi-${emblem(stats)}"></i>`}${effectMark}
@@ -4388,8 +4388,8 @@
         .filter(row => { const key = row.slot + ':' + row.cosmetic; if (seen.has(key)) return false; seen.add(key); return true; })
         .map(row => ({ id: row.cosmetic, slot: row.slot, source: row.source, equipped: Boolean(row.equipped), row }));
     }
-    // Interruptor: false oculta los efectos de retrato (companion) y los sellos de epíteto sin borrar lo equipado ni comprado.
-    const PROFILE_EFFECTS_ENABLED = false;
+    // Efectos de retrato (companion) y sellos de epíteto: ocultos salvo que el máster los active (game_config 'ui_flags'). No borra nada.
+    const profileEffectsOn = () => Boolean(configRows.ui_flags && configRows.ui_flags.profileEffects === true);
     function equippedProfileCosmetic(userId, slot) {
       const row = userProfileCosmetics.find(c => c.user_id === userId && c.slot === slot && c.equipped && profileCosmeticById(slot, c.cosmetic));
       return row ? row.cosmetic : '';
@@ -4417,7 +4417,7 @@
       return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}${imageClass}"${imageStyle} aria-hidden="true">${icon}</span>`;
     }
     function profileEpithetMarkup(userId, className = 'quote text-sm') {
-      const epithet = equippedEpithet(userId), sealId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(userId, 'seal') : '';
+      const epithet = equippedEpithet(userId), sealId = profileEffectsOn() ? equippedProfileCosmetic(userId, 'seal') : '';
       if (!epithet && !sealId) return '';
       const seal = profileCosmeticById('seal', sealId);
       return `<p class="${className} profile-epithet-line">${seal ? `<span class="profile-seal profile-seal-${sealId}" title="${esc(seal.name)}"><i class="gi gi-${seal.icon}" aria-hidden="true"></i></span>` : ''}${epithet ? `<span>${esc(epithetText(epithet, userId))}</span>` : ''}</p>`;
@@ -4512,7 +4512,8 @@
               const cosmetics = Object.entries(PROFILE_COSMETICS).filter(([, c]) => c.slot === slot.id);
               const owned = profileCosmeticsOwned(currentUser.id, slot.id);
               const current = equippedProfileCosmetic(currentUser.id, slot.id);
-              const ownedCosmetics = cosmetics.filter(([id]) => owned.some(item => item.id === id));
+              const dmAll = slot.id === 'plate' && isDM();
+              const ownedCosmetics = cosmetics.filter(([id]) => dmAll || owned.some(item => item.id === id));
               const lockedCosmetics = slot.id === 'plate' ? [] : cosmetics.filter(([id]) => !owned.some(item => item.id === id));
               const renderChoice = ([id, info], ownedItem) => {
                 return `<div class="flex items-center gap-3 border border-paper-border dark:border-night-border p-3">
@@ -4521,7 +4522,7 @@
                   ${ownedItem ? current === id ? '<span class="text-[10px] text-paper-muted dark:text-night-muted">Equipado</span>' : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
                 </div>`;
               };
-              const choices = ownedCosmetics.map(entry => renderChoice(entry, owned.find(item => item.id === entry[0]))).join('');
+              const choices = ownedCosmetics.map(entry => renderChoice(entry, owned.find(item => item.id === entry[0]) || { source: 'máster' })).join('');
               const lockedChoices = lockedCosmetics.map(entry => renderChoice(entry, null)).join('');
               return `<section><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mb-2"><i class="gi gi-${slot.icon} mr-1"></i>${esc(slot.name)}</p>
                 <button type="button" onclick="equipProfileCosmetic('${slot.id}', '')" class="plain text-xs text-paper-muted dark:text-night-muted mb-2"${current ? '' : ' disabled'}>Quitar</button>
@@ -4537,7 +4538,8 @@
     async function equipProfileCosmetic(slot, id) {
       if (!currentUser || !PROFILE_COSMETIC_SLOTS.some(s => s.id === slot) || (id && !profileCosmeticById(slot, id))) return;
       if (!profileCosmeticsReady) { showToast('Ejecuta user_profile_cosmetics.sql en Supabase para guardar cosméticos.'); return; }
-      if (id && !profileCosmeticsOwned(currentUser.id, slot).some(o => o.id === id)) return;
+      const dmGrant = Boolean(id) && slot === 'plate' && isDM() && !profileCosmeticsOwned(currentUser.id, slot).some(o => o.id === id);
+      if (id && !dmGrant && !profileCosmeticsOwned(currentUser.id, slot).some(o => o.id === id)) return;
       const previous = equippedProfileCosmetic(currentUser.id, slot);
       if (previous === id) return;
       if (previous) {
@@ -4545,9 +4547,13 @@
           .eq('user_id', currentUser.id).eq('slot', slot).eq('cosmetic', previous).select('id').single();
         if (clearError) { showToast('No se pudo cambiar el cosmético: ' + clearError.message); return; }
       }
+      let granted = null;
       if (id) {
-        const { error } = await sb.from('user_profile_cosmetics').update({ equipped: true })
-          .eq('user_id', currentUser.id).eq('slot', slot).eq('cosmetic', id).select('id').single();
+        const { data: row, error } = dmGrant
+          ? await sb.from('user_profile_cosmetics').insert({ slot, cosmetic: id, source: 'máster', equipped: true }).select().single()
+          : await sb.from('user_profile_cosmetics').update({ equipped: true })
+            .eq('user_id', currentUser.id).eq('slot', slot).eq('cosmetic', id).select('id').single();
+        granted = row;
         if (error) {
           if (previous) {
             const restore = await sb.from('user_profile_cosmetics').update({ equipped: true })
@@ -4560,6 +4566,7 @@
       }
       userProfileCosmetics = userProfileCosmetics.map(row => row.user_id === currentUser.id && row.slot === slot
         ? { ...row, equipped: row.cosmetic === id } : row);
+      if (dmGrant && granted) userProfileCosmetics.push(granted);
       renderGlossary();
       showToast(id ? `Llevas «${profileCosmeticById(slot, id).name}»` : `Has quitado el ${PROFILE_COSMETIC_SLOTS.find(s => s.id === slot).name.toLowerCase()}`);
     }
@@ -5478,15 +5485,14 @@
     const HS_CIRCLE = '';
     const HS_RING = `<svg class="hs-ring" viewBox="0 0 200 200" aria-hidden="true">
       <defs><linearGradient id="hs-gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A22"/><stop offset=".35" stop-color="#F3DE9A"/><stop offset=".6" stop-color="#A9812F"/><stop offset="1" stop-color="#E8C877"/></linearGradient></defs>
-      <circle cx="100" cy="100" r="97.5" fill="none" stroke="url(#hs-gg)" stroke-width="4"/>
-      <circle cx="100" cy="100" r="77" fill="none" stroke="url(#hs-gg)" stroke-width="3.5"/>
-      <circle cx="100" cy="100" r="80.5" fill="none" stroke="#06080F" stroke-width="1.5" opacity=".7"/></svg>`;
+      <circle cx="100" cy="100" r="98.5" fill="none" stroke="url(#hs-gg)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="url(#hs-gg)" stroke-width="2"/></svg>`;
 
     // Ficha de héroe de escritorio: escenario con medallón y equipo, y hoja de personaje debajo
     function heroDesktop(p, s, perks, epithet) {
       const src = safeImage(p.avatar_url);
       const sf = equippedFrame(p.id);
-      const effectId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
+      const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const hasBg = Boolean(equippedProfileCosmetic(p.id, 'plate'));
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const upload = (cls, text) => `<label class="hs-upload ${cls}">${text}<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="changeAvatar(event)"></label>`;
@@ -8297,7 +8303,7 @@
       const sections = {
         mazmorra: ['Mazmorra', () => monsters()],
         objetos: ['Objetos y tienda', () => dmObjectsBlock()],
-        jugadoras: ['Jugadoras', () => dmNoticeBlock() + dmPlayersBlock() + dmGuildBlock()],
+        jugadoras: ['Jugadoras', () => dmNoticeBlock() + dmEffectsBlock() + dmPlayersBlock() + dmGuildBlock()],
         reglas: ['Reglas', () => dmMissionBlock() + dmLevelsBlock() + dmEventsBlock() + dmRulesBlock()],
         clases: ['Clases', () => dmClassesBlock() + dmTitlesBlock()],
         logros: ['Logros y epítetos', () => dmEpithetsBlock() + dmAchievementsBlock()],
@@ -8480,6 +8486,27 @@
             <button onclick="saveNotice()" class="${DM_GOLD}">Publicar aviso</button>
           </div>
         </div>`;
+    }
+
+    function dmEffectsBlock() {
+      if (!configReady) return '';
+      const on = profileEffectsOn();
+      return `
+        <div class="${DM_BOX}">
+          <h2 class="title-outline text-3xl">Efectos de perfil</h2>
+          <p class="text-xs text-paper-muted dark:text-night-muted mt-1">Efectos de retrato y sellos de epíteto: ahora están ${on ? 'activados' : 'desactivados'} para todo el gremio. No se borra nada de lo comprado ni equipado.</p>
+          <div class="flex justify-end mt-3"><button onclick="saveProfileEffects(${!on})" class="${DM_GOLD}">${on ? 'Desactivar efectos' : 'Activar efectos'}</button></div>
+        </div>`;
+    }
+    async function saveProfileEffects(on) {
+      if (!configGuard()) return;
+      try {
+        await saveConfig('ui_flags', { ...(configRows.ui_flags || {}), profileEffects: Boolean(on) });
+        renderGlossary();
+        renderCharacter();
+        renderDM();
+        showToast(on ? 'Efectos de perfil activados' : 'Efectos de perfil desactivados');
+      } catch (e) { showToast(e.message); }
     }
 
     async function saveNotice(clear = false) {
@@ -8974,7 +9001,7 @@
       configRows[key] = value;
       dmLog('Cambió ' + (CONFIG_LABELS[key] || key), key, before);
     }
-    const CONFIG_LABELS = { seasons: 'las temporadas', mission: 'la misión secundaria', collections: 'las colecciones', sets: 'los conjuntos', epithets: 'los epítetos', levels: 'los niveles', notice: 'el aviso al gremio', events: 'los eventos', rules: 'las reglas', classes: 'las clases y habilidades', titles: 'los títulos', achievements: 'los logros', featured: 'el objeto de la semana', profile_cosmetic_catalog: 'la tienda de fondos' };
+    const CONFIG_LABELS = { seasons: 'las temporadas', mission: 'la misión secundaria', collections: 'las colecciones', sets: 'los conjuntos', epithets: 'los epítetos', levels: 'los niveles', notice: 'el aviso al gremio', events: 'los eventos', rules: 'las reglas', classes: 'las clases y habilidades', titles: 'los títulos', achievements: 'los logros', featured: 'el objeto de la semana', ui_flags: 'los efectos de perfil', profile_cosmetic_catalog: 'la tienda de fondos' };
 
     // Apunta una acción del máster. Si fue un cambio de configuración guarda lo que había, para poder deshacerlo.
     async function dmLog(action, key = null, before = null) {
