@@ -550,8 +550,18 @@
     :root:not(.dark) .shop-feat-tag { background: #F6EEDB; }
     .shop-feat-name { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.3rem; line-height: 1.05; }
     .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-    @media (min-width: 640px) { .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .shop-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.35rem; padding: 0.7rem 0.5rem; border: 1px solid var(--line); background: var(--cell); }
+    @media (min-width: 640px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .shop-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem; padding: 0.55rem 0.45rem; border: 1px solid var(--line); background: var(--cell); }
+    .shop-item--compact { min-width: 0; }
+    .shop-item--compact .shop-item-name { font-size: 0.88rem; }
+    .shop-item--compact .shop-item-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.2em; font-size: 0.7rem; line-height: 1.1rem; }
+    .shop-category-tabs { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
+    .shop-category-tab { flex: 0 0 auto; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 0.75rem; font-size: 0.72rem; white-space: nowrap; }
+    .shop-category-tab[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.1); }
+    .guild-view-tabs { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.25rem 0 0.4rem; scrollbar-width: thin; }
+    .guild-view-tab { flex: 0 0 auto; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; font-size: 0.72rem; white-space: nowrap; }
+    .guild-view-tab[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.1); }
     .shop-item .bag-cell { width: 3rem; cursor: default; }
     .shop-item-name { font-size: 0.95rem; line-height: 1.15; }
     .shop-item .btn-gold { margin-top: auto; }
@@ -3564,6 +3574,8 @@
     }
     let bagFilter = 'all'; // 'all', un hueco o 'consumable'
     let bagSel = null;     // unidad (user_items.id) cuya ficha está abierta
+    let bagShopCategory = 'equipment';
+    let guildView = 'resumen';
     const LOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
     function seenItemsKey() { return 'lexium-seen-items-' + currentUser.id; }
     function seenItems() { try { const v = JSON.parse(localStorage.getItem(seenItemsKey())); return Array.isArray(v) ? new Set(v) : null; } catch (e) { return null; } }
@@ -3930,7 +3942,7 @@
       renderGlossary();
       showToast(id ? `Llevas «${profileCosmeticById(slot, id).name}»` : `Has quitado el ${PROFILE_COSMETIC_SLOTS.find(s => s.id === slot).name.toLowerCase()}`);
     }
-    function cosmeticShopBlock(me, section) {
+    function cosmeticShopBlock(me, section, category = 'all') {
       const backgrounds = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === 'plate' && item.price && item.for_sale !== false);
       const ownedBackgrounds = profileCosmeticsReady ? new Set(profileCosmeticsOwned(currentUser.id, 'plate').map(item => item.id)) : new Set();
       const currentBackground = equippedProfileCosmetic(currentUser.id, 'plate');
@@ -3941,11 +3953,11 @@
           : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
             : `<button onclick="equipProfileCosmetic('plate', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
           : `<button onclick="buyProfileCosmetic('${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
-        return `<div class="shop-item">
+        return `<div class="shop-item shop-item--compact">
           <div class="shop-cosmetic-preview">${profileCosmeticPreview('plate', id)}</div>
           <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span>
           <p class="shop-item-name">${esc(item.name)}</p>
-          <p class="text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
+          <p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
           ${action}
         </div>`;
       }).join('');
@@ -3957,22 +3969,22 @@
           ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Lo llevas</span>'
             : `<button onclick="equipFrame('${item.id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
           : `<button onclick="buyCosmeticFrame('${item.id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price} de oro</button>`;
-        return `<div class="shop-item">
+        return `<div class="shop-item shop-item--compact">
           <div class="shop-cosmetic-preview">${framePreview(item.id)}</div>
           <p class="shop-item-name">${esc(FRAMES[item.id].name)}</p>
-          <p class="text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
+          <p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
           ${action}
         </div>`;
       }).join('');
       return `
         <div class="${section}">
           ${flourish('Galería de retratos')}
-          <h3 class="title-outline text-2xl text-center mt-3">Escenarios de leyenda</h3>
-          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Elige el ambiente de tu ficha: fondos estáticos por 2.000 de oro y animados por 3.000.</p>
+          ${category !== 'frames' ? `<h3 class="title-outline text-2xl text-center mt-3">Escenarios de leyenda</h3>
+          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Fondos para dar atmósfera a tu ficha.</p>` : ''}
           ${!profileCosmeticsReady ? '<p class="quote text-sm text-center mt-3">Ejecuta user_profile_cosmetics.sql en Supabase para comprar y guardar fondos.</p>' : ''}
-          ${backgroundProducts ? `<div class="shop-grid mt-4">${backgroundProducts}</div>` : ''}
-          <div class="rule mt-6"><span class="quote text-xs">Marcos del retrato</span></div>
-          ${!framesReady ? '<p class="quote text-sm text-center mt-3">No se han podido cargar los marcos. Comprueba el esquema de marcos y vuelve a intentarlo.</p>' : `<p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Marcos animados para el retrato; los de temporada siguen siendo exclusivos.</p><div class="shop-grid mt-4">${frameProducts}</div>`}
+          ${category !== 'frames' ? (backgroundProducts ? `<div class="shop-grid mt-3">${backgroundProducts}</div>` : '<p class="quote text-sm text-center mt-4">No hay fondos disponibles.</p>') : ''}
+          ${category !== 'backgrounds' ? `<div class="rule ${category === 'frames' ? '' : 'mt-6'}"><span class="quote text-xs">Marcos del retrato</span></div>
+          ${!framesReady ? '<p class="quote text-sm text-center mt-3">No se han podido cargar los marcos. Comprueba el esquema de marcos y vuelve a intentarlo.</p>' : `<p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Marcos animados para el retrato; los de temporada siguen siendo exclusivos.</p><div class="shop-grid mt-3">${frameProducts}</div>`}` : ''}
         </div>`;
     }
     async function equipFrame(id) {
@@ -4886,6 +4898,47 @@
       panel.innerHTML = hero + epi + attrsBlock() + bookBlock() + frameChooser() + profileCosmeticChooser() + classChooser() + achievementsLegend();
     }
 
+    function guildSummaryBlock() {
+      const members = Object.keys(profiles).length;
+      const myStats = guild[currentUser.id];
+      const boss = dungeon && dungeon.boss ? `${dungeon.boss.name} · ${Math.max(0, dungeon.boss.hp - dungeon.dealt).toLocaleString('es')} de vida` : 'Mazmorra conquistada';
+      const season = activeSeason();
+      const mission = missionFor(weekKey(Date.now()));
+      const progress = mission ? missionProgress(mission) : null;
+      const recent = chronicle(3);
+      return `
+        <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-4 sm:p-5">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Vista rápida</p><h2 class="title-outline text-2xl">El gremio</h2></div>
+            <p class="text-xs text-paper-muted dark:text-night-muted">${members} ${members === 1 ? 'miembro' : 'miembros'} · ${Math.round(myStats.week || 0)} XP esta semana</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2 mt-4">
+            <button type="button" onclick="setGuildView('mazmorra')" class="text-left border border-paper-border dark:border-night-border p-3 hover:border-paper-accent dark:hover:border-night-accent">
+              <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Mazmorra</span><span class="block word-title text-lg mt-1">${esc(boss)}</span>
+            </button>
+            <button type="button" onclick="setGuildView('retos')" class="text-left border border-paper-border dark:border-night-border p-3 hover:border-paper-accent dark:hover:border-night-accent">
+              <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${season ? 'Temporada' : 'Reto de la semana'}</span>
+              <span class="block word-title text-lg mt-1">${esc(season ? season.name : mission ? mission.name : 'Sin reto activo')}</span>
+              <span class="text-xs text-paper-muted dark:text-night-muted">${season ? `${Math.max(1, Math.ceil((season.toMs - Date.now()) / 86400000))} días restantes` : progress ? `${Math.min(progress.total, mission.target)} / ${mission.target} aportaciones` : 'Consulta los retos del gremio'}</span>
+            </button>
+            <button type="button" onclick="setGuildView('miembros')" class="text-left border border-paper-border dark:border-night-border p-3 hover:border-paper-accent dark:hover:border-night-accent">
+              <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tu semana</span><span class="block word-title text-lg mt-1">${esc(authorName(currentUser.id))}</span>
+              <span class="text-xs text-paper-muted dark:text-night-muted">${Math.round(myStats.week || 0)} XP · ver clasificación</span>
+            </button>
+          </div>
+          ${recent.length ? `<div class="mt-4 pt-3 border-t border-paper-border/60 dark:border-night-border/60">
+            <div class="flex items-center justify-between gap-2"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Actividad reciente</p><button type="button" onclick="setGuildView('actividad')" class="plain text-xs underline">Ver toda</button></div>
+            <ul class="mt-2 space-y-1.5">${recent.map(event => `<li class="flex items-center gap-2 text-xs"><i class="gi gi-${event.icon} text-paper-accent dark:text-night-accent"></i><span class="flex-1 min-w-0 truncate">${esc(event.text)}</span><span class="text-paper-muted dark:text-night-muted whitespace-nowrap">${esc(daysAgo(event.at))}</span></li>`).join('')}</ul>
+          </div>` : ''}
+        </div>`;
+    }
+
+    function setGuildView(view) {
+      if (!['resumen', 'actividad', 'mazmorra', 'retos', 'miembros'].includes(view)) return;
+      guildView = view;
+      renderGuild();
+    }
+
     function renderGuild() {
       const panel = document.getElementById('guildPanel');
       if (!currentUser || !guild[currentUser.id]) { panel.innerHTML = ''; return; }
@@ -4944,7 +4997,18 @@
       }).join('');
 
       const cards = `<div class="grid ${Object.keys(profiles).length === 1 ? 'grid-cols-1' : 'grid-cols-2'} ${{ 1: '', 2: '', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[cardCols(Object.keys(profiles).length)] || ''} gap-2 sm:gap-3 items-stretch">${members}</div>`;
-      panel.innerHTML = helpLink() + seasonBlock() + dungeonPanel() + missionBlock() + weeklyBlock() + cards + duelsBlock() + chronicleBlock();
+      const views = {
+        resumen: ['Resumen', () => guildSummaryBlock() + helpLink()],
+        actividad: ['Actividad', () => chronicleBlock() || '<p class="quote text-sm text-center py-8">Todavía no hay actividad reciente.</p>'],
+        mazmorra: ['Mazmorra y temporada', () => seasonBlock() + dungeonPanel()],
+        retos: ['Retos', () => missionBlock() + weeklyBlock() + duelsBlock() + tradesBlock()],
+        miembros: ['Miembros', () => cards]
+      };
+      if (!views[guildView]) guildView = 'resumen';
+      const tabs = `<div class="guild-view-tabs" role="group" aria-label="Secciones del gremio">
+        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === guildView}" onclick="setGuildView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
+      </div>`;
+      panel.innerHTML = tabs + views[guildView][1]();
     }
 
     async function updateMyProfile(changes, okMessage) {
@@ -6277,8 +6341,16 @@
           </div>` : '<p class="quote text-sm text-center mt-4">No llevas nada más encima.</p>'}
         </div>`;
 
-      const stock = Object.values(itemsById).filter(it => it.for_sale && it.price > 0 && it.kind !== 'relic').sort((a, b) => a.price - b.price);
-      const f = featuredItem();
+      const shopCategories = {
+        equipment: ['Equipo', Object.values(itemsById).filter(it => it.kind === 'gear')],
+        consumables: ['Consumibles', Object.values(itemsById).filter(it => it.kind === 'consumable')],
+        backgrounds: ['Fondos', null],
+        frames: ['Marcos', null]
+      };
+      if (!shopCategories[bagShopCategory]) bagShopCategory = 'equipment';
+      const stock = (shopCategories[bagShopCategory][1] || []).filter(it => it.for_sale && it.price > 0)
+        .sort((a, b) => a.price - b.price || a.name.localeCompare(b.name, 'es'));
+      const f = bagShopCategory === 'equipment' ? featuredItem() : null;
       const boughtIt = f && ledger.some(l => l.user_id === currentUser.id && l.reason === 'Objeto de la semana ' + f.week);
       const fr = f ? (RARITY[f.item.rarity] || RARITY['común']).color : '';
       const weekly = f ? `
@@ -6288,19 +6360,37 @@
             <div class="min-w-0 flex-1"><p class="shop-feat-name">${esc(f.item.name)}</p><p class="text-sm opacity-85">${esc(effectText(f.item))}</p><p class="text-xs text-paper-muted dark:text-night-muted">Hasta el domingo · uno por persona</p></div>
           </div>
           <p class="text-right mt-2">${boughtIt ? '<span class="text-xs text-paper-muted dark:text-night-muted">Ya lo has comprado</span>' : `<button onclick="buyFeatured()" class="btn-gold"${me.gold >= priceFor(f, me) ? '' : ' disabled'}>Comprar · ${priceFor(f, me)} de oro</button>`}</p>` : '';
-      const shop = `
-        <div class="${section}">
-          ${flourish('Tienda')}
-          ${weekly}
-          ${stock.length ? `<div class="shop-grid mt-4">
-            ${stock.map(it => { const col = (RARITY[it.rarity] || RARITY['común']).color, pr = priceFor(it, me); return `<div class="shop-item" title="${esc(effectText(it))}">
-              <span class="bag-cell r-${RARITY_ORDER.indexOf(it.rarity)}" style="--r:${col}"><span class="bag-in">${art(it.image, it.icon, 'w-8 h-8', 'text-3xl', col)}</span></span>
-              <p class="shop-item-name">${esc(it.name)}</p><p class="text-xs text-paper-muted dark:text-night-muted">${esc(effectText(it))}</p>
-              <button onclick="buyItem('${esc(it.id)}')" class="btn-gold btn-sm"${me.gold >= pr ? '' : ' disabled'}>${pr} de oro</button></div>`; }).join('')}
-          </div>` : (f ? '' : '<p class="quote text-sm text-center mt-4">La tienda está vacía.</p>')}
-        </div>`;
-      const cosmetics = cosmeticShopBlock(me, section);
-      panel.innerHTML = purse + chests + tradesBlock() + grid + setsBlock() + shop + cosmetics;
+      const shopTabs = `<div class="shop-category-tabs" role="group" aria-label="Categorías de la tienda">
+        ${Object.entries(shopCategories).map(([id, [label]]) => `<button type="button" aria-pressed="${id === bagShopCategory}" onclick="setBagShopCategory('${id}')" class="shop-category-tab">${label}</button>`).join('')}
+      </div>`;
+      const shopProducts = bagShopCategory === 'backgrounds' ? cosmeticShopBlock(me, section, 'backgrounds')
+        : bagShopCategory === 'frames' ? cosmeticShopBlock(me, section, 'frames')
+          : `<div class="${section}">
+              ${flourish(bagShopCategory === 'equipment' ? 'Equipo' : 'Consumibles')}
+              ${weekly}
+              ${stock.length ? `<div class="shop-grid mt-3">
+                ${stock.map(it => { const col = (RARITY[it.rarity] || RARITY['común']).color, pr = priceFor(it, me); return `<div class="shop-item shop-item--compact" title="${esc(effectText(it))}">
+                  <span class="bag-cell r-${RARITY_ORDER.indexOf(it.rarity)}" style="--r:${col}"><span class="bag-in">${art(it.image, it.icon, 'w-8 h-8', 'text-3xl', col)}</span></span>
+                  <p class="shop-item-name">${esc(it.name)}</p><p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(effectText(it))}</p>
+                  <button onclick="buyItem('${esc(it.id)}')" class="btn-gold btn-sm"${me.gold >= pr ? '' : ' disabled'}>${pr.toLocaleString('es')} de oro</button></div>`; }).join('')}
+              </div>` : (f ? '' : '<p class="quote text-sm text-center mt-4">No hay productos disponibles en esta categoría.</p>')}
+            </div>`;
+      const shop = `<div class="space-y-3">
+        <div class="${section} !p-3 sm:!p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">${flourish('Tienda')}<span class="text-xs text-paper-muted dark:text-night-muted">${me.gold.toLocaleString('es')} de oro</span></div>
+          </div>
+          <div class="mt-3">${shopTabs}</div>
+        </div>
+        ${shopProducts}
+      </div>`;
+      panel.innerHTML = purse + chests + tradesBlock() + grid + setsBlock() + shop;
+    }
+
+    function setBagShopCategory(category) {
+      if (!['equipment', 'consumables', 'backgrounds', 'frames'].includes(category)) return;
+      bagShopCategory = category;
+      renderBag();
     }
 
     // Precio de la tienda para una persona (con su descuento) y lo que le dan al vender
