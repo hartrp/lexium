@@ -1128,8 +1128,10 @@
 
     .app-header-actions { min-width: 0; }
     .app-brand { min-width: 0; }
+    .app-brand-mark { width: 2rem; height: 2rem; flex: none; color: var(--gold); }
     #btnDM:not(.hidden) { display: flex; }
     #btnBack { display: inline-flex; width: 2.25rem; height: 2.25rem; flex: none; align-items: center; justify-content: center; border: 1px solid var(--line); border-color: var(--line) !important; border-radius: 0.65rem; color: var(--ink2); transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+    #btnBack[hidden] { display: none; }
     #btnBack:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.08); }
     #btnBack:disabled { opacity: 0.42; cursor: not-allowed; }
     .app-header-actions button:focus-visible, #btnBack:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -1140,7 +1142,7 @@
       header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--deep) !important; }
       .app-header-bar { min-width: 0; flex-wrap: wrap; gap: 0.4rem; padding: 0.55rem 0.65rem; }
       .app-brand { gap: 0.3rem; }
-      .app-brand > .gi { font-size: 1.45rem !important; }
+      .app-brand-mark { width: 1.65rem; height: 1.65rem; }
       .app-brand h1 { font-size: 1.75rem !important; line-height: 1; }
       .app-header-actions { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 0.1rem; }
       .app-header-actions button { min-width: 2rem; padding: 0.4rem !important; }
@@ -1200,15 +1202,15 @@
   <header class="sticky top-0 z-30 backdrop-blur-md bg-paper-light/90 dark:bg-night-bg/90 border-b border-paper-border dark:border-night-border">
     <div class="app-header-bar max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
       <div class="flex min-w-0 items-center gap-2">
-        <button type="button" id="btnBack" onclick="goBack()" aria-label="Volver" title="Volver" disabled><i class="gi gi-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" id="btnBack" onclick="goBack()" aria-label="Volver" title="Volver" disabled><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
         <div class="app-brand flex items-center gap-3">
-        <i class="gi gi-spell-book text-3xl text-paper-accent dark:text-night-accent"></i>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="app-brand-mark" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 7.5C10.4 5.8 7.9 5 4 5v14c3.9 0 6.4.8 8 2.5 1.6-1.7 4.1-2.5 8-2.5V5c-3.9 0-6.4.8-8 2.5Z"></path>
+          <path d="M12 7.5v14"></path>
+          <path d="M7 9h2M7 12h2m6-3h2m-2 3h2"></path>
+        </svg>
         <div>
           <h1 class="title-outline text-3xl sm:text-4xl">Lexium</h1>
-          <div class="flex items-center gap-2 mt-0.5">
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span id="syncStatusText" class="hidden sm:inline text-sm italic text-paper-muted dark:text-night-muted">Sin conectar</span>
-          </div>
         </div>
         </div>
       </div>
@@ -2158,7 +2160,6 @@
       updateBackButton();
       bindBackGesture();
       renderGlossary();
-      updateStatus();
       setLookupSource(lookupSource);
       renderToneOptions();
       // onAuthStateChange avisa también de la sesión inicial guardada en el navegador.
@@ -2181,7 +2182,6 @@
         profiles = {};
         showAuth(true);
         renderGlossary();
-        updateStatus();
         applyAIAccess();
         return;
       }
@@ -2248,19 +2248,6 @@
     async function signOut() {
       closeSettingsModal();
       await sb.auth.signOut();
-    }
-
-    function updateStatus() {
-      const dot = document.getElementById('syncStatusDot');
-      const txt = document.getElementById('syncStatusText');
-      if (currentUser) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        const me = guild[currentUser.id];
-        txt.textContent = displayName(currentUser.id);
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        txt.textContent = 'Sin conectar';
-      }
     }
 
     function renderRpgHud() {
@@ -2403,7 +2390,6 @@
       // Las palabras guardadas con atmósferas antiguas o borradas se muestran con su equivalente
       glossary.forEach(w => { w.tone = normalizeTone(w.tone); w.tone2 = secondTone(w.tone2, w.tone); });
       renderGlossary();
-      updateStatus();
       applyAIAccess();
       if (notify) showToast('Grimorio actualizado');
       checkNews();
@@ -2435,6 +2421,7 @@
       const button = document.getElementById('btnBack');
       if (!button) return;
       const canGoBack = hasBackSubview() || appTabHistory.length > 0 || currentTab !== 'character';
+      button.hidden = !canGoBack;
       button.disabled = !canGoBack;
       button.title = canGoBack ? 'Volver' : 'Estás en el inicio';
       button.setAttribute('aria-label', button.title);
@@ -5827,7 +5814,6 @@
       renderBag();
       renderCharacter();
       updateBackButton();
-      updateStatus();
       renderDaily();
       const query = (document.getElementById('glossarySearch')?.value || '').toLowerCase().trim();
       const tone = document.getElementById('glossaryToneFilter')?.value || 'Todas';
@@ -5859,12 +5845,19 @@
       const grid = document.getElementById('glossaryGrid');
       renderToneCollection();
       if (filtered.length === 0) {
-        const empty = glossary.length === 0
-          ? 'El grimorio está vacío. Apunta tu primera palabra.'
-          : byAuthor.length === 0 && grimView === 'mine'
-            ? 'Tu grimorio está vacío. Apunta tu primera palabra o recoge alguna del grimorio del gremio.'
-            : 'No se encontraron palabras con esa búsqueda.';
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted text-sm">${empty}</div>`;
+        if (glossary.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted">
+            <p class="text-sm">El grimorio del gremio está vacío. Empieza apuntando una palabra.</p>
+            <button type="button" onclick="openAddModal()" class="section-primary-action btn-sm mt-4"><i class="gi gi-quill-ink mr-1" aria-hidden="true"></i>Apuntar la primera palabra</button>
+          </div>`;
+        } else if (byAuthor.length === 0 && grimView === 'mine') {
+          grid.innerHTML = `<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted">
+            <p class="text-sm">Tu grimorio está vacío. Apunta una palabra o encuentra una en el grimorio del gremio.</p>
+            <button type="button" onclick="setGrimView('guild')" class="section-primary-action btn-sm mt-4"><i class="gi gi-book-cover mr-1" aria-hidden="true"></i>Explorar el grimorio del gremio</button>
+          </div>`;
+        } else {
+          grid.innerHTML = '<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted text-sm">No se encontraron palabras con esa búsqueda.</div>';
+        }
         return;
       }
 
@@ -10035,7 +10028,6 @@
       if (error) { showToast('No se pudo guardar el nombre: ' + error.message); return; }
       profiles[data.id] = data;
       renderGlossary();
-      updateStatus();
       showToast('Nombre de autora actualizado');
     }
 
