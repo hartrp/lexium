@@ -94,6 +94,7 @@
                      text-shadow: 1px 1px 2px var(--deep-shadow); letter-spacing: 0; line-height: 1.1; }
     /* Palabras del grimorio: gótica rellena, legible */
     .word-title { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-weight: 400; line-height: 1.05; text-shadow: 1px 1px 2px var(--deep-shadow); }
+    .daily-word-definition { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
     .dropcap { color: var(--gold); }
 
     /* Rótulos diminutos en versales espaciadas */
@@ -154,9 +155,12 @@
     nav button .gi { font-size: 1.5em; opacity: 0.55; }
     nav button.font-medium .gi { color: var(--gold); opacity: 1; }
 
-    /* En móvil las cuatro pestañas se reparten el ancho, con el icono encima del nombre */
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, main > section, #characterPanel, #bagPanel, #guildPanel, #adventurePanel { min-width: 0; }
+
+    /* En móvil las pestañas se reparten el ancho, con el icono encima del nombre */
     @media (max-width: 639px) {
-      header nav { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 !important; padding-left: 0.25rem; padding-right: 0.25rem; overflow: visible !important; }
+      header nav:not(.app-nav) { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 !important; padding-left: 0.25rem; padding-right: 0.25rem; overflow: visible !important; }
       header nav button { flex-direction: column; justify-content: center; min-width: 0; gap: 3px !important; padding: 0.45rem 0 0.4rem !important; font-size: 8.5px; letter-spacing: 0.08em; white-space: normal !important; }
       header nav button .gi { font-size: 1.3rem; }
       #glossaryCount, .tab-long { display: none; }
@@ -172,7 +176,7 @@
 
     /* Impresión o PDF: solo las fichas del grimorio, en tinta sobre blanco */
     @media print {
-      header, #ranksPanel, #dungeonStrip, #dailyPanel, #toast, #authView, #addModal, #settingsModal, #tonesModal, #view-reverse, #view-review, #view-character, #view-bag, #view-guild, #view-adventure, #view-dm, #dmBossModal, #dmItemModal, #lootModal, #tradeModal, #helpModal, #welcomeModal, #notifModal, #newsModal, .no-print, .ribbon-wrap { display: none !important; }
+      header, #ranksPanel, #dungeonStrip, #wordOfDayPanel, #recentWordsPanel, #toast, #authView, #addModal, #settingsModal, #tonesModal, #view-reverse, #view-review, #view-character, #view-bag, #view-guild, #view-adventure, #view-dm, #dmBossModal, #dmItemModal, #lootModal, #tradeModal, #helpModal, #welcomeModal, #notifModal, #newsModal, .no-print, .ribbon-wrap { display: none !important; }
       html { font-size: 12px; }
       body::before { display: none !important; }
       body, #view-glossary article { background: #fff !important; background-image: none !important; color: #000 !important; }
@@ -200,9 +204,9 @@
     #toast { font-family: 'EB Garamond', Georgia, serif; text-transform: none; letter-spacing: 0; font-size: 1rem !important; }
     /* Botones de icono de la cabecera, sin caja */
     header > div button:not([class*="bg-paper-ink"]) { border-color: transparent !important; }
-    #btnDM { display: none; }
     /* Punto de aviso en las pestañas: hay algo pendiente */
     .app-nav { display: flex; gap: 1.25rem; overflow-x: auto; }
+    #tab-dm { display: none !important; }
     .nav-label-short { display: none; }
     header nav button[id^="tab-"] { position: relative; }
     .nav-badge { position: absolute; top: 2px; right: -10px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 9999px; background: var(--gold); color: #06080F;
@@ -536,6 +540,15 @@
     .char-doll { position: relative; isolation: isolate; padding: 1.1rem 0.65rem; border: 1px solid rgba(201, 162, 75, 0.58); background: radial-gradient(ellipse at center, rgba(201, 162, 75, 0.16), transparent 52%), linear-gradient(145deg, #192237, #090D17 72%); box-shadow: inset 0 0 0 4px #0B0F1A, inset 0 0 0 5px rgba(201, 162, 75, 0.28), 0 8px 18px rgba(10, 12, 20, 0.16); }
     .char-doll::before { position: absolute; z-index: 0; inset: 0.42rem; border: 1px solid rgba(201, 162, 75, 0.2); content: ''; pointer-events: none; }
     .char-doll > div { position: relative; z-index: 1; }
+    .char-slot-wrap { position: relative; z-index: 2; min-width: 0; }
+    .char-slot-wrap.is-picker-open { z-index: 30; }
+    .char-doll > div.char-doll-slot-open { z-index: 31 !important; }
+    #characterAppearanceContent { scroll-margin-top: 1rem; }
+    .slot-picker { position: absolute; z-index: 40; bottom: calc(100% + 0.55rem); width: min(80vw, 23rem); max-height: min(42vh, 20rem); overflow: auto; padding: 0.8rem; border: 1px solid rgba(201, 162, 75, 0.72); background: var(--cell); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(201, 162, 75, 0.07); }
+    .char-slot-wrap--left .slot-picker { left: 0; }
+    .char-slot-wrap--right .slot-picker { right: 0; }
+    .slot-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.1rem; }
+    .slot-picker-close { display: inline-flex; width: 1.8rem; height: 1.8rem; flex: none; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--ink2); font-family: sans-serif; font-size: 0.9rem; }
     :root:not(.dark) .char-doll { background: radial-gradient(ellipse at center, rgba(232, 200, 119, 0.22), transparent 52%), linear-gradient(145deg, #655238, #302719 72%); box-shadow: inset 0 0 0 4px #3B3020, inset 0 0 0 5px rgba(232, 200, 119, 0.3), 0 8px 18px rgba(58, 45, 23, 0.2); }
     .gslot { position: relative; aspect-ratio: 1; height: auto !important; min-height: 0; padding: 0.32rem 0.18rem 0.28rem; gap: 0.12rem; overflow: hidden; border-color: rgba(201, 162, 75, 0.52); background: linear-gradient(155deg, rgba(201, 162, 75, 0.09), transparent 48%), linear-gradient(180deg, #141B2E, #0B0F1A); box-shadow: inset 0 0 0 2px rgba(201, 162, 75, 0.08), 0 3px 8px rgba(0, 0, 0, 0.24); transition: background-color 140ms ease, border-color 140ms ease; }
     :root:not(.dark) .gslot { border-color: rgba(232, 200, 119, 0.68); background: linear-gradient(155deg, rgba(232, 200, 119, 0.2), transparent 48%), linear-gradient(180deg, #655238, #3B3020); box-shadow: inset 0 0 0 2px rgba(232, 200, 119, 0.12), 0 3px 8px rgba(10, 8, 3, 0.25); }
@@ -562,6 +575,8 @@
       .big-portrait { width: 9.25rem; height: 13.25rem; }
     }
     @media (max-width: 360px) {
+      .rpg-hud-chip-action { display: none; }
+      .rpg-hud-chip { gap: 0.25rem; }
       .char-doll { grid-template-columns: 3rem 8.5rem 3rem !important; column-gap: 0.2rem !important; }
       .char-doll > div[style*="grid-area:s"] { width: 3rem; }
       .gslot { width: 3rem !important; }
@@ -1035,22 +1050,61 @@
     details > summary { list-style-position: outside; }
     .rpg-hud { display: none; }
     .rpg-hud.is-empty { display: none !important; }
-    .rpg-hud-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-    .rpg-hud-inner--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rpg-hud-chip { display: flex; min-width: 0; min-height: 2.65rem; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.32rem 0.45rem; border: 1px solid rgba(201, 162, 75, 0.38); border-radius: 9999px; background: linear-gradient(135deg, rgba(201, 162, 75, 0.1), var(--cell) 72%); color: var(--ink); font-size: 0.68rem; white-space: nowrap; }
-    .rpg-hud-chip > .gi { flex: none; color: var(--gold); font-size: 0.95rem; }
-    .rpg-hud-xp { color: var(--ink2); font-size: 0.58rem; }
-    .dark .rpg-hud-xp { color: var(--night-muted); }
-    .rpg-hud-gold { color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.95rem; }
+    .rpg-hud-inner { min-width: 0; }
+    .rpg-hud-panel { padding: 0.55rem 0.65rem; border: 1px solid rgba(201, 162, 75, 0.38); border-radius: 0.85rem; background: linear-gradient(120deg, rgba(201, 162, 75, 0.08), var(--cell) 72%); }
+    .rpg-hud-identity { display: flex; min-width: 0; align-items: center; gap: 0.5rem; }
+    .rpg-hud-avatar { display: flex; width: 2rem; height: 2rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 50%; color: var(--gold); background: radial-gradient(circle at 35% 30%, rgba(201, 162, 75, 0.2), var(--deep) 72%); font-size: 1rem; }
+    .rpg-hud-player { flex: 1; min-width: 0; }
+    .rpg-hud-player strong, .rpg-hud-player small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rpg-hud-player strong { color: var(--ink); font-size: 0.78rem; font-weight: 500; line-height: 1.1; }
+    .rpg-hud-player small { margin-top: 0.12rem; color: var(--ink2); font-size: 0.58rem; }
+    .dark .rpg-hud-player small { color: var(--night-muted); }
+    .rpg-hud-level { flex: none; padding: 0.28rem 0.42rem; border: 1px solid rgba(201, 162, 75, 0.5); color: var(--gold); font: 700 0.57rem 'Cinzel', serif; letter-spacing: 0.05em; }
+    .rpg-hud-progress-copy { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.42rem 0 0.2rem; color: var(--ink2); font-size: 0.57rem; }
+    .dark .rpg-hud-progress-copy { color: var(--night-muted); }
+    .rpg-hud-progress-copy strong { color: var(--gold); font-size: 0.6rem; font-weight: 600; white-space: nowrap; }
+    .rpg-hud-track { height: 0.32rem; overflow: hidden; border: 1px solid rgba(201, 162, 75, 0.38); background: var(--deep); }
+    .rpg-hud-track > span { display: block; height: 100%; background: linear-gradient(90deg, #927132, #f0d483); box-shadow: 0 0 7px rgba(232, 200, 119, 0.42); }
+    .rpg-hud-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.48rem; }
+    .rpg-hud-resources--single { grid-template-columns: 1fr; }
+    .rpg-hud-chip { display: flex; min-width: 0; min-height: 2.2rem; align-items: center; gap: 0.34rem; padding: 0.3rem 0.42rem; border: 1px solid rgba(201, 162, 75, 0.26); border-radius: 0.65rem; color: var(--ink); background: var(--deep); text-align: left; }
+    .rpg-hud-chip > .gi { flex: none; color: var(--gold); font-size: 0.9rem; }
+    .rpg-hud-chip--life > .gi { color: #d98a82; }
+    .rpg-hud-chip strong { color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.9rem; font-weight: 400; white-space: nowrap; }
+    .rpg-hud-chip small { color: var(--ink2); font-size: 0.56rem; white-space: nowrap; }
+    .dark .rpg-hud-chip small { color: var(--night-muted); }
+    .rpg-hud-chip-label { display: flex; min-width: 0; flex-direction: column; line-height: 1.1; }
+    .rpg-hud-chip-action { overflow: hidden; margin-left: auto; color: var(--ink2); font-size: 0.52rem; text-overflow: ellipsis; white-space: nowrap; }
+    .dark .rpg-hud-chip-action { color: var(--night-muted); }
+    .rpg-hud-chip:hover { border-color: rgba(201, 162, 75, 0.58); }
+    .character-mobile-prestige { display: none; }
+
+    .app-header-actions { min-width: 0; }
+    .app-brand { min-width: 0; }
+    #btnDM:not(.hidden) { display: flex; }
+    #btnBack { display: inline-flex; width: 2.25rem; height: 2.25rem; flex: none; align-items: center; justify-content: center; border: 1px solid var(--line); border-color: var(--line) !important; border-radius: 0.65rem; color: var(--ink2); transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+    #btnBack:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.08); }
+    #btnBack:disabled { opacity: 0.42; cursor: not-allowed; }
+    .app-header-actions button:focus-visible, #btnBack:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     /* En móvil la navegación baja al pie, al alcance del pulgar */
     @media (max-width: 639px) {
-      header { position: static !important; }
+      header { position: sticky !important; top: 0; z-index: 30; }
       header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--deep) !important; }
-      .rpg-hud { position: sticky; top: 0; z-index: 25; display: block; padding: 0.45rem 0.65rem; border-bottom: 1px solid rgba(201, 162, 75, 0.28); background: color-mix(in srgb, var(--deep) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-      .rpg-hud-chip { min-height: 2.45rem; padding-inline: 0.3rem; font-size: 0.62rem; }
-      .rpg-hud-chip > .gi { font-size: 0.85rem; }
-      header nav.app-nav { position: fixed; left: 0.55rem; right: 0.55rem; bottom: calc(env(safe-area-inset-bottom) + 0.4rem); z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.1rem; overflow: hidden;
+      .app-header-bar { min-width: 0; flex-wrap: wrap; gap: 0.4rem; padding: 0.55rem 0.65rem; }
+      .app-brand { gap: 0.3rem; }
+      .app-brand > .gi { font-size: 1.45rem !important; }
+      .app-brand h1 { font-size: 1.75rem !important; line-height: 1; }
+      .app-header-actions { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 0.1rem; }
+      .app-header-actions button { min-width: 2rem; padding: 0.4rem !important; }
+      .app-header-actions #btnAddWord { padding-inline: 0.55rem !important; }
+      #btnBack { width: 2rem; height: 2rem; }
+      .rpg-hud { display: block; padding: 0 0.65rem 0.55rem; background: var(--deep); }
+      .rpg-hud-panel { padding: 0.48rem 0.52rem; border-radius: 0.72rem; }
+      .rpg-hud-chip { min-height: 2.05rem; padding-inline: 0.34rem; }
+      .character-desktop-stats { display: none !important; }
+      .character-mobile-prestige { display: flex; align-items: center; justify-content: center; gap: 0.35rem; margin-top: 0.8rem; color: var(--gold); font-size: 0.72rem; }
+      header nav.app-nav { position: fixed; left: 0.55rem; right: 0.55rem; bottom: calc(env(safe-area-inset-bottom) + 0.4rem); z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.1rem; overflow: hidden !important;
                            padding: 0.25rem; border: 1px solid rgba(201, 162, 75, 0.54) !important; border-radius: 1rem; background: linear-gradient(180deg, color-mix(in srgb, var(--cell) 96%, transparent), var(--deep)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.04); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
       header nav.app-nav button[id^="tab-"]:not(.plain) { min-width: 0; flex-direction: column; justify-content: center; gap: 0.15rem; font-size: 8px !important; letter-spacing: 0.035em; border-bottom-width: 0 !important; border-top: 2px solid transparent; border-radius: 0.75rem; padding: 0.4rem 0 0.45rem !important; }
       header nav.app-nav button[id^="tab-"] > i { font-size: 1rem; line-height: 1; }
@@ -1059,7 +1113,6 @@
       header nav button.font-medium { border-top-color: transparent !important; background: radial-gradient(ellipse at 50% 0, rgba(201, 162, 75, 0.2), transparent 78%); color: var(--gold) !important; }
       header nav button.font-medium > i { opacity: 1; filter: drop-shadow(0 0 5px rgba(232, 200, 119, 0.45)); }
       #tab-dm { display: none !important; }
-      #btnDM:not(.hidden) { display: inline-flex; }
       main { padding-bottom: 6.5rem !important; }
       #toast { bottom: 5.5rem !important; left: 1rem; right: 1rem; text-align: center; }
       .shop-feature-card { grid-template-columns: 1fr; }
@@ -1100,8 +1153,10 @@
   </div>
 
   <header class="sticky top-0 z-30 backdrop-blur-md bg-paper-light/90 dark:bg-night-bg/90 border-b border-paper-border dark:border-night-border">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
+    <div class="app-header-bar max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex min-w-0 items-center gap-2">
+        <button type="button" id="btnBack" onclick="goBack()" aria-label="Volver" title="Volver" disabled><i class="gi gi-chevron-left" aria-hidden="true"></i></button>
+        <div class="app-brand flex items-center gap-3">
         <i class="gi gi-spell-book text-3xl text-paper-accent dark:text-night-accent"></i>
         <div>
           <h1 class="title-outline text-3xl sm:text-4xl">Lexium</h1>
@@ -1110,43 +1165,34 @@
             <span id="syncStatusText" class="hidden sm:inline text-sm italic text-paper-muted dark:text-night-muted">Sin conectar</span>
           </div>
         </div>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="openAddModal()" class="px-3.5 py-2 rounded-md bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg text-xs sm:text-sm font-medium hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
+      <div class="app-header-actions flex items-center gap-2">
+        <button id="btnAddWord" onclick="openAddModal()" class="px-3.5 py-2 rounded-md bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg text-xs sm:text-sm font-medium hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
           <i class="gi gi-quill-ink text-base"></i> <span class="hidden sm:inline">Apuntar palabra</span>
         </button>
         <button onclick="switchTab('reverse')" title="Magia inversa: buscar palabras desde una idea" aria-label="Magia inversa" class="p-2 rounded-md border border-paper-border dark:border-night-border hover:bg-paper-card dark:hover:bg-night-card transition">
           <i class="gi gi-crystal-ball"></i>
         </button>
-        
-        <button onclick="switchTab('dm')" id="btnDM" title="Panel de máster" class="hidden p-2 rounded-md border border-paper-border dark:border-night-border">
-          <i class="gi gi-castle"></i>
-        </button>
         <button onclick="openNotifs()" id="btnNotifs" title="Avisos" class="p-2 rounded-md border border-paper-border dark:border-night-border hover:bg-paper-card dark:hover:bg-night-card transition">
           <i class="gi gi-ringing-bell"></i>
         </button>
-
-        <button onclick="toggleTheme()" title="Cambiar modo de lectura" class="p-2 rounded-md border border-paper-border dark:border-night-border hover:bg-paper-card dark:hover:bg-night-card transition">
-          <i id="themeIcon" class="gi gi-sun"></i>
-        </button>
-
-        <button onclick="openSettingsModal()" title="Cuenta y copias de seguridad" class="p-2 rounded-md border border-paper-border dark:border-night-border hover:bg-paper-card dark:hover:bg-night-card transition relative">
+        <button onclick="openSettingsModal()" title="Configuración" aria-label="Configuración" class="p-2 rounded-md border border-paper-border dark:border-night-border hover:bg-paper-card dark:hover:bg-night-card transition relative">
           <i class="gi gi-cog"></i>
         </button>
       </div>
     </div>
 
-    <div id="seasonAccessBanner" class="max-w-5xl w-full mx-auto px-4"></div>
     <nav class="app-nav max-w-5xl mx-auto px-4 text-[11px] border-t border-paper-border/50 dark:border-night-border/50">
-      <button onclick="switchTab('glossary')" id="tab-glossary" aria-label="Grimorio" title="Grimorio" class="py-2.5 border-b-2 border-paper-ink dark:border-night-accent font-medium whitespace-nowrap transition flex items-center gap-1.5">
+      <button onclick="switchTab('glossary')" id="tab-glossary" aria-label="Grimorio" title="Grimorio" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
         <i class="gi gi-book-cover" aria-hidden="true"></i><span>Grimorio</span>
         <span id="glossaryCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-paper-card dark:bg-night-card">0</span>
       </button>
       <button onclick="switchTab('review')" id="tab-review" aria-label="Entrenamiento" title="Entrenamiento" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
         <i class="gi gi-target-dummy" aria-hidden="true"></i><span>Entren<span class="tab-long">amient</span>o</span>
       </button>
-      <button onclick="switchTab('character')" id="tab-character" aria-label="Personaje" title="Personaje" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+      <button onclick="switchTab('character')" id="tab-character" aria-label="Personaje" title="Personaje" aria-current="page" class="py-2.5 border-b-2 border-paper-ink dark:border-night-accent font-medium whitespace-nowrap transition flex items-center gap-1.5">
         <i class="gi gi-visored-helm" aria-hidden="true"></i><span>Personaje</span>
       </button>
       <button onclick="switchTab('bag')" id="tab-bag" aria-label="Zurrón" title="Zurrón" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
@@ -1162,16 +1208,12 @@
         <i class="gi gi-castle"></i><span>Máster</span>
       </button>
     </nav>
+    <div id="rpgHud" class="rpg-hud is-empty max-w-5xl w-full mx-auto" aria-label="Estado del personaje"></div>
   </header>
-
-  <div id="rpgHud" class="rpg-hud is-empty max-w-5xl w-full mx-auto" aria-label="Estado del personaje"></div>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
-    <section id="view-glossary" class="space-y-5">
-      <div id="ranksPanel" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
-      <div id="dungeonStrip"></div>
-      <div id="dailyPanel" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    <section id="view-glossary" class="hidden space-y-5">
       <div id="grimTabs" class="no-print"></div>
       <div class="no-print grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap gap-2 sm:gap-3">
         <div class="relative col-span-2 flex-1 sm:basis-full lg:basis-0 lg:min-w-[16rem]">
@@ -1210,7 +1252,11 @@
         </select>
       </div>
 
+      <div id="wordOfDayPanel"></div>
       <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="ranksPanel"></div>
+      <div id="dungeonStrip"></div>
+      <div id="recentWordsPanel"></div>
     </section>
 
     <section id="view-reverse" class="hidden space-y-6 max-w-3xl mx-auto">
@@ -1237,7 +1283,7 @@
       <div id="reviewCard" class="frame rounded-3xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-8 text-center min-h-[320px]"></div>
     </section>
 
-    <section id="view-character" class="hidden">
+    <section id="view-character">
       <div id="characterPanel" class="space-y-5"></div>
     </section>
 
@@ -1694,13 +1740,23 @@
       </div>
 
       <div class="p-4 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border space-y-2">
-        <span class="text-xs font-semibold uppercase tracking-wider">2. Atmósferas</span>
+        <span class="text-xs font-semibold uppercase tracking-wider">2. Preferencias y herramientas</span>
+        <button type="button" onclick="toggleTheme()" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs border border-paper-border dark:border-night-border bg-paper-light dark:bg-night-bg text-left">
+          <i id="themeIcon" class="gi gi-sun" aria-hidden="true"></i><span id="themeLabel">Cambiar a modo claro</span>
+        </button>
+        <button type="button" onclick="closeSettingsModal(); switchTab('dm')" id="btnDM" class="hidden w-full items-center gap-2 px-3 py-2 rounded-xl text-xs border border-paper-border dark:border-night-border bg-paper-light dark:bg-night-bg text-left">
+          <i class="gi gi-castle" aria-hidden="true"></i><span>Panel de máster</span>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider">3. Atmósferas</span>
         <p class="text-xs text-paper-muted dark:text-night-muted">Las atmósferas son comunes a todo el grupo. Puedes crear nuevas con su color y su icono.</p>
         <button onclick="closeSettingsModal(); openTonesModal()" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border bg-paper-light dark:bg-night-bg">Gestionar atmósferas</button>
       </div>
 
       <div class="p-4 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border space-y-2">
-        <span class="text-xs font-semibold uppercase tracking-wider">3. Copia de seguridad (JSON)</span>
+        <span class="text-xs font-semibold uppercase tracking-wider">4. Copia de seguridad (JSON)</span>
         <p class="text-xs text-paper-muted dark:text-night-muted">Exporta tus palabras o importa un archivo. Lo importado se guarda a tu nombre y se saltan las que ya tienes.</p>
         <div class="flex flex-wrap gap-2 pt-1">
           <button onclick="exportGlossaryJSON()" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border bg-paper-light dark:bg-night-bg">Descargar mi grimorio</button>
@@ -1897,7 +1953,8 @@
     let grimView = (() => { try { return localStorage.getItem('lexium-grim-view') === 'guild' ? 'guild' : 'mine'; } catch (e) { return 'mine'; } })();
     let grimMine = 'all'; // en mi grimorio: 'all', 'own' (escritas por mí) o 'got' (recogidas)
     let guildNewSince = null; // desde cuándo se marcan como nuevas las palabras del gremio en esta visita
-    let currentTab = 'glossary';
+    let currentTab = 'character';
+    const appTabHistory = [];
     let lastLoad = 0;
     let contentReady = false; // true cuando la base de datos ya tiene las tablas de jefes y objetos
     let contentFromDb = false; // true cuando los jefes que se muestran vienen de la base de datos
@@ -2042,7 +2099,9 @@
     window.addEventListener('DOMContentLoaded', () => {
       const light = localStorage.getItem('lexico_theme') === 'light';
       document.documentElement.classList.toggle('dark', !light);
-      document.getElementById('themeIcon').className = light ? 'gi gi-moon' : 'gi gi-sun';
+      updateThemeControl();
+      updateBackButton();
+      bindBackGesture();
       renderGlossary();
       updateStatus();
       setLookupSource(lookupSource);
@@ -2156,15 +2215,35 @@
       if (!stats) { hud.innerHTML = ''; hud.classList.add('is-empty'); return; }
       hud.classList.remove('is-empty');
       const progress = Math.max(0, Math.min(100, Number(stats.progress) || 0));
+      const name = authorName(currentUser.id);
+      const className = stats.className || 'Sin clase';
       const life = lifeReady && stats.life
-        ? `<span class="rpg-hud-chip"><i class="gi gi-hearts" aria-hidden="true"></i><span>${stats.life.hearts}/${LIFE.hearts} vida</span></span>`
+        ? `<button type="button" class="rpg-hud-chip rpg-hud-chip--life" onclick="openCharacterHud()" aria-label="${stats.life.hearts} de ${LIFE.hearts} de vida. Abrir Personaje">
+            <i class="gi gi-hearts" aria-hidden="true"></i><span class="rpg-hud-chip-label"><strong>${stats.life.hearts}</strong><small>de ${LIFE.hearts} · vida</small></span><span class="rpg-hud-chip-action">Personaje →</span>
+          </button>`
         : '';
-      hud.setAttribute('aria-label', `Nivel ${stats.level}, ${Math.round(progress)} % de experiencia, ${stats.gold.toLocaleString('es')} de oro${lifeReady && stats.life ? `, ${stats.life.hearts} de ${LIFE.hearts} corazones` : ''}`);
-      hud.innerHTML = `<div class="rpg-hud-inner${life ? '' : ' rpg-hud-inner--compact'}">
-        <span class="rpg-hud-chip"><i class="gi gi-laurel-crown" aria-hidden="true"></i><span>Nv. ${stats.level}</span><span class="rpg-hud-xp">${stats.atMax ? 'Máx.' : Math.round(progress) + ' % XP'}</span></span>
-        ${life}
-        <span class="rpg-hud-chip"><i class="gi gi-two-coins" aria-hidden="true"></i><span class="rpg-hud-gold">${stats.gold.toLocaleString('es')}</span><span>oro</span></span>
+      const gold = `<button type="button" class="rpg-hud-chip" onclick="switchTab('bag')" aria-label="${stats.gold.toLocaleString('es')} de oro. Abrir el Zurrón">
+          <i class="gi gi-two-coins" aria-hidden="true"></i><span class="rpg-hud-chip-label"><strong>${stats.gold.toLocaleString('es')}</strong><small>oro</small></span><span class="rpg-hud-chip-action">Zurrón →</span>
+        </button>`;
+      hud.setAttribute('aria-label', `${name}, ${className}, nivel ${stats.level}, ${stats.atMax ? 'nivel máximo' : Math.round(progress) + ' % de experiencia'}, ${stats.gold.toLocaleString('es')} de oro${lifeReady && stats.life ? `, ${stats.life.hearts} de ${LIFE.hearts} de vida` : ''}`);
+      hud.innerHTML = `<div class="rpg-hud-inner">
+        <div class="rpg-hud-panel">
+          <div class="rpg-hud-identity">
+            <span class="rpg-hud-avatar" aria-hidden="true"><i class="gi gi-${emblem(stats)}"></i></span>
+            <span class="rpg-hud-player"><strong>${esc(name)}</strong><small>${esc(className)}</small></span>
+            <span class="rpg-hud-level">Nivel ${stats.level}</span>
+          </div>
+          <div class="rpg-hud-progress-copy"><span>Progreso al siguiente nivel</span><strong>${stats.atMax ? 'Máximo' : Math.round(progress) + ' %'}</strong></div>
+          <div class="rpg-hud-track" role="progressbar" aria-label="Experiencia del personaje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${stats.atMax ? 100 : Math.round(progress)}"><span style="width:${stats.atMax ? 100 : progress}%"></span></div>
+          <div class="rpg-hud-resources${life ? '' : ' rpg-hud-resources--single'}">${life}${gold}</div>
+        </div>
       </div>`;
+    }
+
+    function openCharacterHud() {
+      charSlot = null;
+      characterView = 'ficha';
+      switchTab('character');
     }
 
     // ---------- CARGA DE DATOS ----------
@@ -2275,22 +2354,83 @@
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('lexico_theme', isDark ? 'dark' : 'light');
-      document.getElementById('themeIcon').className = isDark ? 'gi gi-sun' : 'gi gi-moon';
+      updateThemeControl();
     }
 
-    function switchTab(tab) {
-      updateSeasonBanner();
+    function updateThemeControl() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (icon) icon.className = isDark ? 'gi gi-sun' : 'gi gi-moon';
+      if (label) label.textContent = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    }
+
+    function hasBackSubview() {
+      if (currentTab === 'character') return characterView !== 'ficha';
+      if (currentTab === 'bag') return (bagView === 'shop' && bagShopCategory !== 'equipment') || (bagView === 'collections' && bagCollectionView !== 'album') || bagView !== 'inventory';
+      if (currentTab === 'adventure') return adventureView !== 'mazmorra';
+      return false;
+    }
+
+    function updateBackButton() {
+      const button = document.getElementById('btnBack');
+      if (!button) return;
+      const canGoBack = hasBackSubview() || appTabHistory.length > 0 || currentTab !== 'character';
+      button.disabled = !canGoBack;
+      button.title = canGoBack ? 'Volver' : 'Estás en el inicio';
+      button.setAttribute('aria-label', button.title);
+    }
+
+    function goBack() {
+      if (currentTab === 'character' && characterView !== 'ficha') { setCharacterView('ficha'); return; }
+      if (currentTab === 'bag') {
+        if (bagView === 'shop' && bagShopCategory !== 'equipment') { setBagShopCategory('equipment'); return; }
+        if (bagView === 'collections' && bagCollectionView !== 'album') { setBagCollectionView('album'); return; }
+        if (bagView !== 'inventory') { setBagView('inventory'); return; }
+      }
+      if (currentTab === 'adventure' && adventureView !== 'mazmorra') { setAdventureView('mazmorra'); return; }
+      const previous = appTabHistory.pop();
+      switchTab(previous || 'character', { fromBack: true });
+    }
+
+    function bindBackGesture() {
+      let start = null;
+      document.addEventListener('touchstart', event => {
+        if (window.innerWidth > 639 || event.touches.length !== 1) { start = null; return; }
+        const touch = event.touches[0], target = event.target;
+        if (touch.clientX > 28 || (target && target.closest && target.closest('input,textarea,select,button,a,[contenteditable="true"],.app-nav'))) { start = null; return; }
+        start = { x: touch.clientX, y: touch.clientY };
+      }, { passive: true });
+      document.addEventListener('touchend', event => {
+        if (!start || !event.changedTouches.length) { start = null; return; }
+        const touch = event.changedTouches[0], dx = touch.clientX - start.x, dy = Math.abs(touch.clientY - start.y);
+        start = null;
+        if (dx > 80 && dy < 70) goBack();
+      }, { passive: true });
+      document.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+    }
+
+    function switchTab(tab, options = {}) {
+      const tabs = ['glossary', 'reverse', 'review', 'character', 'bag', 'guild', 'adventure', 'dm'];
+      if (!tabs.includes(tab) || (tab === 'dm' && !isDM())) return;
+      if (!options.fromBack && tab !== currentTab) {
+        appTabHistory.push(currentTab);
+        if (appTabHistory.length > 30) appTabHistory.shift();
+      }
+      if (tab !== 'character') charSlot = null;
       renderRpgHud();
       currentTab = tab;
-      ['glossary', 'reverse', 'review', 'character', 'bag', 'guild', 'adventure', 'dm'].forEach(t => {
+      tabs.forEach(t => {
         if (t === 'dm') document.getElementById('btnDM').classList.toggle('hidden', !isDM());
         if (t === 'dm' && !isDM()) { document.getElementById('view-dm').classList.add('hidden'); document.getElementById('tab-dm').className = 'hidden'; return; }
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         if (!btn) return;
         if (t === tab) {
+          btn.setAttribute('aria-current', 'page');
           btn.className = 'py-2.5 border-b-2 border-paper-ink dark:border-night-accent font-medium whitespace-nowrap transition flex items-center gap-1.5';
         } else {
+          btn.removeAttribute('aria-current');
           btn.className = 'py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5';
         }
       });
@@ -2300,6 +2440,7 @@
       if (tab === 'bag') renderBag();
       if (tab === 'character') { renderCharacter(); markEpithetsSeen(); }
       if (tab === 'dm') renderDM();
+      updateBackButton();
     }
 
     // ---------- EXPERIENCIA, CLASES, NIVELES Y LOGROS ----------
@@ -2903,12 +3044,13 @@
     }
     function pendingCounts() {
       const me = currentUser ? guild[currentUser.id] : null;
-      if (!me) return { bag: 0, guild: 0, attrs: 0, train: 0, epithets: 0, advent: 0 };
+      if (!me) return { bag: 0, guild: 0, attrs: 0, train: 0, epithets: 0, advent: 0, season: 0 };
       const offers = trades.filter(t => t.to_id === currentUser.id && tradeAlive(t)).length;
       const myDuels = duels.filter(d => duelResult(d) === 'pending' && ((d.challenger_id === currentUser.id && !d.challenger_done_at) || (d.opponent_id === currentUser.id && !d.opponent_done_at))).length;
       const epis = newEpithets().length;
       const advent = adventPending(currentUser.id);
-      return { advent, epithets: epis, bag: me.chests.length + offers, guild: myDuels, attrs: attrsReady && me.attrBudget > me.attrSpent ? 1 : 0,
+      const season = pendingSeasonNotice(currentUser.id);
+      return { advent, season: season ? 1 : 0, epithets: epis, bag: me.chests.length + offers, guild: myDuels, attrs: attrsReady && me.attrBudget > me.attrSpent ? 1 : 0,
         train: me.trainToday < Math.min(TRAIN.free, me.trainMax) ? 1 : 0, chests: me.chests.length, offers, duels: myDuels };
     }
     function updateBadges() {
@@ -2918,7 +3060,7 @@
       setBadge('tab-adventure', c.advent);
       setBadge('tab-character', c.attrs + c.epithets);
       setBadge('tab-review', c.train);
-      setBadge('btnNotifs', c.bag + c.guild + c.attrs + c.train + (c.advent ? 1 : 0));
+      setBadge('btnNotifs', c.bag + c.guild + c.attrs + c.train + (c.advent ? 1 : 0) + (c.season ? 1 : 0));
     }
 
     // Avisos: lo que tengo pendiente y lo último que ha pasado en el gremio
@@ -2929,7 +3071,12 @@
       const go = 'px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border';
       const row = (icon, text, tab, label) => `<li class="flex items-center gap-3 py-2.5"><i class="gi gi-${icon} text-xl text-paper-accent dark:text-night-accent"></i><span class="flex-1 min-w-0 text-sm">${text}</span><button onclick="notifGo('${tab}')" class="${go}">${label}</button></li>`;
       const left = me.attrBudget - me.attrSpent;
+      const season = pendingSeasonNotice(currentUser.id);
+      const seasonText = season ? (Date.now() < season.fromMs
+        ? `El ${longDate(season.fromMs)} comienza ${season.advent.on ? 'el calendario de adviento' : 'la temporada'} «${esc(season.name)}».`
+        : `La temporada «${esc(season.name)}» está en marcha${season.advent.on ? ' y tiene un calendario de adviento' : ''}.`) : '';
       const pending = [
+        season ? `<li class="flex items-center gap-3 py-2.5"><i class="gi gi-${season.icon} text-xl text-paper-accent dark:text-night-accent"></i><span class="flex-1 min-w-0 text-sm">${seasonText}</span><button onclick="notifGoSeason('${season.id}')" class="${go}">${season.advent.on ? 'Ver calendario' : 'Ver temporada'}</button></li>` : '',
         c.epithets ? row('laurel-crown', c.epithets === 1 ? `Has ganado un epíteto: «${esc(epithetText(newEpithets()[0].id, currentUser.id))}».` : `Has ganado ${c.epithets} epítetos nuevos.`, 'character', 'Ir a tu personaje') : '',
         c.advent ? row('present', c.advent === 1 ? 'Tienes una casilla del calendario de adviento por abrir.' : `Tienes ${c.advent} casillas del calendario de adviento por abrir.`, 'adventure', 'Abrir calendario') : '',
         c.chests ? row('locked-chest', c.chests === 1 ? 'Tienes un cofre por abrir.' : `Tienes ${c.chests} cofres por abrir.`, 'bag', 'Ir al zurrón') : '',
@@ -2959,6 +3106,14 @@
       if (tab === 'glossary') setGrimView('guild');
       if (tab === 'adventure') { openAdventureTab('calendario'); return; }
       switchTab(tab);
+    }
+    function notifGoSeason(seasonId) {
+      const season = SEASONS.find(item => item.id === seasonId);
+      if (!season || !currentUser) return;
+      try { localStorage.setItem(`lexium-season-notice-${currentUser.id}-${season.id}`, 'seen'); } catch (e) {}
+      closeNotifs();
+      openAdventureTab(season.advent.on ? 'calendario' : 'temporada');
+      updateBadges();
     }
     async function notifRefresh() {
       await reloadFromCloud(true);
@@ -3510,7 +3665,6 @@
       const panel = document.getElementById('ranksPanel');
       const p = currentUser ? profiles[currentUser.id] : null;
       const s = p ? guild[p.id] : null;
-      updateSeasonBanner();
       panel.className = '';
       if (!p || !s) { panel.innerHTML = ''; return; }
       const who = rankLine(s, true);
@@ -4368,9 +4522,12 @@
       if (active && active.advent.on) return active;
       return SEASONS.find(se => se.advent.on && se.fromMs > at && se.fromMs - at <= 14 * 86400000) || null;
     }
-    function updateSeasonBanner() {
-      const banner = document.getElementById('seasonAccessBanner');
-      if (banner) banner.innerHTML = seasonBanner('frame bg-paper-card dark:bg-night-card border border-paper-accent/60 dark:border-night-accent/50 px-4 py-3 my-2');
+    function pendingSeasonNotice(userId) {
+      if (!userId) return null;
+      const season = adventSeason() || activeSeason();
+      if (!season) return null;
+      try { if (localStorage.getItem(`lexium-season-notice-${userId}-${season.id}`) === 'seen') return null; } catch (e) {}
+      return season;
     }
     function seasonForWeek(week) {
       const mon = new Date(week + 'T00:00:00').getTime(), next = mon + 7 * 86400000;
@@ -4545,22 +4702,6 @@
       return da.getMonth() === db.getMonth() && da.getFullYear() === db.getFullYear() ? `Del ${da.getDate()} al ${shortDate(b)}` : `Del ${shortDate(a)} al ${shortDate(b)}`;
     }
     const shortDate = ms => new Date(ms).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-    function seasonBanner(box) {
-      const se = adventSeason() || activeSeason();
-      if (!se || !currentUser) return '';
-      const upcoming = Date.now() < se.fromMs;
-      const n = adventPending(currentUser.id);
-      const text = upcoming
-        ? `El ${longDate(se.fromMs)} comienza el calendario: una sorpresa cada día.`
-        : n ? (n === 1 ? 'Tienes una casilla del calendario de adviento por abrir.' : `Tienes ${n} casillas del calendario de adviento por abrir.`)
-          : `Temporada hasta el ${shortDate(se.toMs - 1)}${se.boss ? ': ' + se.boss.name + ' anda suelto' : ''}.`;
-      return `
-        <div class="${box} flex items-center gap-3">
-          <i class="gi gi-${se.icon} text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
-          <p class="flex-1 min-w-0 text-sm leading-relaxed"><strong class="font-medium">${esc(se.name)}.</strong> ${esc(text)}</p>
-          <button onclick="openAdventureTab('${se.advent.on ? 'calendario' : 'temporada'}')" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border whitespace-nowrap">${upcoming ? 'Ver calendario' : se.advent.on ? 'Abrir calendario' : 'Ver temporada'}</button>
-        </div>`;
-    }
     function seasonBlock() {
       const box = 'frame bg-paper-card dark:bg-night-card border border-paper-accent/60 dark:border-night-accent/50 p-5';
       const se = activeSeason();
@@ -5067,29 +5208,33 @@
       const u = myItems().find(x => x.equipped && itemsById[x.item_id].slot === key);
       const it = uItem(u);
       const color = it ? (RARITY[it.rarity] || RARITY['común']).color : '';
-      return `<button type="button" onclick="pickSlot('${key}')" class="plain gslot${it ? ' is-full' : ''}${charSlot === key ? ' is-open' : ''}" style="${it ? '--r:' + color : ''}" title="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-label="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-pressed="${charSlot === key}">
+      const side = ['amuleto', 'capa', 'tintero'].includes(key) ? 'right' : 'left';
+      return `<div class="char-slot-wrap char-slot-wrap--${side}${charSlot === key ? ' is-picker-open' : ''}">
+        <button type="button" onclick="pickSlot('${key}')" class="plain gslot${it ? ' is-full' : ''}${charSlot === key ? ' is-open' : ''}" style="${it ? '--r:' + color : ''}" title="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-label="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-pressed="${charSlot === key}">
           <span class="gslot-label">${esc(SLOT_SHORT_NAMES[key])}</span>
           <span class="gslot-art">${it ? art(it.image, it.icon, 'w-9 h-9', 'text-3xl', color) : `<i class="gi gi-${SLOT_ICONS[key]} text-2xl opacity-25"></i>`}</span>
           <span class="gslot-name">${it ? esc(it.name) : 'Vacío'}</span>
-        </button>`;
+        </button>${charSlot === key ? slotPanel(key) : ''}</div>`;
     }
 
     function pickSlot(key) { charSlot = charSlot === key ? null : key; renderCharacter(); }
 
     // Lo que se puede hacer con el hueco pulsado: ver lo que lleva o elegir qué ponerse
-    function slotPanel() {
-      if (!charSlot) return '';
+    function slotPanel(key = charSlot) {
+      if (!key) return '';
       const small = 'px-2.5 py-1 rounded-md text-[10px] border border-paper-border dark:border-night-border';
       const smallGold = 'px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg';
-      const worn = myItems().find(x => x.equipped && itemsById[x.item_id].slot === charSlot);
-      const spare = myItems().filter(x => !x.equipped && itemsById[x.item_id].slot === charSlot);
+      const worn = myItems().find(x => x.equipped && itemsById[x.item_id].slot === key);
+      const spare = myItems().filter(x => !x.equipped && itemsById[x.item_id].slot === key);
       return `
-          <div class="rule mt-6"><span class="quote text-xs">${SLOTS[charSlot]}</span></div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mt-4">
+          <div class="slot-picker" role="dialog" aria-label="Cambiar ${esc(SLOTS[key])}">
+            <div class="slot-picker-head"><span>${esc(SLOTS[key])}</span><button type="button" onclick="pickSlot('${key}')" class="slot-picker-close" aria-label="Cerrar selector">×</button></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
             ${worn ? itemCard(uItem(worn), `<span class="text-xs text-paper-accent dark:text-night-accent w-full">Lo llevas equipado</span><button onclick="unequipItem('${esc(worn.id)}')" class="${small}">Quitar</button>`) : ''}
             ${spare.map(u => itemCard(uItem(u), `<button onclick="equipItem('${esc(u.id)}')" class="${smallGold}">${worn ? 'Cambiar por este' : 'Ponérmelo'}</button>`)).join('')}
-          </div>
-          ${!worn && !spare.length ? `<p class="quote text-sm text-center mt-3">No tienes nada para este hueco. Los objetos salen de los cofres.</p>` : ''}`;
+            </div>
+            ${!worn && !spare.length ? `<p class="quote text-sm text-center mt-3">No tienes nada para este hueco. Los objetos salen de los cofres.</p>` : ''}
+          </div>`;
     }
 
     function iconTabBar(items, active, ariaLabel) {
@@ -5106,7 +5251,7 @@
       const p = currentUser ? profiles[currentUser.id] : null;
       const s = p ? guild[p.id] : null;
       if (!p || !s) { panel.innerHTML = ''; return; }
-      const intro = `<div class="rpg-screen-heading"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tu ficha</p><h2 class="title-outline text-3xl">Personaje</h2><p class="quote text-sm">Retrato, equipo y progresión en una sola pantalla.</p></div>`;
+      const intro = `<div class="rpg-screen-heading"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tu ficha</p><h2 class="title-outline text-3xl">Personaje</h2><p class="quote text-sm">Retrato, equipo y aspecto. Nivel, progreso y recursos siguen en el HUD.</p></div>`;
       const box = 'frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5';
       const epithet = equippedEpithet(p.id);
       const tier = laurelTier(s.prestige || 0), E = Math.max(1, DUEL.chestEvery);
@@ -5116,27 +5261,30 @@
       const hero = `
         <div class="${box} ${profilePlateClass(p.id)}" ${profilePlateStyle(p.id)}>
           <div class="char-head char-head-e"><span class="word-title char-name">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'char-epi profile-epithet-line')}</div>
-          <div class="char-rpg-rank">
-            <span class="char-rpg-badge"><i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${esc(s.className || 'Sin clase')}</span>
-            <span class="char-rpg-badge char-rpg-level"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Nivel ${s.level}</span>
+          <p class="text-center mt-3"><button type="button" onclick="setCharacterView('aspecto', true)" class="section-primary-action btn-sm"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar aspecto</button></p>
+          <div class="character-desktop-stats">
+            <div class="char-rpg-rank">
+              <span class="char-rpg-badge"><i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${esc(s.className || 'Sin clase')}</span>
+              <span class="char-rpg-badge char-rpg-level"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Nivel ${s.level}</span>
+            </div>
+            <div class="sheet-level mt-2"><span>XP</span><span class="xp-bar"><span style="width:${s.progress}%"></span></span><span class="opacity-70">${Math.round(s.progress)}%</span></div>
+            <p class="text-xs text-paper-muted dark:text-night-muted mt-1 text-center">${xpLine(s)}</p>
+            <div class="medals medals-up">
+              <div class="medal-mini">${heartsRow(s, 'justify-center') || '—'}<span class="medal-l">Vida</span></div>
+              <div class="medal-shield lt-${tier}" title="${tier ? 'Laurel de ' + LAUREL_NAMES[tier] : 'Sin laurel todavía'}"><span class="medal-l">Prestigio</span><span class="medal-v">${s.prestige}</span></div>
+              <div class="medal-mini"><span class="medal-v">${s.gold}</span><span class="medal-l">Oro</span></div>
+            </div>
           </div>
-          <p class="text-center mt-3"><button type="button" onclick="setCharacterView('aspecto')" class="section-primary-action btn-sm"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar aspecto</button></p>
-          <div class="sheet-level mt-2"><span>XP</span><span class="xp-bar"><span style="width:${s.progress}%"></span></span><span class="opacity-70">${Math.round(s.progress)}%</span></div>
-          <p class="text-xs text-paper-muted dark:text-night-muted mt-1 text-center">${xpLine(s)}</p>
           <div class="char-doll mt-5">
-            <div style="grid-area:s1">${slotBox('pluma')}</div>
-            <div style="grid-area:s2">${slotBox('anillo')}</div>
-            <div style="grid-area:s3">${slotBox('marcapaginas')}</div>
+            <div class="${charSlot === 'pluma' ? 'char-doll-slot-open' : ''}" style="grid-area:s1">${slotBox('pluma')}</div>
+            <div class="${charSlot === 'anillo' ? 'char-doll-slot-open' : ''}" style="grid-area:s2">${slotBox('anillo')}</div>
+            <div class="${charSlot === 'marcapaginas' ? 'char-doll-slot-open' : ''}" style="grid-area:s3">${slotBox('marcapaginas')}</div>
             <div style="grid-area:hero">${bigPortrait(p, s)}</div>
-            <div style="grid-area:s4">${slotBox('amuleto')}</div>
-            <div style="grid-area:s5">${slotBox('capa')}</div>
-            <div style="grid-area:s6">${slotBox('tintero')}</div>
+            <div class="${charSlot === 'amuleto' ? 'char-doll-slot-open' : ''}" style="grid-area:s4">${slotBox('amuleto')}</div>
+            <div class="${charSlot === 'capa' ? 'char-doll-slot-open' : ''}" style="grid-area:s5">${slotBox('capa')}</div>
+            <div class="${charSlot === 'tintero' ? 'char-doll-slot-open' : ''}" style="grid-area:s6">${slotBox('tintero')}</div>
           </div>
-          <div class="medals medals-up">
-            <div class="medal-mini">${heartsRow(s, 'justify-center') || '—'}<span class="medal-l">Vida</span></div>
-            <div class="medal-shield lt-${tier}" title="${tier ? 'Laurel de ' + LAUREL_NAMES[tier] : 'Sin laurel todavía'}"><span class="medal-l">Prestigio</span><span class="medal-v">${s.prestige}</span></div>
-            <div class="medal-mini"><span class="medal-v">${s.gold}</span><span class="medal-l">Oro</span></div>
-          </div>
+          <div class="character-mobile-prestige"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Prestigio · ${s.prestige}</div>
           ${flourish('Ficha')}
           <dl class="stat-rows">
             ${row('Clase', esc(s.className || 'Sin clase'))}
@@ -5145,12 +5293,11 @@
             ${perks.length ? row('Habilidades', esc(perks.join(', '))) : ''}
           </dl>
           <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-4">Pulsa un hueco para ver o cambiar lo que llevas. Los huecos nuevos se abren al subir de nivel.</p>
-          ${slotPanel()}
         </div>`;
       const epi = epiReady ? `<div class="${box}">${epithetChooser().replace('<div class="rule mt-6">', '<div class="rule">')}</div>` : '';
       const views = {
         ficha: ['Ficha', () => attrsBlock() + classChooser()],
-        aspecto: ['Aspecto', () => epi + frameChooser() + profileCosmeticChooser()],
+        aspecto: ['Aspecto', () => `<div id="characterAppearanceContent" class="space-y-4">${epi}${frameChooser()}${profileCosmeticChooser()}</div>`],
         progreso: ['Progreso', () => achievementsLegend()]
       };
       if (!views[characterView]) characterView = 'ficha';
@@ -5162,10 +5309,13 @@
       panel.innerHTML = `<div class="space-y-4">${intro}${hero}${tabs}${views[characterView][1]()}</div>`;
     }
 
-    function setCharacterView(view) {
+    function setCharacterView(view, scrollToOptions = false) {
       if (!['ficha', 'aspecto', 'progreso'].includes(view)) return;
+      if (characterView !== view) charSlot = null;
       characterView = view;
       renderCharacter();
+      updateBackButton();
+      if (scrollToOptions) requestAnimationFrame(() => document.getElementById('characterAppearanceContent')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
 
     function guildConquestsBlock() {
@@ -5319,6 +5469,7 @@
       if (!['mazmorra', 'misiones', 'temporada', 'calendario'].includes(view)) return;
       adventureView = view;
       renderAdventure();
+      updateBackButton();
     }
     function openAdventureTab(view = 'mazmorra') {
       if (['mazmorra', 'misiones', 'temporada', 'calendario'].includes(view)) adventureView = view;
@@ -5444,12 +5595,14 @@
       refreshGuild();
       renderRpgHud();
       document.getElementById('tab-dm').classList.toggle('hidden', !isDM());
+      document.getElementById('btnDM').classList.toggle('hidden', !isDM());
       renderRanks();
       renderDungeonStrip();
       renderGuild();
       if (currentTab === 'adventure') renderAdventure();
       renderBag();
       renderCharacter();
+      updateBackButton();
       updateStatus();
       renderDaily();
       const query = (document.getElementById('glossarySearch')?.value || '').toLowerCase().trim();
@@ -6819,18 +6972,21 @@
       if (!['inventory', 'collections', 'shop'].includes(view)) return;
       bagView = view;
       renderBag();
+      updateBackButton();
     }
 
     function setBagCollectionView(view) {
       if (!['album', 'sets'].includes(view)) return;
       bagCollectionView = view;
       renderBag();
+      updateBackButton();
     }
 
     function setBagShopCategory(category) {
       if (!['equipment', 'consumables', 'backgrounds', 'frames'].includes(category)) return;
       bagShopCategory = category;
       renderBag();
+      updateBackButton();
     }
 
     // Precio de la tienda para una persona (con su descuento) y lo que le dan al vender
@@ -9288,8 +9444,13 @@
     }
 
     function renderDaily() {
-      const panel = document.getElementById('dailyPanel');
-      if (glossary.length === 0) { panel.innerHTML = ''; return; }
+      const wordPanel = document.getElementById('wordOfDayPanel');
+      const recentPanel = document.getElementById('recentWordsPanel');
+      if (glossary.length === 0) {
+        wordPanel.innerHTML = '';
+        recentPanel.innerHTML = '';
+        return;
+      }
 
       // La palabra del día es la misma para todas durante el día: depende solo de la fecha.
       const now = new Date();
@@ -9301,13 +9462,16 @@
       const isMine = id => Boolean(currentUser && id === currentUser.id);
       const recent = [...glossary].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 5);
 
-      panel.innerHTML = `
-        <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5 text-center">
-          <div class="rule"><span class="quote text-xs">Palabra del día</span></div>
-          <h3 class="word-title text-3xl mt-3">${fancyWord(word.word)}</h3>
-          <p class="text-sm mt-2 leading-relaxed">${esc(word.definition)}</p>
-          <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mt-2">${isMine(word.author_id) ? 'De tu grimorio' : 'Del grimorio de ' + esc(authorName(word.author_id))}</p>
-        </div>
+      wordPanel.innerHTML = `
+        <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border px-4 py-3">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Palabra del día</span>
+            <h3 class="word-title text-2xl">${fancyWord(word.word)}</h3>
+          </div>
+          <p class="daily-word-definition text-sm mt-1 leading-relaxed">${esc(word.definition)}</p>
+          <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mt-1">${isMine(word.author_id) ? 'De tu grimorio' : 'Del grimorio de ' + esc(authorName(word.author_id))}</p>
+        </div>`;
+      recentPanel.innerHTML = `
         <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5">
           <div class="rule"><span class="quote text-xs">Últimas incorporaciones</span></div>
           <ul class="mt-3 space-y-1.5 text-sm">
@@ -9548,6 +9712,8 @@
     function openSettingsModal() {
       document.getElementById('cfgEmail').textContent = currentUser?.email || '—';
       document.getElementById('cfgDisplayName').value = currentUser ? authorName(currentUser.id) : '';
+      updateThemeControl();
+      document.getElementById('btnDM').classList.toggle('hidden', !isDM());
       renderAvatarSetting();
       document.getElementById('cfgNewPassword').value = '';
 
