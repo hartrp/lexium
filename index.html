@@ -592,6 +592,24 @@
     .shop-feat-tag { position: absolute; top: -0.7rem; left: 50%; transform: translateX(-50%); padding: 0 0.6rem; white-space: nowrap; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1rem; color: var(--gold); background: var(--card-bg, #0B0F1A); }
     :root:not(.dark) .shop-feat-tag { background: #F6EEDB; }
     .shop-feat-name { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.3rem; line-height: 1.05; }
+    .shop-feature-card { display: grid; grid-template-columns: minmax(7rem, 0.85fr) minmax(0, 1.15fr); overflow: hidden; border: 1px solid color-mix(in srgb, var(--loot-color) 58%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--loot-color) 15%, transparent), transparent 58%), var(--cell); }
+    .shop-feature-art { position: relative; display: grid; min-height: 11rem; place-items: center; overflow: hidden; border-right: 1px solid color-mix(in srgb, var(--loot-color) 42%, var(--line)); background: radial-gradient(ellipse at center, color-mix(in srgb, var(--loot-color) 28%, transparent), transparent 66%), linear-gradient(145deg, rgba(201, 162, 75, 0.08), transparent); }
+    .shop-feature-art::before { position: absolute; width: 8rem; height: 8rem; border: 1px solid color-mix(in srgb, var(--loot-color) 44%, transparent); border-radius: 50%; box-shadow: 0 0 0 0.7rem color-mix(in srgb, var(--loot-color) 7%, transparent), 0 0 0 1.4rem color-mix(in srgb, var(--loot-color) 4%, transparent); content: ''; pointer-events: none; }
+    .shop-feature-art .bag-cell { z-index: 1; width: 5rem; height: 5rem; cursor: default; box-shadow: 0 0 1.5rem color-mix(in srgb, var(--loot-color) 28%, transparent); }
+    .shop-feature-tag { position: absolute; z-index: 2; top: 0.55rem; left: 0.55rem; padding: 0.25rem 0.4rem; border: 1px solid color-mix(in srgb, var(--loot-color) 55%, var(--line)); background: rgba(8, 12, 20, 0.82); color: var(--loot-color); font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .shop-feature-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.35rem; padding: 0.9rem; }
+    .shop-feature-copy .shop-item-name { font-size: 1.45rem; line-height: 1.05; }
+    .shop-feature-copy .shop-item-description { max-width: 32rem; font-size: 0.82rem; }
+    .shop-feature-meta { color: var(--ink2); font-size: 0.65rem; }
+    .dark .shop-feature-meta { color: var(--night-muted); }
+    .shop-feature-action { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; }
+    .rpg-screen-heading { margin-bottom: 0.1rem; }
+    .rpg-screen-heading h2 { margin: 0.1rem 0 0.2rem; }
+    .rpg-screen-heading p:last-child { margin: 0; }
+    .adventure-mission-card { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, rgba(201, 162, 75, 0.1), transparent 55%), var(--cell); }
+    .adventure-mission-card::after { position: absolute; z-index: -1; top: -4rem; right: -3rem; width: 10rem; height: 10rem; border: 1px solid rgba(201, 162, 75, 0.2); border-radius: 50%; box-shadow: 0 0 0 0.8rem rgba(201, 162, 75, 0.035), 0 0 0 1.6rem rgba(201, 162, 75, 0.025); content: ''; pointer-events: none; }
+    .adventure-mission-card.is-complete { border-color: rgba(201, 162, 75, 0.68); }
+    .adventure-mission-reward { padding-top: 0.55rem; border-top: 1px solid var(--line); }
     .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     @media (min-width: 640px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1015,23 +1033,41 @@
     /* Instalada como app, la cabecera deja sitio a la barra de estado del teléfono */
     header { padding-top: env(safe-area-inset-top); }
     details > summary { list-style-position: outside; }
+    .rpg-hud { display: none; }
+    .rpg-hud.is-empty { display: none !important; }
+    .rpg-hud-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+    .rpg-hud-inner--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rpg-hud-chip { display: flex; min-width: 0; min-height: 2.65rem; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.32rem 0.45rem; border: 1px solid rgba(201, 162, 75, 0.38); border-radius: 9999px; background: linear-gradient(135deg, rgba(201, 162, 75, 0.1), var(--cell) 72%); color: var(--ink); font-size: 0.68rem; white-space: nowrap; }
+    .rpg-hud-chip > .gi { flex: none; color: var(--gold); font-size: 0.95rem; }
+    .rpg-hud-xp { color: var(--ink2); font-size: 0.58rem; }
+    .dark .rpg-hud-xp { color: var(--night-muted); }
+    .rpg-hud-gold { color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.95rem; }
 
     /* En móvil la navegación baja al pie, al alcance del pulgar */
     @media (max-width: 639px) {
       header { position: static !important; }
       header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--deep) !important; }
-      header nav.app-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; overflow: hidden;
-                           background: linear-gradient(180deg, var(--cell), var(--deep)); border-top: 1px solid var(--gold) !important;
-                           padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.35); }
-      header nav.app-nav button[id^="tab-"]:not(.plain) { min-width: 0; flex-direction: column; justify-content: center; gap: 0.15rem; font-size: 8px !important; letter-spacing: 0.035em; border-bottom-width: 0 !important; border-top: 2px solid transparent; padding: 0.4rem 0 0.45rem !important; }
+      .rpg-hud { position: sticky; top: 0; z-index: 25; display: block; padding: 0.45rem 0.65rem; border-bottom: 1px solid rgba(201, 162, 75, 0.28); background: color-mix(in srgb, var(--deep) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+      .rpg-hud-chip { min-height: 2.45rem; padding-inline: 0.3rem; font-size: 0.62rem; }
+      .rpg-hud-chip > .gi { font-size: 0.85rem; }
+      header nav.app-nav { position: fixed; left: 0.55rem; right: 0.55rem; bottom: calc(env(safe-area-inset-bottom) + 0.4rem); z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.1rem; overflow: hidden;
+                           padding: 0.25rem; border: 1px solid rgba(201, 162, 75, 0.54) !important; border-radius: 1rem; background: linear-gradient(180deg, color-mix(in srgb, var(--cell) 96%, transparent), var(--deep)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.04); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+      header nav.app-nav button[id^="tab-"]:not(.plain) { min-width: 0; flex-direction: column; justify-content: center; gap: 0.15rem; font-size: 8px !important; letter-spacing: 0.035em; border-bottom-width: 0 !important; border-top: 2px solid transparent; border-radius: 0.75rem; padding: 0.4rem 0 0.45rem !important; }
       header nav.app-nav button[id^="tab-"] > i { font-size: 1rem; line-height: 1; }
       #tab-adventure .nav-label-long { display: none; }
       #tab-adventure .nav-label-short { display: inline; }
-      header nav button.font-medium { border-top-color: var(--gold) !important; }
+      header nav button.font-medium { border-top-color: transparent !important; background: radial-gradient(ellipse at 50% 0, rgba(201, 162, 75, 0.2), transparent 78%); color: var(--gold) !important; }
+      header nav button.font-medium > i { opacity: 1; filter: drop-shadow(0 0 5px rgba(232, 200, 119, 0.45)); }
       #tab-dm { display: none !important; }
       #btnDM:not(.hidden) { display: inline-flex; }
-      main { padding-bottom: 6rem !important; }
+      main { padding-bottom: 6.5rem !important; }
       #toast { bottom: 5.5rem !important; left: 1rem; right: 1rem; text-align: center; }
+      .shop-feature-card { grid-template-columns: 1fr; }
+      .shop-feature-art { min-height: 8rem; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--loot-color) 42%, var(--line)); }
+      .shop-feature-art::before { width: 6.5rem; height: 6.5rem; }
+      .shop-feature-art .bag-cell { width: 4.2rem; height: 4.2rem; }
+      .shop-feature-copy { padding: 0.8rem; }
+      .shop-feature-copy .shop-item-name { font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -1127,6 +1163,8 @@
       </button>
     </nav>
   </header>
+
+  <div id="rpgHud" class="rpg-hud is-empty max-w-5xl w-full mx-auto" aria-label="Estado del personaje"></div>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
@@ -2111,6 +2149,24 @@
       }
     }
 
+    function renderRpgHud() {
+      const hud = document.getElementById('rpgHud');
+      if (!hud) return;
+      const stats = currentUser ? guild[currentUser.id] : null;
+      if (!stats) { hud.innerHTML = ''; hud.classList.add('is-empty'); return; }
+      hud.classList.remove('is-empty');
+      const progress = Math.max(0, Math.min(100, Number(stats.progress) || 0));
+      const life = lifeReady && stats.life
+        ? `<span class="rpg-hud-chip"><i class="gi gi-hearts" aria-hidden="true"></i><span>${stats.life.hearts}/${LIFE.hearts} vida</span></span>`
+        : '';
+      hud.setAttribute('aria-label', `Nivel ${stats.level}, ${Math.round(progress)} % de experiencia, ${stats.gold.toLocaleString('es')} de oro${lifeReady && stats.life ? `, ${stats.life.hearts} de ${LIFE.hearts} corazones` : ''}`);
+      hud.innerHTML = `<div class="rpg-hud-inner${life ? '' : ' rpg-hud-inner--compact'}">
+        <span class="rpg-hud-chip"><i class="gi gi-laurel-crown" aria-hidden="true"></i><span>Nv. ${stats.level}</span><span class="rpg-hud-xp">${stats.atMax ? 'Máx.' : Math.round(progress) + ' % XP'}</span></span>
+        ${life}
+        <span class="rpg-hud-chip"><i class="gi gi-two-coins" aria-hidden="true"></i><span class="rpg-hud-gold">${stats.gold.toLocaleString('es')}</span><span>oro</span></span>
+      </div>`;
+    }
+
     // ---------- CARGA DE DATOS ----------
     async function reloadFromCloud(notify = false) {
       if (!currentUser) return;
@@ -2224,6 +2280,7 @@
 
     function switchTab(tab) {
       updateSeasonBanner();
+      renderRpgHud();
       currentTab = tab;
       ['glossary', 'reverse', 'review', 'character', 'bag', 'guild', 'adventure', 'dm'].forEach(t => {
         if (t === 'dm') document.getElementById('btnDM').classList.toggle('hidden', !isDM());
@@ -3581,7 +3638,7 @@
       const left = Math.max(0, Math.ceil((new Date(m.week + 'T00:00:00').getTime() + 7 * 86400000 - Date.now()) / 86400000));
       const people = Object.values(profiles).filter(x => p.per[x.id] > 0).sort((a, b) => p.per[b.id] - p.per[a.id]);
       return `
-        <div class="frame bg-paper-card dark:bg-night-card border ${p.done ? 'border-paper-accent/60 dark:border-night-accent/50' : 'border-paper-border dark:border-night-border'} p-5">
+        <div class="adventure-mission-card frame bg-paper-card dark:bg-night-card border ${p.done ? 'is-complete border-paper-accent/60 dark:border-night-accent/50' : 'border-paper-border dark:border-night-border'} p-5">
           <div class="rule"><span class="quote text-xs">Misión secundaria de la semana</span></div>
           <div class="flex items-center gap-4 mt-4">
             <i class="gi gi-${m.icon} text-4xl text-paper-accent dark:text-night-accent shrink-0"></i>
@@ -3591,9 +3648,9 @@
             </div>
             <p class="text-right shrink-0"><span class="word-title text-2xl ${p.done ? 'text-paper-accent dark:text-night-accent' : ''}">${Math.min(p.total, m.target)}</span><span class="text-sm text-paper-muted dark:text-night-muted"> / ${m.target}</span></p>
           </div>
-          <div class="mt-3 h-1.5 bg-paper-border dark:bg-night-border"><div class="h-1.5 bg-paper-accent dark:bg-night-accent" style="width:${Math.min(100, Math.round(p.total / m.target * 100))}%; box-shadow:0 0 6px var(--gold)"></div></div>
+          <div class="mt-3 h-1.5 bg-paper-border dark:bg-night-border" role="progressbar" aria-label="Progreso de la misión" aria-valuemin="0" aria-valuemax="${m.target}" aria-valuenow="${Math.min(p.total, m.target)}"><div class="h-1.5 bg-paper-accent dark:bg-night-accent" style="width:${Math.min(100, Math.round(p.total / m.target * 100))}%; box-shadow:0 0 6px var(--gold)"></div></div>
           ${people.length ? `<p class="text-xs text-paper-muted dark:text-night-muted mt-2">${people.map(x => `${esc(x.display_name)} ${p.per[x.id]}`).join(' · ')}</p>` : ''}
-          <p class="text-xs text-paper-muted dark:text-night-muted mt-2">${p.done
+          <p class="adventure-mission-reward text-xs text-paper-muted dark:text-night-muted mt-3">${p.done
             ? `¡Cumplida! Quien ha aportado algo tiene un ${esc(CHESTS[m.tier].label.toLowerCase())} en el zurrón.`
             : `Premio: un ${esc(CHESTS[m.tier].label.toLowerCase())} para cada persona que aporte algo. ${left === 1 ? 'Queda un día' : `Quedan ${left} días`}.`}</p>
         </div>`;
@@ -5049,6 +5106,7 @@
       const p = currentUser ? profiles[currentUser.id] : null;
       const s = p ? guild[p.id] : null;
       if (!p || !s) { panel.innerHTML = ''; return; }
+      const intro = `<div class="rpg-screen-heading"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tu ficha</p><h2 class="title-outline text-3xl">Personaje</h2><p class="quote text-sm">Retrato, equipo y progresión en una sola pantalla.</p></div>`;
       const box = 'frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5';
       const epithet = equippedEpithet(p.id);
       const tier = laurelTier(s.prestige || 0), E = Math.max(1, DUEL.chestEvery);
@@ -5101,7 +5159,7 @@
         { id: 'aspecto', label: 'Aspecto', hint: 'Cosméticos y epíteto', icon: 'cape', action: "setCharacterView('aspecto')" },
         { id: 'progreso', label: 'Progreso', hint: 'Logros y metas', icon: 'trophy-cup', action: "setCharacterView('progreso')" }
       ], characterView, 'Secciones del personaje');
-      panel.innerHTML = `<div class="space-y-4">${hero}${tabs}${views[characterView][1]()}</div>`;
+      panel.innerHTML = `<div class="space-y-4">${intro}${hero}${tabs}${views[characterView][1]()}</div>`;
     }
 
     function setCharacterView(view) {
@@ -5384,6 +5442,7 @@
     function renderGlossary() {
       renderAuthorFilter();
       refreshGuild();
+      renderRpgHud();
       document.getElementById('tab-dm').classList.toggle('hidden', !isDM());
       renderRanks();
       renderDungeonStrip();
@@ -6680,12 +6739,21 @@
       const boughtIt = f && ledger.some(l => l.user_id === currentUser.id && l.reason === 'Objeto de la semana ' + f.week);
       const fr = f ? (RARITY[f.item.rarity] || RARITY['común']).color : '';
       const weekly = f ? `
-          <div class="shop-feat">
-            <span class="shop-feat-tag">Objeto de la semana</span>
-            <span class="bag-cell r-${RARITY_ORDER.indexOf(f.item.rarity)}" style="--r:${fr}"><span class="bag-in">${art(f.item.image, f.item.icon, 'w-10 h-10', 'text-4xl', fr)}</span></span>
-            <div class="min-w-0 flex-1"><p class="shop-feat-name">${esc(f.item.name)}</p><p class="text-sm opacity-85">${esc(effectText(f.item))}</p><p class="text-xs text-paper-muted dark:text-night-muted">Hasta el domingo · uno por persona</p></div>
-          </div>
-          <p class="text-right mt-2">${boughtIt ? '<span class="text-xs text-paper-muted dark:text-night-muted">Ya lo has comprado</span>' : `<button onclick="buyFeatured()" class="section-primary-action"${me.gold >= priceFor(f, me) ? '' : ' disabled'}>Comprar · ${priceFor(f, me)} de oro</button>`}</p>` : '';
+          <article class="shop-feature-card mt-3" style="--loot-color:${fr}">
+            <div class="shop-feature-art">
+              <span class="shop-feature-tag">Pieza destacada</span>
+              <span class="bag-cell r-${RARITY_ORDER.indexOf(f.item.rarity)}" style="--r:${fr}"><span class="bag-in">${art(f.item.image, f.item.icon, 'w-12 h-12', 'text-5xl', fr)}</span></span>
+            </div>
+            <div class="shop-feature-copy">
+              <span class="shop-rarity">${esc(f.item.rarity)}</span>
+              <p class="shop-item-name">${esc(f.item.name)}</p>
+              <p class="shop-item-description">${esc(effectText(f.item))}</p>
+              <p class="shop-feature-meta">Hasta el domingo · una por persona</p>
+              <div class="shop-feature-action">${boughtIt
+                ? '<span class="text-xs text-paper-muted dark:text-night-muted">Ya la has comprado</span>'
+                : `<button onclick="buyFeatured()" class="section-primary-action btn-sm"${me.gold >= priceFor(f, me) ? '' : ' disabled'}><i class="gi gi-two-coins" aria-hidden="true"></i> Comprar · ${priceFor(f, me)} de oro</button>`}</div>
+            </div>
+          </article>` : '';
       const shopTabs = `<div class="shop-category-tabs" role="group" aria-label="Categorías de la tienda">
         ${Object.entries(shopCategories).map(([id, [label, , icon]]) => `<button type="button" aria-pressed="${id === bagShopCategory}" onclick="setBagShopCategory('${id}')" class="shop-category-tab"><i class="gi gi-${icon}" aria-hidden="true"></i><span>${label}</span></button>`).join('')}
       </div>`;
@@ -6733,8 +6801,8 @@
         { id: 'collections', label: 'Colecciones', hint: 'Reliquias y conjuntos', icon: 'linked-rings', action: "setBagView('collections')" },
         { id: 'shop', label: 'Tienda', hint: 'Equipo y cosméticos', icon: 'two-coins', action: "setBagView('shop')" }
       ], bagView, 'Secciones del zurrón');
-      const bagIntroLabel = bagView === 'shop' ? 'Mercado del gremio' : bagView === 'collections' ? 'Álbum y conjuntos' : 'Inventario y tesoros';
-      const bagIntroTitle = bagView === 'shop' ? 'El mercado' : bagView === 'collections' ? 'Colecciones' : 'El zurrón';
+      const bagIntroLabel = bagView === 'shop' ? 'Mercado de reliquias' : bagView === 'collections' ? 'Álbum y conjuntos' : 'Inventario y tesoros';
+      const bagIntroTitle = bagView === 'shop' ? 'Tienda' : bagView === 'collections' ? 'Colecciones' : 'El zurrón';
       const bagIntroText = bagView === 'shop' ? 'Equipo, suministros y reliquias para tu aventura.' : bagView === 'collections' ? 'Tus hallazgos y conjuntos equipables, reunidos en un solo lugar.' : 'Hallazgos, equipo y tesoros del gremio.';
       const intro = `<section class="guild-home-hero frame p-4 sm:p-5">
         <div class="flex items-center gap-4">
