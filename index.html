@@ -3826,7 +3826,7 @@
       const src = safeImage(p.avatar_url);
       const label = esc(stats.className || 'Sin clase');
       const sf = equippedFrame(p.id);
-      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const look = ` ${sf ? 'sf sf-' + sf : 'frame-' + frameTier(stats)}${big ? ' portrait-xl' : ''}`;
       const crown = '';
@@ -3860,7 +3860,7 @@
     function bigPortrait(p, stats) {
       const src = safeImage(p.avatar_url);
       const sf = equippedFrame(p.id);
-      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       return `<div class="big-portrait${sf ? ' sf sf-' + sf : ''}" title="${esc(stats.className || 'Sin clase')}">
           ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">` : `<i class="gi gi-${emblem(stats)}"></i>`}${effectMark}
@@ -4388,6 +4388,8 @@
         .filter(row => { const key = row.slot + ':' + row.cosmetic; if (seen.has(key)) return false; seen.add(key); return true; })
         .map(row => ({ id: row.cosmetic, slot: row.slot, source: row.source, equipped: Boolean(row.equipped), row }));
     }
+    // Interruptor: false oculta los efectos de retrato (companion) y los sellos de epíteto sin borrar lo equipado ni comprado.
+    const PROFILE_EFFECTS_ENABLED = false;
     function equippedProfileCosmetic(userId, slot) {
       const row = userProfileCosmetics.find(c => c.user_id === userId && c.slot === slot && c.equipped && profileCosmeticById(slot, c.cosmetic));
       return row ? row.cosmetic : '';
@@ -4415,7 +4417,7 @@
       return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}${imageClass}"${imageStyle} aria-hidden="true">${icon}</span>`;
     }
     function profileEpithetMarkup(userId, className = 'quote text-sm') {
-      const epithet = equippedEpithet(userId), sealId = equippedProfileCosmetic(userId, 'seal');
+      const epithet = equippedEpithet(userId), sealId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(userId, 'seal') : '';
       if (!epithet && !sealId) return '';
       const seal = profileCosmeticById('seal', sealId);
       return `<p class="${className} profile-epithet-line">${seal ? `<span class="profile-seal profile-seal-${sealId}" title="${esc(seal.name)}"><i class="gi gi-${seal.icon}" aria-hidden="true"></i></span>` : ''}${epithet ? `<span>${esc(epithetText(epithet, userId))}</span>` : ''}</p>`;
@@ -5484,7 +5486,7 @@
     function heroDesktop(p, s, perks, epithet) {
       const src = safeImage(p.avatar_url);
       const sf = equippedFrame(p.id);
-      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectId = PROFILE_EFFECTS_ENABLED ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const hasBg = Boolean(equippedProfileCosmetic(p.id, 'plate'));
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const upload = (cls, text) => `<label class="hs-upload ${cls}">${text}<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="changeAvatar(event)"></label>`;
