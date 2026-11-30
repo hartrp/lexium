@@ -289,9 +289,7 @@
     .bag-plus { position: absolute; left: 0; top: 0; font-family: 'Cinzel', serif; font-size: 0.58rem; background: var(--gold); color: #0B0F1A; padding: 0 3px; }
     .bag-lock { position: absolute; right: 3px; top: 3px; color: var(--gold); }
     .bag-eq { position: absolute; left: 0; right: 0; bottom: 1px; text-align: center; font-family: 'Fondamento', cursive; font-style: italic; font-size: 0.62rem; color: var(--gold); }
-    .bag-sheet-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 55; }
-    .bag-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 56; max-width: 34rem; margin: 0 auto; background: var(--sheet); border-top: 1px solid var(--gold);
-      padding: 1.1rem 1.2rem calc(1.3rem + env(safe-area-inset-bottom)); box-shadow: 0 -14px 30px rgba(0, 0, 0, 0.45); max-height: 80vh; overflow-y: auto; animation: sheet-up 0.22s ease-out; }
+    .bag-detail { position: relative; width: 100%; max-width: 48rem; margin: 0.75rem auto 0; padding: 0.9rem; border: 1px solid var(--line); background: var(--sheet); box-shadow: inset 0 0 0 2px rgba(201, 162, 75, 0.05); }
     @keyframes sheet-up { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
     /* Hoja de personaje: campos con rótulo debajo, cajas de vida/oro/prestigio y atributos como en una hoja de D&D */
     .sheet-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 26rem; margin-left: auto; margin-right: auto; text-align: left; }
@@ -318,7 +316,7 @@
     .dark .frame { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 0 0 3px #0B0F1A, inset 0 0 0 4px rgba(201, 162, 75, 0.22);
       background-image: radial-gradient(120% 70% at 50% 0%, rgba(201, 162, 75, 0.05), transparent 60%); }
     /* Ficha de objeto con la franja de su rareza, como un tooltip de juego */
-    .bag-sheet { border-top: 3px solid var(--r, var(--gold)); background-image: linear-gradient(180deg, color-mix(in srgb, var(--r, #C9A24B) 16%, transparent), transparent 5rem); }
+    .bag-detail { border-top: 3px solid var(--r, var(--gold)); background-image: linear-gradient(180deg, color-mix(in srgb, var(--r, #C9A24B) 16%, transparent), transparent 5rem); }
     /* Subida de nivel en la ventana de novedades */
     .lvl-up { text-align: center; padding: 0.6rem 0 0.4rem; }
     .lvl-up .lvl-n { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 4.5rem; line-height: 1; color: var(--gold); text-shadow: 0 2px 0 #000; }
@@ -544,15 +542,20 @@
     .char-slot-wrap.is-picker-open { z-index: 30; }
     .char-doll > div.char-doll-slot-open { z-index: 31 !important; }
     #characterAppearanceContent { scroll-margin-top: 1rem; }
-    .slot-picker { position: absolute; z-index: 40; bottom: calc(100% + 0.55rem); width: min(80vw, 23rem); max-height: min(42vh, 20rem); overflow: auto; padding: 0.8rem; border: 1px solid rgba(201, 162, 75, 0.72); background: var(--cell); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(201, 162, 75, 0.07); }
+    .slot-picker { position: absolute; z-index: 40; bottom: calc(100% + 0.55rem); width: min(80vw, 23rem); padding: 0.8rem; border: 1px solid rgba(201, 162, 75, 0.72); background: var(--cell); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(201, 162, 75, 0.07); }
     @media (max-width: 639px) {
-      .slot-picker { width: min(68vw, 16rem); max-height: min(30vh, 12rem); padding: 0.55rem; }
-      .slot-picker > .grid > .frame { padding: 0.55rem; }
+      .slot-picker { width: min(84vw, 19rem); padding: 0.55rem; }
     }
     .char-slot-wrap--left .slot-picker { left: 0; }
     .char-slot-wrap--right .slot-picker { right: 0; }
     .slot-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.1rem; }
     .slot-picker-close { display: inline-flex; width: 1.8rem; height: 1.8rem; flex: none; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--ink2); font-family: sans-serif; font-size: 0.9rem; }
+    .slot-choice { display: flex; min-width: 0; align-items: center; gap: 0.55rem; padding: 0.45rem; border: 1px solid var(--line); }
+    .slot-choice-art { display: flex; width: 2.25rem; height: 2.25rem; flex: none; align-items: center; justify-content: center; background: var(--deep); }
+    .slot-choice-copy { min-width: 0; flex: 1; }
+    .slot-choice-copy strong, .slot-choice-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .slot-choice-copy small { color: var(--ink2); font-size: 0.68rem; }
+    .slot-choice-action { flex: none; padding: 0.35rem 0.5rem; border: 1px solid var(--line); font-size: 0.65rem; }
     :root:not(.dark) .char-doll { background: radial-gradient(ellipse at center, rgba(232, 200, 119, 0.22), transparent 52%), linear-gradient(145deg, #655238, #302719 72%); box-shadow: inset 0 0 0 4px #3B3020, inset 0 0 0 5px rgba(232, 200, 119, 0.3), 0 8px 18px rgba(58, 45, 23, 0.2); }
     .gslot { position: relative; aspect-ratio: 1; height: auto !important; min-height: 0; padding: 0.32rem 0.18rem 0.28rem; gap: 0.12rem; overflow: hidden; border-color: rgba(201, 162, 75, 0.52); background: linear-gradient(155deg, rgba(201, 162, 75, 0.09), transparent 48%), linear-gradient(180deg, #141B2E, #0B0F1A); box-shadow: inset 0 0 0 2px rgba(201, 162, 75, 0.08), 0 3px 8px rgba(0, 0, 0, 0.24); transition: background-color 140ms ease, border-color 140ms ease; }
     :root:not(.dark) .gslot { border-color: rgba(232, 200, 119, 0.68); background: linear-gradient(155deg, rgba(232, 200, 119, 0.2), transparent 48%), linear-gradient(180deg, #655238, #3B3020); box-shadow: inset 0 0 0 2px rgba(232, 200, 119, 0.12), 0 3px 8px rgba(10, 8, 3, 0.25); }
@@ -860,13 +863,17 @@
     /* Filtro dentro de mi grimorio */
     .grim-chip { padding: 0.3rem 0.8rem; border: 1px solid var(--line); font-size: 0.85rem; background: transparent; }
     .grim-chip.is-on { border-color: var(--gold); color: var(--gold); }
-    @media (prefers-reduced-motion: reduce) { .bag-cell.is-new::after, .bag-sheet { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .bag-cell.is-new::after, .profile-effect, .profile-effect::before, .profile-effect::after { animation: none !important; } }
     /* Grimorio: el propio y el del gremio, como dos pestañas de libro */
-    .grim-tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--line); }
-    .grim-tab { background: transparent; padding: 0.25rem 0 0.5rem; margin-bottom: -1px; border-bottom: 2px solid transparent; opacity: 0.6; display: inline-flex; align-items: baseline; gap: 0.4rem; }
-    .grim-tab:hover { opacity: 0.85; }
-    .grim-tab.is-on { opacity: 1; border-bottom-color: var(--gold); }
-    .grim-new { font-size: 0.7rem; font-style: italic; color: var(--gold); }
+    #grimTabs { position: sticky; top: var(--grim-tabs-top, 0px); z-index: 25; padding: 0.4rem 0; background: color-mix(in srgb, var(--sheet) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .grim-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+    .grim-tab { min-width: 0; padding: 0.38rem 0.25rem; border: 1px solid transparent; border-radius: 0.7rem; background: transparent; opacity: 0.7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05rem; text-align: center; }
+    .grim-tab:hover { opacity: 0.9; }
+    .grim-tab.is-on { opacity: 1; border-color: rgba(201, 162, 75, 0.55); background: color-mix(in srgb, var(--cell) 88%, transparent); box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.12); }
+    .grim-tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Cinzel', serif; font-size: clamp(0.55rem, 2.4vw, 0.72rem); letter-spacing: 0.035em; }
+    .grim-tab-count { color: var(--ink2); font-size: 0.62rem; }
+    .grim-tab.is-on .grim-tab-count, .grim-tab.is-on .grim-tab-label { color: var(--gold); }
+    .grim-new { font-size: 0.58rem; font-style: italic; color: var(--gold); }
     .grim-head { display: flex; align-items: baseline; gap: 0.6rem; padding-top: 0.75rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
     .grim-head .quote { font-size: 1.05rem; }
     /* Marcos especiales del retrato: sustituyen al marco de nivel y a su color */
@@ -894,12 +901,26 @@
     .rank-icon.sf-eclipse { border: 3px solid #9A7AD0; color: #C8B2F2; background: radial-gradient(circle at 35% 25%, #443463, #11101F 78%); box-shadow: 0 0 16px rgba(154, 122, 208, 0.45); }
     .rank-icon.sf-eclipse { animation: eclipse-glow 4.6s ease-in-out infinite alternate; }
     .rank-icon.sf-eclipse::after { border: 1px dashed rgba(200, 178, 242, 0.8); inset: -12%; animation: eclipse-ring 12s linear infinite; }
+    .rank-icon.sf-matices { border: 3px double #78B8B6; color: #C4E4D7; box-shadow: 0 0 0 2px rgba(120, 184, 182, 0.22), 0 0 13px rgba(120, 184, 182, 0.4); }
+    .rank-icon.sf-matices::after { border: 1px dotted rgba(196, 228, 215, 0.8); inset: -12%; }
+    .rank-icon.sf-atlas { border: 4px double #C9984D; color: #F3DE9A; box-shadow: 0 0 0 2px rgba(201, 152, 77, 0.2), 0 0 14px rgba(201, 152, 77, 0.42); }
+    .rank-icon.sf-atlas::after { content: '✦'; inset: auto; left: 50%; bottom: -0.55em; transform: translateX(-50%); color: #F3DE9A; font-size: 0.6em; line-height: 1; text-shadow: 0 0 6px rgba(243, 222, 154, 0.8); }
+    .rank-icon.sf-prisma { border: 3px solid #A88BD0; color: #E1D2F5; background: radial-gradient(circle at 35% 25%, #334B62, #171327 78%); box-shadow: 0 0 0 2px rgba(120, 184, 182, 0.24), 0 0 16px rgba(168, 139, 208, 0.5); }
+    .rank-icon.sf-prisma::after { border: 1px dashed rgba(196, 228, 215, 0.8); inset: -12%; }
     .profile-plate { background-size: 120px 120px; }
     .profile-plate-noche-estrellada { border-color: rgba(111, 143, 191, 0.7) !important; background-image:
       radial-gradient(1.5px 1.5px at 18px 22px, rgba(236, 220, 166, 0.8) 50%, transparent 60%),
       radial-gradient(1px 1px at 74px 63px, rgba(202, 220, 247, 0.8) 50%, transparent 60%),
       radial-gradient(1px 1px at 48px 98px, rgba(236, 220, 166, 0.65) 50%, transparent 60%),
       linear-gradient(135deg, rgba(28, 48, 79, 0.2), rgba(91, 83, 117, 0.12)); animation: profile-stars 24s linear infinite; }
+    .profile-plate-atlas-de-medianoche, .profile-cosmetic-atlas-de-medianoche { border-color: rgba(121, 165, 190, 0.76) !important; background-image:
+      radial-gradient(1.5px 1.5px at 20% 28%, rgba(196, 228, 215, 0.9) 50%, transparent 60%),
+      radial-gradient(1px 1px at 76% 68%, rgba(243, 222, 154, 0.82) 50%, transparent 60%),
+      linear-gradient(135deg, #10243A, #31536A 58%, #1B263B); }
+    .profile-plate-mareas-de-tinta, .profile-cosmetic-mareas-de-tinta { border-color: rgba(153, 126, 201, 0.78) !important; background-image:
+      radial-gradient(ellipse at 18% 110%, rgba(80, 173, 176, 0.72), transparent 54%),
+      radial-gradient(ellipse at 85% -10%, rgba(174, 119, 191, 0.72), transparent 48%),
+      linear-gradient(135deg, #101D35, #252248 60%, #15383D); }
     .dark .profile-plate-noche-estrellada { background-image:
       radial-gradient(1.5px 1.5px at 18px 22px, rgba(243, 222, 154, 0.9) 50%, transparent 60%),
       radial-gradient(1px 1px at 74px 63px, rgba(176, 211, 255, 0.85) 50%, transparent 60%),
@@ -917,17 +938,28 @@
       .profile-plate-vigilia-astral, .profile-cosmetic-vigilia-astral { background-image: linear-gradient(135deg, #1C304F, #5B5375) !important; }
       .profile-plate-ventisca-eterna, .profile-cosmetic-ventisca-eterna { background-image: linear-gradient(135deg, #263D52, #758AA3) !important; }
     }
-    .profile-companion { position: absolute; z-index: 4; left: 50%; top: 50%; width: 1em; height: 1em; margin: -0.5em 0; pointer-events: none; animation: companion-orbit 8s linear infinite; }
-    .profile-companion .gi { display: block; color: #E8D596; font-size: 0.72em; line-height: 1; transform: translateX(1.7rem); filter: drop-shadow(0 0 4px rgba(145, 190, 245, 0.95)); }
-    .profile-companion-cuervo-solsticio .gi { color: #F1E7C3; }
-    .member-card .profile-companion .gi { transform: translateX(2.3rem); }
-    .big-portrait .profile-companion { left: auto; top: 10%; right: 12%; width: 2rem; height: 2rem; margin: 0; animation: companion-hover 2.6s ease-in-out infinite; }
-    .big-portrait .profile-companion .gi { transform: none; font-size: 1.6rem; }
+    .profile-effect { position: absolute; z-index: 3; inset: 0; border-radius: inherit; pointer-events: none; }
+    .profile-effect::before, .profile-effect::after { content: ''; position: absolute; border-radius: inherit; pointer-events: none; }
+    .profile-effect-cuervo-solsticio::before { inset: -0.12em; border: 1px solid rgba(241, 231, 195, 0.8); box-shadow: 0 0 0 2px rgba(241, 231, 195, 0.12), 0 0 12px rgba(241, 231, 195, 0.38); }
+    .profile-effect-cuervo-solsticio::after { inset: -0.28em; border: 1px dotted rgba(241, 231, 195, 0.72); animation: effect-orbit 18s linear infinite; }
+    .profile-effect-luciernaga-de-tinta::before { inset: -0.12em; background: radial-gradient(circle at 8% 30%, #B8F4E4 0 1px, transparent 3px), radial-gradient(circle at 88% 26%, #B8F4E4 0 1px, transparent 3px), radial-gradient(circle at 82% 82%, #B8F4E4 0 1px, transparent 3px), radial-gradient(circle at 12% 76%, #B8F4E4 0 1px, transparent 3px); filter: drop-shadow(0 0 4px rgba(103, 255, 215, 0.95)); animation: effect-twinkle 2.8s ease-in-out infinite alternate; }
+    .profile-effect-luciernaga-de-tinta::after { inset: -0.24em; border: 1px solid rgba(103, 255, 215, 0.38); box-shadow: 0 0 10px rgba(103, 255, 215, 0.28); }
+    .profile-effect-tintero-errante::before { inset: -0.18em; border: 2px solid rgba(165, 111, 255, 0.72); box-shadow: 0 0 0 2px rgba(165, 111, 255, 0.12), 0 0 12px rgba(165, 111, 255, 0.45); animation: effect-breathe 3.2s ease-in-out infinite; }
+    .profile-effect-tintero-errante::after { inset: -0.3em; border: 1px dashed rgba(215, 194, 255, 0.52); }
+    .big-portrait .profile-effect { border-radius: 0; }
+    .big-portrait .profile-effect-cuervo-solsticio::before { inset: 0.55rem; border-radius: 0; box-shadow: inset 0 0 22px rgba(241, 231, 195, 0.16); }
+    .big-portrait .profile-effect-cuervo-solsticio::after { inset: 0.35rem; border-radius: 0; border-style: dotted; }
+    .big-portrait .profile-effect-luciernaga-de-tinta::before { inset: 0; border-radius: 0; background: radial-gradient(circle at 12% 20%, #B8F4E4 0 2px, transparent 4px), radial-gradient(circle at 88% 32%, #B8F4E4 0 2px, transparent 4px), radial-gradient(circle at 82% 78%, #B8F4E4 0 2px, transparent 4px), radial-gradient(circle at 18% 84%, #B8F4E4 0 2px, transparent 4px); }
+    .big-portrait .profile-effect-luciernaga-de-tinta::after { inset: 0; border-radius: 0; box-shadow: inset 0 0 26px rgba(103, 255, 215, 0.2); }
+    .big-portrait .profile-effect-tintero-errante::before { inset: 0; border-radius: 0; box-shadow: inset 0 0 34px rgba(165, 111, 255, 0.3); }
+    .big-portrait .profile-effect-tintero-errante::after { inset: 0.45rem; border-radius: 0; }
     .profile-epithet-line { display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
     .profile-seal { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; flex: none; border: 1px solid rgba(201, 162, 75, 0.75); border-radius: 50%; color: #F3DE9A; background: rgba(26, 34, 55, 0.88); font-size: 0.68rem; box-shadow: 0 0 8px rgba(201, 162, 75, 0.35); }
     .gi-star { display: inline-block; width: auto; height: auto; font-family: Georgia, serif; font-style: normal; line-height: 1; }
     .gi-star::before { content: '✦'; }
     .profile-seal-estrella-polar { animation: seal-glint 3s ease-in-out infinite; }
+    .profile-seal-sello-lunar { color: #D5D6FF; border-color: rgba(160, 164, 235, 0.85); box-shadow: inset 0 0 0 3px var(--cell), 0 0 10px rgba(148, 157, 255, 0.4); }
+    .profile-seal-sello-del-atlas { color: #F3DE9A; border-style: double; border-width: 3px; box-shadow: inset 0 0 0 2px var(--cell), 0 0 10px rgba(201, 162, 75, 0.42); }
     .profile-cosmetic-preview { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 2.6rem; flex: none; border: 1px solid var(--line); color: var(--gold); background: var(--cell); font-size: 1.35rem; }
     .profile-cosmetic-preview.has-image .gi { display: none; }
     .profile-plate-custom, .profile-cosmetic-preview.has-image { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
@@ -938,12 +970,17 @@
       radial-gradient(1.5px 1.5px at 18px 22px, rgba(243, 222, 154, 0.9) 50%, transparent 60%),
       radial-gradient(1px 1px at 74px 13px, rgba(176, 211, 255, 0.85) 50%, transparent 60%),
       linear-gradient(135deg, #1C304F, #5B5375); }
-    .profile-cosmetic-companion { width: 3.5rem; height: 3.5rem; border-radius: 50%; border-color: rgba(150, 205, 240, 0.8); box-shadow: 0 0 12px rgba(150, 205, 240, 0.3); }
+    .profile-cosmetic-companion { position: relative; width: 3.5rem; height: 3.5rem; overflow: visible; border-radius: 50%; border-color: rgba(150, 205, 240, 0.8); box-shadow: 0 0 12px rgba(150, 205, 240, 0.3); }
+    .profile-cosmetic-companion .gi { display: none; }
+    .profile-cosmetic-companion.profile-cosmetic-cuervo-solsticio { background: radial-gradient(circle, rgba(241, 231, 195, 0.18), transparent 62%); }
+    .profile-cosmetic-companion.profile-cosmetic-luciernaga-de-tinta { background: radial-gradient(circle at 28% 30%, #B8F4E4 0 2px, transparent 4px), radial-gradient(circle at 72% 36%, #B8F4E4 0 2px, transparent 4px), radial-gradient(circle at 52% 72%, #B8F4E4 0 2px, transparent 4px), radial-gradient(circle, rgba(103, 255, 215, 0.12), transparent 70%); }
+    .profile-cosmetic-companion.profile-cosmetic-tintero-errante { background: radial-gradient(circle, rgba(165, 111, 255, 0.3), transparent 68%); }
     .profile-cosmetic-seal { width: 2.7rem; height: 2.7rem; border-radius: 50%; border-color: rgba(201, 162, 75, 0.8); box-shadow: inset 0 0 0 3px var(--cell), 0 0 12px rgba(201, 162, 75, 0.4); }
     .profile-cosmetic-seal .gi { color: #F3DE9A; }
     @keyframes profile-stars { to { background-position: 120px 60px; } }
-    @keyframes companion-orbit { to { transform: rotate(360deg); } }
-    @keyframes companion-hover { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-0.45rem) rotate(8deg); } }
+    @keyframes effect-orbit { to { transform: rotate(360deg); } }
+    @keyframes effect-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+    @keyframes effect-breathe { 0%, 100% { opacity: 0.65; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.02); } }
     @keyframes seal-glint { 0%, 100% { box-shadow: 0 0 4px rgba(201, 162, 75, 0.2); } 50% { box-shadow: 0 0 12px rgba(243, 222, 154, 0.85); } }
     .portrait-badge.sf-badge-aurora { border-color: #68C9B2; color: #9AEAD4; background: #102A30; }
     .portrait-badge.sf-badge-escarcha { border-color: #CFE8F5; color: #F1FBFF; background: #263D52; box-shadow: 0 0 8px rgba(160, 220, 255, 0.75); }
@@ -953,6 +990,9 @@
     .portrait-badge.sf-badge-archivo::after { content: '❧'; position: absolute; top: -0.42rem; right: -0.32rem; font-size: 0.62rem; line-height: 1; transform-origin: 0.4rem 0.8rem; animation: archive-sigil 3.5s ease-in-out infinite; }
     .portrait-badge.sf-badge-eclipse { border-color: #9A7AD0; color: #C8B2F2; background: #211B35; }
     .portrait-badge.sf-badge-eclipse::after { content: '✧'; position: absolute; top: -0.42rem; right: -0.28rem; font-size: 0.6rem; line-height: 1; transform-origin: 0.45rem 0.8rem; animation: eclipse-star 4s linear infinite; }
+    .portrait-badge.sf-badge-matices { border-color: #78B8B6; color: #C4E4D7; background: #183137; }
+    .portrait-badge.sf-badge-atlas { border-color: #C9984D; color: #F3DE9A; background: #302312; }
+    .portrait-badge.sf-badge-prisma { border-color: #A88BD0; color: #E1D2F5; background: #211B35; }
     .rank-icon.portrait.sf-aurora::before { content: ''; position: absolute; z-index: 1; inset: 3px; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at 30% 20%, rgba(90, 245, 196, 0.58), transparent 60%); mix-blend-mode: screen; animation: aurora-wave 4.8s ease-in-out infinite alternate; }
     .rank-icon.portrait.sf-archivo::before { content: ''; position: absolute; z-index: 1; inset: 3px; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at 35% 18%, rgba(255, 213, 122, 0.5), transparent 62%); mix-blend-mode: screen; animation: archive-shimmer 3.2s ease-in-out infinite; }
     .rank-icon.portrait.sf-eclipse::before { content: ''; position: absolute; z-index: 1; inset: 3px; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at 70% 22%, rgba(188, 138, 255, 0.55), transparent 58%); mix-blend-mode: screen; animation: eclipse-shadow 5s ease-in-out infinite alternate; }
@@ -1010,7 +1050,7 @@
       #snowLayer, #snowLayer::after, .rank-icon.sf-brasas,
       .rank-icon.sf-escarcha, .rank-icon.sf-escarcha::before, .rank-icon.sf-escarcha::after,
       .portrait-badge.sf-badge-escarcha::after, .big-portrait.sf-escarcha, .big-portrait.sf-escarcha::before, .big-portrait.sf-escarcha::after,
-      .profile-plate-noche-estrellada, .profile-companion, .profile-seal-estrella-polar,
+      .profile-plate-noche-estrellada, .profile-effect, .profile-seal-estrella-polar,
       .rank-icon.sf-aurora, .rank-icon.sf-aurora::before, .rank-icon.sf-aurora::after,
       .rank-icon.sf-archivo::before, .rank-icon.sf-archivo::after,
       .rank-icon.sf-eclipse, .rank-icon.sf-eclipse::before, .rank-icon.sf-eclipse::after,
@@ -1264,6 +1304,7 @@
 
       <div id="wordOfDayPanel"></div>
       <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="glossaryCollection"></div>
       <div id="ranksPanel"></div>
       <div id="dungeonStrip"></div>
       <div id="recentWordsPanel"></div>
@@ -1367,7 +1408,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div>
           <label for="dmBossHp" class="text-xs font-medium text-paper-muted dark:text-night-muted">Vida</label>
           <input type="number" id="dmBossHp" min="1" step="50" class="w-full mt-1 px-3 py-2 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm" />
@@ -1375,6 +1416,10 @@
         <div>
           <label for="dmBossReward" class="text-xs font-medium text-paper-muted dark:text-night-muted">XP al caer</label>
           <input type="number" id="dmBossReward" min="0" step="5" class="w-full mt-1 px-3 py-2 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm" />
+        </div>
+        <div>
+          <label for="dmBossGoldReward" class="text-xs font-medium text-paper-muted dark:text-night-muted">Oro al caer</label>
+          <input type="number" id="dmBossGoldReward" min="0" step="5" class="w-full mt-1 px-3 py-2 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm" />
         </div>
         <div>
           <label for="dmBossWeak" class="text-xs font-medium text-paper-muted dark:text-night-muted">Débil ante</label>
@@ -2707,7 +2752,7 @@
         relic: { key: 'reloj', icon: 'sands-of-time', name: 'Reloj de arena negra', effect_type: 'damage_pct', effect_value: 10 } },
       { name: 'El Dragón de Babel', icon: 'dragon-head', hp: 10000, reward: 150, weak: 'Sombra y misterio', strong: 'Tiempo y memoria', lore: 'Custodia todas las lenguas y no comparte ninguna.',
         relic: { key: 'escama', icon: 'cut-diamond', name: 'Escama de Babel', effect_type: 'xp_word', effect_value: 2 } }
-    ].map((b, i) => ({ ...b, position: i + 1, image: '', relic: { ...b.relic, image: '', effect_tone: '' } }));
+    ].map((b, i) => ({ ...b, position: i + 1, goldReward: Math.round(b.reward * 0.4), image: '', relic: { ...b.relic, image: '', effect_tone: '' } }));
 
     let BOSSES = DEFAULT_BOSSES;
 
@@ -2734,6 +2779,7 @@
         const it = r.relic_id ? items[r.relic_id] : null;
         return {
           position: r.position, name: str(r.name), lore: str(r.lore), hp: Math.max(1, Number(r.hp) || 1), reward: Math.max(0, Number(r.reward) || 0),
+          goldReward: Math.max(0, Number(r.gold_reward == null ? r.reward : r.gold_reward) || 0),
           weak: str(r.weak), strong: str(r.strong), icon: validIcon(r.icon), image: str(r.image_url),
           loot: Array.isArray(r.loot) ? r.loot.filter(l => l && l.item_id && Number(l.weight) > 0).map(l => ({ item_id: l.item_id, weight: Number(l.weight) })) : [],
           relic: it ? { key: it.id, dbId: it.id, name: str(it.name), icon: validIcon(it.icon), image: str(it.image_url),
@@ -2782,6 +2828,11 @@
     function defeatedBosses() {
       const done = new Set(dungeonRows.map(r => r.boss));
       return BOSSES.filter(b => done.has(b.position));
+    }
+    function goldRewardForDefeat(row) {
+      if (row.gold_reward != null && Number.isFinite(Number(row.gold_reward))) return Math.max(0, Number(row.gold_reward));
+      const boss = bossAt(row.boss);
+      return boss ? Math.max(0, Number(boss.goldReward) || 0) : 0;
     }
 
     const CLASSES = {
@@ -3407,7 +3458,7 @@
       SEASONS.forEach(se => { if (se.boss) stats.seasonDamage[se.id] = hit(events.filter(e => e.at >= se.fromMs && e.at < se.toMs && !resting(e.at)), se.boss); });
 
       // Oro: lo ganado sale de la actividad; lo gastado y lo vendido, del libro de cuentas
-      goldEarned += used * GOLD.used + Object.keys(perDay).length * GOLD.day + defeated.reduce((sum, b) => sum + b.reward, 0);
+      goldEarned += used * GOLD.used + Object.keys(perDay).length * GOLD.day + dungeonRows.reduce((sum, row) => sum + goldRewardForDefeat(row), 0);
       stats.gold = Math.max(0, Math.round(goldEarned) + ledger.filter(l => l.user_id === userId).reduce((sum, l) => sum + (Number(l.amount) || 0), 0) + duelGold(userId));
       // Experiencia por semanas, para la clasificación
       stats.weekly = {};
@@ -3491,14 +3542,14 @@
       dungeonBusy = true;
       const boss = dungeon.boss;
       const number = boss.position;
-      const { data, error } = await sb.from('dungeon_progress').insert({ boss: number }).select().single();
+      const { data, error } = await sb.from('dungeon_progress').insert({ boss: number, gold_reward: boss.goldReward }).select().single();
       if (error) {
         // Lo más probable: otra persona lo registró a la vez. Se vuelve a leer el estado.
         const again = await sb.from('dungeon_progress').select('*');
         if (!again.error) dungeonRows = again.data;
       } else {
         dungeonRows.push(data);
-        showToast(`¡${boss.name} ha caído! +${boss.reward} XP para todo el gremio${boss.relic ? ` y la reliquia «${boss.relic.name}»` : ''}`);
+        showToast(`¡${boss.name} ha caído! +${boss.reward} XP y ${boss.goldReward} de oro para cada persona${boss.relic ? `, y la reliquia «${boss.relic.name}»` : ''}`);
       }
       dungeonBusy = false;
       if (dungeonRows.some(r => r.boss === number)) renderGlossary();
@@ -3586,7 +3637,7 @@
             <h3 class="word-title text-3xl mt-3">${esc(b.name)}</h3>
             <p class="quote text-sm mt-1">${esc(b.lore)}</p>
             <div class="max-w-md mx-auto mt-4">${hpBar(dungeon.dealt, b.hp, true)}</div>
-            <p class="label-caps text-[9.5px] text-paper-muted dark:text-night-muted mt-2">Vida ${b.hp - dungeon.dealt} de ${b.hp} · al caer, +${b.reward} XP para cada persona${b.relic ? ' y una reliquia' : ''}</p>
+            <p class="label-caps text-[9.5px] text-paper-muted dark:text-night-muted mt-2">Vida ${b.hp - dungeon.dealt} de ${b.hp} · al caer, +${b.reward} XP y ${b.goldReward} de oro para cada persona${b.relic ? ' y una reliquia' : ''}</p>
             ${b.weak || b.strong ? `<p class="mt-4 flex flex-wrap items-center justify-center gap-2">
               ${b.weak ? `<span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Débil ante</span>${toneBadge(b.weak)}` : ''}
               ${b.strong ? `<span class="label-caps text-[9px] text-paper-muted dark:text-night-muted ml-2">Resiste</span>${toneBadge(b.strong)}` : ''}
@@ -3632,13 +3683,13 @@
       const src = safeImage(p.avatar_url);
       const label = esc(stats.className || 'Sin clase');
       const sf = equippedFrame(p.id);
-      const companionId = equippedProfileCosmetic(p.id, 'companion'), companion = profileCosmeticById('companion', companionId);
-      const companionMark = companion ? `<span class="profile-companion profile-companion-${companionId}" aria-hidden="true"><i class="gi gi-${companion.icon}"></i></span>` : '';
+      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const look = ` ${sf ? 'sf sf-' + sf : 'frame-' + frameTier(stats)}${big ? ' portrait-xl' : ''}`;
       const crown = '';
       return src
-        ? `<div class="rank-icon portrait${look}" title="${label}">${crown}<img src="${esc(src)}" alt="" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">${companionMark}<span class="portrait-badge${sf ? ' sf-badge-' + sf : ''}"><i class="gi gi-${emblem(stats)}"></i></span></div>`
-        : `<div class="rank-icon${look}" title="${label}">${crown}<i class="gi gi-${emblem(stats)}"></i>${companionMark}</div>`;
+        ? `<div class="rank-icon portrait${look}" title="${label}">${crown}<img src="${esc(src)}" alt="" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">${effectMark}<span class="portrait-badge${sf ? ' sf-badge-' + sf : ''}"><i class="gi gi-${emblem(stats)}"></i></span></div>`
+        : `<div class="rank-icon${look}" title="${label}">${crown}<i class="gi gi-${emblem(stats)}"></i>${effectMark}</div>`;
     }
 
     // Laurel alrededor del retrato: bronce, plata y oro según el prestigio (a 1, 2 y 4 veces lo que pide un cofre de prestigio)
@@ -3666,10 +3717,10 @@
     function bigPortrait(p, stats) {
       const src = safeImage(p.avatar_url);
       const sf = equippedFrame(p.id);
-      const companionId = equippedProfileCosmetic(p.id, 'companion'), companion = profileCosmeticById('companion', companionId);
-      const companionMark = companion ? `<span class="profile-companion profile-companion-${companionId}" aria-hidden="true"><i class="gi gi-${companion.icon}"></i></span>` : '';
+      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       return `<div class="big-portrait${sf ? ' sf sf-' + sf : ''}" title="${esc(stats.className || 'Sin clase')}">
-          ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">` : `<i class="gi gi-${emblem(stats)}"></i>`}${companionMark}
+          ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">` : `<i class="gi gi-${emblem(stats)}"></i>`}${effectMark}
         </div>`;
     }
 
@@ -4016,9 +4067,10 @@
       };
       // Comunes repetidas: se venden de golpe dejando una de cada
       const dupes = gearGroups(gearMine.filter(u => !u.equipped && !u.locked)).filter(g => itemsById[g[0].item_id].rarity === 'común' && !g[0].plus && g.length > 1).flatMap(g => g.slice(1));
-      const dupGold = dupes.reduce((sum, u) => sum + saleValue(uItem(u), me), 0);
+      const dupGold = dupes.reduce((sum, u) => sum + saleValue(uItem(u), me, u.source), 0);
       const sel = bagSel ? cells.find(g => g.some(x => x.id === bagSel)) : null;
       return `
+        ${sel ? bagSheet(sel, me, others) : ''}
         <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5">
           ${flourish('En el zurrón')}
           ${cells.length ? `<div class="bag-tabs mt-3" role="tablist">${tabs.map(([k, label, icon]) => `<button type="button" onclick="setBagFilter('${k}')" class="plain bag-tab${bagFilter === k ? ' is-on' : ''}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${bagFilter === k}"><i class="gi gi-${icon}"></i>${k === 'all' ? ' <span>Todo</span>' : ''}</button>`).join('')}</div>
@@ -4026,7 +4078,7 @@
           <div class="bag-foot mt-3"><span class="text-xs text-paper-muted dark:text-night-muted">${bagUsed(currentUser.id)} de ${bagCapacity(currentUser.id)} casillas<br><span class="opacity-80">Lo equipado no ocupa sitio</span></span><button type="button" onclick="buyBagSpace()" class="btn-gold">Ampliar ${BAG.step} · ${bagNextPrice(currentUser.id)} de oro</button></div>
           ${dupes.length ? `<p class="text-xs text-paper-muted dark:text-night-muted mt-3">Tienes ${dupes.length} ${dupes.length === 1 ? 'común repetida' : 'comunes repetidas'}: <button type="button" onclick="sellDuplicates()" class="plain underline text-paper-accent dark:text-night-accent">venderlas por ${dupGold} de oro</button> (se queda una de cada).</p>` : ''}`
           : '<p class="quote text-sm text-center mt-4">No llevas nada encima. Los objetos salen de los cofres y de la tienda.</p>'}
-        </div>${sel ? bagSheet(sel, me, others) : ''}`;
+        </div>`;
     }
     function bagSheet(units, me, others) {
       const u = units.find(x => x.id === bagSel) || units[0], it = uItem(u), r = RARITY[it.rarity] || RARITY['común'];
@@ -4047,7 +4099,7 @@
         else if (it.slot && slotOpen(it.slot, me)) btns.push(`<button onclick="equipItem('${esc(u.id)}')" class="${gold}">${worn ? 'Cambiar por este' : 'Equipar'}</button>`);
         if (!u.equipped && !u.locked) {
           if (perksReady && others.length) btns.push(`<button onclick="openTrade('${esc(u.id)}')" class="${small}">Ofrecer</button>`);
-          btns.push(`<button onclick="sellItem('${esc(u.id)}')" class="${small}">Vender por ${saleValue(it, me)}</button>`);
+          btns.push(`<button onclick="sellItem('${esc(u.id)}')" class="${small}">Vender por ${saleValue(it, me, u.source)}</button>`);
         }
         const copies = forgeUnits(units).length, plus = u.plus || 0;
         const forge = plus < FORGE.max ? `<div class="mt-3"><div class="flex justify-between text-xs text-paper-muted dark:text-night-muted"><span>Forja: ${Math.min(copies, FORGE.copies)} de ${FORGE.copies} copias para el +${plus + 1}</span><span>${FORGE.cost} de oro</span></div>
@@ -4063,8 +4115,7 @@
         info = `<p class="text-sm mt-2">${esc(effectText(it))}</p>`;
       }
       return `
-        <div class="bag-sheet-back" onclick="bagPick(null)"></div>
-        <div class="bag-sheet" role="dialog" aria-label="${esc(it.name)}" style="--r:${r.color}">
+        <div class="bag-detail" role="region" aria-label="Detalles de ${esc(it.name)}" style="--r:${r.color}">
           <div class="flex gap-4 items-start">
             <div class="bag-cell r-${RARITY_ORDER.indexOf(it.rarity)}" style="--r:${r.color};width:4rem;flex:none"><span class="bag-in">${art(it.image, it.icon, 'w-10 h-10', 'text-4xl', r.color)}</span></div>
             <div class="flex-1 min-w-0">
@@ -4091,7 +4142,7 @@
       const me = guild[currentUser.id];
       const dupes = gearGroups(myItems().filter(u => itemsById[u.item_id].kind === 'gear' && !u.equipped && !u.locked)).filter(g => itemsById[g[0].item_id].rarity === 'común' && !g[0].plus && g.length > 1).flatMap(g => g.slice(1));
       if (!economyGuard() || !dupes.length) return;
-      const total = dupes.reduce((sum, u) => sum + saleValue(uItem(u), me), 0);
+      const total = dupes.reduce((sum, u) => sum + saleValue(uItem(u), me, u.source), 0);
       if (!confirm(`¿Vender ${dupes.length} ${dupes.length === 1 ? 'objeto común repetido' : 'objetos comunes repetidos'} por ${total} de oro? Te quedas con una copia de cada uno.`)) return;
       let got = 0;
       for (const u of dupes) { const v = await sellItem(u.id, true); if (v) got += v; }
@@ -4104,8 +4155,14 @@
     const FRAMES = {
       escarcha: { name: 'Escarcha' }, acebo: { name: 'Acebo' }, estrella: { name: 'Estrella del solsticio' },
       oro: { name: 'Pan de oro' }, tinta: { name: 'Tinta' }, brasas: { name: 'Brasas' },
-      aurora: { name: 'Velo de aurora' }, archivo: { name: 'Archivo áureo' }, eclipse: { name: 'Eclipse de tinta' }
+      aurora: { name: 'Velo de aurora' }, archivo: { name: 'Archivo áureo' }, eclipse: { name: 'Eclipse de tinta' },
+      matices: { name: 'Trama de matices' }, atlas: { name: 'Atlas del léxico' }, prisma: { name: 'Prisma de palabras' }
     };
+    const TONE_COLLECTION_REWARDS = [
+      { tones: 3, frame: 'matices' },
+      { tones: 6, frame: 'atlas' },
+      { tones: 10, frame: 'prisma' }
+    ];
     const FRAME_SHOP = [
       { id: 'aurora', price: 200, description: 'Un halo boreal y un destello de luz para tu retrato.' },
       { id: 'archivo', price: 350, description: 'Doble filigrana dorada, como un sello de biblioteca antigua.' },
@@ -4113,11 +4170,13 @@
     ];
     const PROFILE_COSMETIC_SLOTS = [
       { id: 'plate', name: 'Fondo de personaje', icon: 'book-cover' },
-      { id: 'companion', name: 'Compañero', icon: 'raven' },
+      { id: 'companion', name: 'Efecto de retrato', icon: 'star' },
       { id: 'seal', name: 'Sello de epíteto', icon: 'laurel-crown' }
     ];
     const BUILT_IN_PROFILE_COSMETICS = {
       'noche-estrellada': { slot: 'plate', name: 'Noche estrellada', icon: 'star', description: 'Un cielo invernal en tinta azul y oro, detrás de tu ficha.' },
+      'atlas-de-medianoche': { slot: 'plate', name: 'Atlas de medianoche', icon: 'book-cover', description: 'Cartas celestes y anotaciones doradas sobre un azul profundo.', type: 'static', price: 900 },
+      'mareas-de-tinta': { slot: 'plate', name: 'Mareas de tinta', icon: 'magic-swirl', description: 'Veladuras de tinta azul y violeta que enmarcan tu personaje.', type: 'static', price: 1500 },
       'vigilia-astral': { slot: 'plate', name: 'Vigilia astral', icon: 'star', description: 'Un cielo nocturno animado para envolver tu ficha.', type: 'animated', price: 3000 },
       'ventisca-eterna': { slot: 'plate', name: 'Ventisca eterna', icon: 'snowflake-2', description: 'Nieve que cae sobre un bosque bajo la luna.', type: 'animated', price: 3000 },
       'profeta-estelar': { slot: 'plate', name: 'El profeta estelar', icon: 'star', description: 'Una figura solitaria bajo un firmamento encendido.', type: 'static', price: 2000 },
@@ -4125,8 +4184,12 @@
       'krampus-invierno': { slot: 'plate', name: 'Krampus, señor del invierno', icon: 'wolf-head', description: 'Una presencia oscura para las noches más largas.', type: 'static', price: 2000 },
       'picos-nevados': { slot: 'plate', name: 'Picos nevados', icon: 'snowflake-2', description: 'Cumbres heladas al filo de la tormenta.', type: 'static', price: 2000 },
       'nadjul-villamor': { slot: 'plate', name: 'Nadjul en Villamor', icon: 'fireplace', description: 'Una estampa cálida de invierno en Villamor.', type: 'static', price: 2000 },
-      'cuervo-solsticio': { slot: 'companion', name: 'Cuervo del solsticio', icon: 'raven', description: 'Un cuervo diminuto que orbita tu retrato.' },
-      'estrella-polar': { slot: 'seal', name: 'Sello de la estrella polar', icon: 'star', description: 'Una estrella polar grabada junto a tu epíteto.' }
+      'cuervo-solsticio': { slot: 'companion', name: 'Halo del solsticio', icon: 'star', description: 'Un aro cálido de luz alrededor del retrato.' },
+      'luciernaga-de-tinta': { slot: 'companion', name: 'Destellos de tinta', icon: 'star', description: 'Pequeños destellos verdeazules enmarcan tu retrato.', price: 700 },
+      'tintero-errante': { slot: 'companion', name: 'Bruma de tinta', icon: 'ink-swirl', description: 'Una bruma violeta envuelve el borde del retrato.', price: 1100 },
+      'estrella-polar': { slot: 'seal', name: 'Sello de la estrella polar', icon: 'star', description: 'Una estrella polar grabada junto a tu epíteto.' },
+      'sello-lunar': { slot: 'seal', name: 'Sello lunar', icon: 'sands-of-time', description: 'Una marca plateada para quienes leen a la luz de la luna.', price: 350 },
+      'sello-del-atlas': { slot: 'seal', name: 'Sello del Atlas', icon: 'book-cover', description: 'Un emblema de biblioteca para tu nombre y epíteto.', price: 650 }
     };
     let PROFILE_COSMETICS = { ...BUILT_IN_PROFILE_COSMETICS };
     function safeProfileCosmeticImage(url) {
@@ -4205,7 +4268,8 @@
       const image = customProfileCosmeticIds.has(id) ? safeProfileCosmeticImage(cosmetic.image_url) : '';
       const imageClass = image ? ` has-image${cosmetic.type === 'animated' ? ' animated' : ''}` : '';
       const imageStyle = image ? ` style="background-image:linear-gradient(180deg,rgba(8,12,20,.3),rgba(8,12,20,.55)),url(&quot;${esc(image)}&quot;)"` : '';
-      return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}${imageClass}"${imageStyle} aria-hidden="true"><i class="gi gi-${cosmetic.icon}"></i></span>`;
+      const icon = slot === 'companion' ? '' : `<i class="gi gi-${cosmetic.icon}"></i>`;
+      return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}${imageClass}"${imageStyle} aria-hidden="true">${icon}</span>`;
     }
     function profileEpithetMarkup(userId, className = 'quote text-sm') {
       const epithet = equippedEpithet(userId), sealId = equippedProfileCosmetic(userId, 'seal');
@@ -4247,6 +4311,8 @@
     // Dónde se gana cada marco, según cómo esté configurado ahora
     function frameHow(id) {
       const ways = [];
+      const toneReward = TONE_COLLECTION_REWARDS.find(reward => reward.frame === id);
+      if (toneReward) ways.push(`reunir palabras de ${toneReward.tones} atmósferas distintas en tu grimorio`);
       SEASONS.forEach(se => {
         if (se.boss && se.boss.frame === id) ways.push(`ayudar a derrotar a ${se.boss.name} (${se.name})`);
         if (se.collection.frame === id) ways.push(`completar la colección «${se.collection.name}»`);
@@ -4290,12 +4356,12 @@
       if (!profileCosmeticsReady) return `
         <div class="${box}">
           <div class="rule"><span class="quote text-xs">Detalles de perfil</span></div>
-          <p class="quote text-sm text-center mt-3">Para guardar fondos, compañeros y sellos, ejecuta el SQL de <code>user_profile_cosmetics.sql</code> en Supabase.</p>
+          <p class="quote text-sm text-center mt-3">Para guardar fondos, efectos de retrato y sellos, ejecuta el SQL de <code>user_profile_cosmetics.sql</code> en Supabase.</p>
         </div>`;
       return `
         <div class="${box}">
           <div class="rule"><span class="quote text-xs">Detalles de perfil</span></div>
-          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Combina un fondo, un compañero y un sello. Los fondos se compran en la tienda o se consiguen en el calendario; los regalos se equipan automáticamente si el hueco está libre.</p>
+          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Combina un fondo, un efecto de retrato y un sello. Los cosméticos se compran en la tienda o se consiguen en el calendario; los regalos se equipan automáticamente si el hueco está libre.</p>
           <div class="grid sm:grid-cols-3 gap-3 mt-4">
             ${PROFILE_COSMETIC_SLOTS.map(slot => {
               const cosmetics = Object.entries(PROFILE_COSMETICS).filter(([, c]) => c.slot === slot.id);
@@ -4353,23 +4419,27 @@
       showToast(id ? `Llevas «${profileCosmeticById(slot, id).name}»` : `Has quitado el ${PROFILE_COSMETIC_SLOTS.find(s => s.id === slot).name.toLowerCase()}`);
     }
     function cosmeticShopBlock(me, section, category = 'all') {
-      const backgrounds = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === 'plate' && item.price && item.for_sale !== false);
-      const ownedBackgrounds = profileCosmeticsReady ? new Set(profileCosmeticsOwned(currentUser.id, 'plate').map(item => item.id)) : new Set();
-      const currentBackground = equippedProfileCosmetic(currentUser.id, 'plate');
-      const backgroundProducts = backgrounds.map(([id, item]) => {
-        const owned = ownedBackgrounds.has(id), equipped = currentBackground === id, price = item.price;
-        const action = !profileCosmeticsReady
-          ? '<span class="text-xs text-paper-muted dark:text-night-muted">Migración de cosméticos pendiente</span>'
-          : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
-            : `<button onclick="equipProfileCosmetic('plate', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
-          : `<button onclick="buyProfileCosmetic('${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
-        return `<div class="shop-item shop-item--compact shop-item--background">
-          <div class="shop-cosmetic-preview">${profileCosmeticPreview('plate', id)}</div>
-          <span class="shop-item-type${item.type === 'animated' ? ' shop-item-type--animated' : ''}">${item.type === 'animated' ? 'Animado' : 'Estático'}</span>
-          <p class="shop-item-name">${esc(item.name)}</p>
-          <p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
-          ${action}
-        </div>`;
+      const profileProducts = PROFILE_COSMETIC_SLOTS.map(slot => {
+        const products = Object.entries(PROFILE_COSMETICS).filter(([, item]) => item.slot === slot.id && item.price && item.for_sale !== false);
+        if (!products.length) return '';
+        const cards = products.map(([id, item]) => {
+          const owned = profileCosmeticsReady && profileCosmeticsOwned(currentUser.id, slot.id).some(c => c.id === id);
+          const equipped = equippedProfileCosmetic(currentUser.id, slot.id) === id;
+          const price = priceFor(item, me);
+          const action = !profileCosmeticsReady
+            ? '<span class="text-xs text-paper-muted dark:text-night-muted">Migración de cosméticos pendiente</span>'
+            : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
+              : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
+            : `<button onclick="buyProfileCosmetic('${slot.id}', '${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
+          return `<div class="shop-item shop-item--compact${slot.id === 'plate' ? ' shop-item--background' : ''}">
+            <div class="${slot.id === 'plate' ? 'shop-cosmetic-preview' : 'flex justify-center'}">${profileCosmeticPreview(slot.id, id)}</div>
+            <span class="shop-item-type${item.type === 'animated' ? ' shop-item-type--animated' : ''}">${item.type === 'animated' ? 'Animado' : slot.id === 'plate' ? 'Fondo' : esc(slot.name)}</span>
+            <p class="shop-item-name">${esc(item.name)}</p>
+            <p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
+            ${action}
+          </div>`;
+        }).join('');
+        return `<section><h4 class="label-caps text-[9px] text-paper-muted dark:text-night-muted mt-4">${esc(slot.name)}</h4><div class="shop-grid mt-2">${cards}</div></section>`;
       }).join('');
       const ownedFrames = framesReady ? new Set(framesOwned(currentUser.id).map(f => f.id)) : new Set();
       const frameProducts = FRAME_SHOP.map(item => {
@@ -4389,10 +4459,10 @@
       return `
         <div class="${section}">
           ${flourish('Galería de retratos')}
-          ${category !== 'frames' ? `<h3 class="title-outline text-2xl text-center mt-3">Escenarios de leyenda</h3>
-          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Fondos para dar atmósfera a tu ficha.</p>` : ''}
-          ${!profileCosmeticsReady ? '<p class="quote text-sm text-center mt-3">Ejecuta user_profile_cosmetics.sql en Supabase para comprar y guardar fondos.</p>' : ''}
-          ${category !== 'frames' ? (backgroundProducts ? `<div class="shop-grid mt-3">${backgroundProducts}</div>` : '<p class="quote text-sm text-center mt-4">No hay fondos disponibles.</p>') : ''}
+          ${category !== 'frames' ? `<h3 class="title-outline text-2xl text-center mt-3">Apariencia de personaje</h3>
+          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Fondos, efectos de retrato y sellos para personalizar tu ficha.</p>` : ''}
+          ${!profileCosmeticsReady ? '<p class="quote text-sm text-center mt-3">Ejecuta user_profile_cosmetics.sql en Supabase para comprar y guardar cosméticos de perfil.</p>' : ''}
+          ${category !== 'frames' ? (profileProducts || '<p class="quote text-sm text-center mt-4">No hay cosméticos disponibles.</p>') : ''}
           ${category !== 'backgrounds' ? `<div class="rule ${category === 'frames' ? '' : 'mt-6'}"><span class="quote text-xs">Marcos del retrato</span></div>
           ${!framesReady ? '<p class="quote text-sm text-center mt-3">No se han podido cargar los marcos. Comprueba el esquema de marcos y vuelve a intentarlo.</p>' : `<p class="text-xs text-paper-muted dark:text-night-muted text-center mt-2">Marcos animados para el retrato; los de temporada siguen siendo exclusivos.</p><div class="shop-grid mt-3">${frameProducts}</div>`}` : ''}
         </div>`;
@@ -4421,27 +4491,28 @@
       } catch (e) { showToast(e.message); }
       finally { cosmeticPurchases.delete(id); }
     }
-    async function buyProfileCosmetic(id) {
-      const item = profileCosmeticById('plate', id);
+    async function buyProfileCosmetic(slot, id) {
+      const item = profileCosmeticById(slot, id);
       const me = currentUser ? guild[currentUser.id] : null;
-      if (!economyGuard() || !profileCosmeticsReady || !item || !item.price || item.for_sale === false || !me) return;
-      if (cosmeticPurchases.has(id)) return;
-      if (profileCosmeticsOwned(currentUser.id, 'plate').some(c => c.id === id)) { showToast('Ya tienes este fondo'); return; }
-      const price = item.price;
+      if (!economyGuard() || !profileCosmeticsReady || !PROFILE_COSMETIC_SLOTS.some(s => s.id === slot) || !item || !item.price || item.for_sale === false || !me) return;
+      const purchaseKey = 'profile:' + slot + ':' + id;
+      if (cosmeticPurchases.has(purchaseKey)) return;
+      if (profileCosmeticsOwned(currentUser.id, slot).some(c => c.id === id)) { showToast('Ya tienes este cosmético'); return; }
+      const price = priceFor(item, me);
       if (me.gold < price) { showToast(`«${item.name}» cuesta ${price.toLocaleString('es')} de oro y no te llega`); return; }
-      cosmeticPurchases.add(id);
+      cosmeticPurchases.add(purchaseKey);
       let charged = false, purchased = false;
       try {
         await spendGold(-price, 'Compra estética: ' + item.name);
         charged = true;
         const { data, error } = await sb.from('user_profile_cosmetics').insert({
-          slot: 'plate', cosmetic: id, source: 'tienda', equipped: !equippedProfileCosmetic(currentUser.id, 'plate')
+          slot, cosmetic: id, source: 'tienda', equipped: !equippedProfileCosmetic(currentUser.id, slot)
         }).select().single();
-        if (error) throw new Error('No se pudo comprar el fondo: ' + error.message);
+        if (error) throw new Error('No se pudo comprar el cosmético: ' + error.message);
         userProfileCosmetics.push(data);
         purchased = true;
         renderGlossary();
-        showToast(`Has añadido «${item.name}» a tus fondos${data.equipped ? ' y se ha equipado' : ''}.`);
+        showToast(`Has añadido «${item.name}» a tus cosméticos${data.equipped ? ' y se ha equipado' : ''}.`);
       } catch (e) {
         if (charged && !purchased) {
           try { await spendGold(price, 'Reembolso por compra fallida: ' + item.name); }
@@ -4449,7 +4520,7 @@
         }
         showToast(e.message);
       }
-      finally { cosmeticPurchases.delete(id); }
+      finally { cosmeticPurchases.delete(purchaseKey); }
     }
     async function adminGiveFrame(userId) {
       const sel = document.getElementById('adm-frame-' + userId);
@@ -5240,22 +5311,38 @@
     }
 
     function pickSlot(key) { charSlot = charSlot === key ? null : key; renderCharacter(); }
+    function openSlotInventory(key) {
+      if (!SLOTS[key]) return;
+      charSlot = null;
+      bagView = 'inventory';
+      bagFilter = key;
+      bagSel = null;
+      switchTab('bag');
+    }
 
-    // Lo que se puede hacer con el hueco pulsado: ver lo que lleva o elegir qué ponerse
+    // Selector breve; el zurrón muestra el inventario completo del hueco sin un pop-up desplazable.
     function slotPanel(key = charSlot) {
       if (!key) return '';
-      const small = 'px-2.5 py-1 rounded-md text-[10px] border border-paper-border dark:border-night-border';
-      const smallGold = 'px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg';
       const worn = myItems().find(x => x.equipped && itemsById[x.item_id].slot === key);
-      const spare = myItems().filter(x => !x.equipped && itemsById[x.item_id].slot === key);
+      const spare = myItems().filter(x => !x.equipped && itemsById[x.item_id].slot === key)
+        .sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0));
+      const choices = spare.slice(0, 2);
+      const choice = (unit, equipped = false) => {
+        const item = uItem(unit), rarity = RARITY[item.rarity] || RARITY['común'];
+        const action = equipped
+          ? `<button type="button" onclick="unequipItem('${esc(unit.id)}')" class="slot-choice-action">Quitar</button>`
+          : `<button type="button" onclick="equipItem('${esc(unit.id)}')" class="slot-choice-action">Equipar</button>`;
+        return `<div class="slot-choice">
+          <span class="slot-choice-art" style="color:${rarity.color}">${art(item.image, item.icon, 'w-7 h-7', 'text-2xl', rarity.color)}</span>
+          <span class="slot-choice-copy"><strong>${esc(item.name)}</strong><small>${esc(effectText(item))}</small></span>${action}
+        </div>`;
+      };
       return `
           <div class="slot-picker" role="dialog" aria-label="Cambiar ${esc(SLOTS[key])}">
             <div class="slot-picker-head"><span>${esc(SLOTS[key])}</span><button type="button" onclick="pickSlot('${key}')" class="slot-picker-close" aria-label="Cerrar selector">×</button></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
-            ${worn ? itemCard(uItem(worn), `<span class="text-xs text-paper-accent dark:text-night-accent w-full">Lo llevas equipado</span><button onclick="unequipItem('${esc(worn.id)}')" class="${small}">Quitar</button>`) : ''}
-            ${spare.map(u => itemCard(uItem(u), `<button onclick="equipItem('${esc(u.id)}')" class="${smallGold}">${worn ? 'Cambiar por este' : 'Ponérmelo'}</button>`)).join('')}
-            </div>
-            ${!worn && !spare.length ? `<p class="quote text-sm text-center mt-3">No tienes nada para este hueco. Los objetos salen de los cofres.</p>` : ''}
+            <div class="grid gap-1.5 mt-2">${worn ? choice(worn, true) : ''}${choices.map(unit => choice(unit)).join('')}</div>
+            ${spare.length > choices.length ? `<button type="button" onclick="openSlotInventory('${key}')" class="plain text-xs underline mt-2">Ver todo el equipo (${spare.length})</button>` : ''}
+            ${!worn && !spare.length ? `<p class="quote text-sm text-center mt-3">No tienes objetos para este hueco. Puedes encontrarlos en cofres o en la tienda.</p>` : ''}
           </div>`;
     }
 
@@ -5273,7 +5360,6 @@
       const p = currentUser ? profiles[currentUser.id] : null;
       const s = p ? guild[p.id] : null;
       if (!p || !s) { panel.innerHTML = ''; return; }
-      const intro = `<div class="rpg-screen-heading"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tu ficha</p><h2 class="title-outline text-3xl">Personaje</h2><p class="quote text-sm">Retrato, equipo y aspecto. Nivel, progreso y recursos siguen en el HUD.</p></div>`;
       const box = 'frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5';
       const epithet = equippedEpithet(p.id);
       const tier = laurelTier(s.prestige || 0), E = Math.max(1, DUEL.chestEvery);
@@ -5328,7 +5414,7 @@
         { id: 'aspecto', label: 'Aspecto', hint: 'Cosméticos y epíteto', icon: 'cape', action: "setCharacterView('aspecto')" },
         { id: 'progreso', label: 'Progreso', hint: 'Logros y metas', icon: 'trophy-cup', action: "setCharacterView('progreso')" }
       ], characterView, 'Secciones del personaje');
-      panel.innerHTML = `<div class="space-y-4">${intro}${hero}${tabs}${views[characterView][1]()}</div>`;
+      panel.innerHTML = `<div class="space-y-4">${hero}${tabs}${views[characterView][1]()}</div>`;
     }
 
     function setCharacterView(view, scrollToOptions = false) {
@@ -5612,6 +5698,122 @@
       if (mark) { if (grimView !== 'mine') mark.value = 'all'; mark.classList.toggle('hidden', grimView !== 'mine'); }
     }
 
+    function toneCollectionAtmospheres(userId) {
+      const savedIds = new Set(saves.filter(s => s.user_id === userId).map(s => s.word_id));
+      const discovered = new Set();
+      glossary.forEach(word => {
+        if (word.author_id !== userId && !savedIds.has(word.id)) return;
+        if (TONES.includes(word.tone)) discovered.add(word.tone);
+        if (TONES.includes(word.tone2)) discovered.add(word.tone2);
+      });
+      return discovered;
+    }
+
+    const toneFrameClaims = new Set();
+    async function claimToneCollectionReward(index) {
+      const reward = TONE_COLLECTION_REWARDS[index];
+      if (!currentUser || !reward) return;
+      if (!framesReady) { showToast('No se pudieron cargar los marcos. Comprueba el esquema de marcos y vuelve a intentarlo.'); return; }
+      if (toneCollectionAtmospheres(currentUser.id).size < reward.tones) return;
+      if (framesOwned(currentUser.id).some(frame => frame.id === reward.frame) || toneFrameClaims.has(reward.frame)) return;
+
+      toneFrameClaims.add(reward.frame);
+      let result;
+      try {
+        result = await sb.from('user_frames').insert({ frame: reward.frame, source: 'colección' }).select().single();
+      } catch (error) {
+        showToast('No se pudo reclamar el marco: ' + error.message);
+        return;
+      } finally {
+        toneFrameClaims.delete(reward.frame);
+      }
+      if (result.error) { showToast('No se pudo reclamar el marco: ' + result.error.message); return; }
+      userFrames.push(result.data);
+      renderGlossary();
+      showToast(`Has desbloqueado «${FRAMES[reward.frame].name}»`);
+    }
+
+    function filterGlossaryByTone(index) {
+      const tone = TONES[index];
+      const filter = document.getElementById('glossaryToneFilter');
+      if (!tone || !filter) return;
+      filter.value = filter.value === tone ? 'Todas' : tone;
+      renderGlossary();
+      document.getElementById('glossaryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderToneCollection() {
+      const box = document.getElementById('glossaryCollection');
+      if (!box) return;
+      if (!currentUser || grimView !== 'mine') { box.innerHTML = ''; return; }
+      const details = box.querySelector('details');
+      const wasOpen = Boolean(details && details.open);
+
+      const collectedIds = new Set(saves.filter(s => s.user_id === currentUser.id).map(s => s.word_id));
+      const collected = glossary.filter(w => w.author_id === currentUser.id || collectedIds.has(w.id));
+      const availableByTone = new Map(), collectedByTone = new Map();
+      const countTones = (word, counts) => {
+        counts.set(word.tone, (counts.get(word.tone) || 0) + 1);
+        if (word.tone2) counts.set(word.tone2, (counts.get(word.tone2) || 0) + 1);
+      };
+      glossary.forEach(w => countTones(w, availableByTone));
+      collected.forEach(w => countTones(w, collectedByTone));
+      const total = glossary.length;
+      const percent = total ? Math.round(collected.length / total * 100) : 0;
+      const tones = TONES.filter(tone => Object.prototype.hasOwnProperty.call(BASE_SCHOOLS, tone) || availableByTone.has(tone));
+      const discovered = new Set([...collectedByTone.keys()]);
+      const ownedFrames = new Set(framesOwned(currentUser.id).map(frame => frame.id));
+      const selectedTone = document.getElementById('glossaryToneFilter')?.value || 'Todas';
+
+      box.innerHTML = `
+        <details${wasOpen ? ' open' : ''} class="rounded-2xl border border-paper-border dark:border-night-border bg-paper-card dark:bg-night-card">
+          <summary class="cursor-pointer px-4 py-3 text-sm">
+            <span class="font-medium">Colección por atmósfera</span>
+            <span class="text-paper-muted dark:text-night-muted"> · ${collected.length} de ${total} palabras del gremio (${percent} %)</span>
+          </summary>
+          <div class="px-4 pb-4">
+            <p class="text-xs text-paper-muted dark:text-night-muted mb-3">Toca una atmósfera para filtrar el grimorio. Las palabras con dos atmósferas cuentan en ambas.</p>
+            ${tones.length ? `<div class="space-y-3">${tones.map(tone => {
+              const available = availableByTone.get(tone) || 0;
+              const owned = collectedByTone.get(tone) || 0;
+              const ratio = available ? Math.round(owned / available * 100) : 0;
+              const school = SCHOOLS[tone] || SCHOOLS[DEFAULT_TONE];
+              const toneIndex = TONES.indexOf(tone);
+              const selected = selectedTone === tone;
+              return `<button type="button" onclick="filterGlossaryByTone(${toneIndex})" aria-pressed="${selected}" class="plain w-full text-left py-1.5 px-2 rounded-lg ${selected ? 'bg-paper-light dark:bg-night-bg' : ''}">
+                <span class="flex items-center justify-between gap-3 text-xs">
+                  <span class="flex items-center gap-2 min-w-0"><i class="gi gi-${school.icon}" style="color:${school.color}"></i><span class="truncate">${esc(tone)}</span></span>
+                  <span class="text-paper-muted dark:text-night-muted whitespace-nowrap">${owned} de ${available}</span>
+                </span>
+                <span class="block h-1.5 mt-1.5 rounded-full bg-paper-border dark:bg-night-border overflow-hidden" role="progressbar" aria-label="${esc(tone)}" aria-valuemin="0" aria-valuemax="${available}" aria-valuenow="${owned}">
+                  <span class="block h-full rounded-full bg-paper-accent dark:bg-night-accent" style="width:${ratio}%"></span>
+                </span>
+              </button>`;
+            }).join('')}</div>` : '<p class="text-xs text-paper-muted dark:text-night-muted">Todavía no hay palabras en el grimorio del gremio.</p>'}
+            <div class="mt-5">
+              <div class="rule"><span class="quote text-xs">Recompensas de exploración · ${discovered.size} atmósferas</span></div>
+              <p class="text-xs text-paper-muted dark:text-night-muted mt-2">Reúne palabras de distintas atmósferas y reclama marcos exclusivos. Puedes equiparlos en Personaje.</p>
+              <div class="grid sm:grid-cols-3 gap-2 mt-3">${TONE_COLLECTION_REWARDS.map((reward, index) => {
+                const unlocked = discovered.size >= reward.tones;
+                const claimed = ownedFrames.has(reward.frame);
+                const remaining = Math.max(0, reward.tones - discovered.size);
+                return `<div class="flex items-center gap-3 border border-paper-border dark:border-night-border p-3 ${unlocked || claimed ? '' : 'opacity-65'}">
+                  ${framePreview(reward.frame)}
+                  <span class="flex-1 min-w-0">
+                    <span class="block text-sm">${esc(FRAMES[reward.frame].name)}</span>
+                    <span class="block text-[10px] text-paper-muted dark:text-night-muted">Hito: ${reward.tones} atmósferas</span>
+                    <span class="block text-[10px] text-paper-muted dark:text-night-muted">${claimed ? 'Desbloqueado' : unlocked ? 'Hito alcanzado' : `Descubre ${remaining} atmósferas más`}</span>
+                    ${unlocked && !claimed ? framesReady
+                      ? `<button type="button" onclick="claimToneCollectionReward(${index})" class="mt-1 px-2 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Reclamar marco</button>`
+                      : '<span class="block text-[10px] text-paper-muted dark:text-night-muted mt-1">Marcos no disponibles ahora</span>' : ''}
+                  </span>
+                </div>`;
+              }).join('')}</div>
+            </div>
+          </div>
+        </details>`;
+    }
+
     function renderGlossary() {
       renderAuthorFilter();
       refreshGuild();
@@ -5655,6 +5857,7 @@
       });
 
       const grid = document.getElementById('glossaryGrid');
+      renderToneCollection();
       if (filtered.length === 0) {
         const empty = glossary.length === 0
           ? 'El grimorio está vacío. Apunta tu primera palabra.'
@@ -5768,14 +5971,27 @@
       if (!box || !currentUser) return;
       const mineN = glossary.filter(w => myMarks(w).inMine).length;
       const fresh = grimView === 'guild' ? 0 : newGuildWords().length;
-      const tab = (v, label, n, extra = '') => `<button type="button" onclick="setGrimView('${v}')" class="grim-tab${grimView === v ? ' is-on' : ''}" aria-pressed="${grimView === v}">
-          <span class="word-title text-2xl">${label}</span> <span class="text-xs text-paper-muted dark:text-night-muted">${n}</span>${extra}</button>`;
       const ownN = glossary.filter(w => w.author_id === currentUser.id).length;
-      const chip = (v, label, n) => `<button type="button" onclick="setGrimMine('${v}')" class="grim-chip${grimMine === v ? ' is-on' : ''}" aria-pressed="${grimMine === v}">${label} <span class="opacity-70">${n}</span></button>`;
-      box.innerHTML = `<div class="grim-tabs">${tab('mine', 'Mi grimorio', mineN)}${tab('guild', 'Del gremio', glossary.length, fresh ? `<span class="grim-new">${fresh === 1 ? '1 nueva' : fresh + ' nuevas'}</span>` : '')}</div>`
-        + (grimView === 'mine' ? `<div class="flex flex-wrap gap-2 mt-3">${chip('all', 'Todas', mineN)}${chip('own', 'Escritas por mí', ownN)}${chip('got', 'Recogidas', mineN - ownN)}</div>` : '');
+      const gotN = Math.max(0, mineN - ownN);
+      const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
+      box.style.setProperty('--grim-tabs-top', `${Math.ceil(headerHeight)}px`);
+      const active = v => v === 'guild' ? grimView === 'guild' : grimView === 'mine' && grimMine === v;
+      const tab = (v, label, n, action, extra = '') => `<button type="button" onclick="${action}" class="grim-tab${active(v) ? ' is-on' : ''}" aria-pressed="${active(v)}">
+          <span class="grim-tab-label">${label}</span><span class="grim-tab-count">${n}</span>${extra}</button>`;
+      box.innerHTML = `<div class="grim-tabs" role="group" aria-label="Secciones del grimorio">
+        ${tab('all', 'Mi grimorio', mineN, "setGrimMine('all')")}
+        ${tab('own', 'Escritas por mí', ownN, "setGrimMine('own')")}
+        ${tab('got', 'Recogidas', gotN, "setGrimMine('got')")}
+        ${tab('guild', 'Del gremio', glossary.length, "setGrimView('guild')", fresh ? `<span class="grim-new">${fresh} nuevas</span>` : '')}
+      </div>`;
     }
-    function setGrimMine(v) { if (['all', 'own', 'got'].includes(v)) { grimMine = v; renderGlossary(); } }
+    function setGrimMine(v) {
+      if (!['all', 'own', 'got'].includes(v)) return;
+      grimView = 'mine';
+      grimMine = v;
+      try { localStorage.setItem('lexium-grim-view', 'mine'); } catch (e) {}
+      renderGlossary();
+    }
     function setGrimView(v) {
       if (v !== 'mine' && v !== 'guild') return;
       if (v === 'guild' && grimView !== 'guild') { guildNewSince = wordsSeenAt(); markWordsSeen(); }
@@ -6726,6 +6942,7 @@
       reviewResult = null;
       reviewTyped = '';
       lastReviewNote = '';
+      lastReviewSummary = null;
       switchTab('review');
       renderReview();
     }
@@ -6880,7 +7097,7 @@
       const grid = bagGrid(me, gearMine, mine, others);
       const consumables = {};
       mine.filter(u => itemsById[u.item_id].kind === 'consumable').forEach(u => { (consumables[u.item_id] = consumables[u.item_id] || []).push(u); });
-      const sale = it => saleValue(it, me);
+      const sale = (it, u) => saleValue(it, me, u.source);
       const inventory = `
         <div class="${section}">
           ${flourish('En el zurrón')}
@@ -6889,7 +7106,7 @@
             ${gearGroups(spare).map(units => { const u = units[0], it = uItem(u), canForge = forgeUnits(units).length >= FORGE.copies && (u.plus || 0) < FORGE.max; return itemCard(it,
               (units.length > 1 ? `<span class="text-xs text-paper-muted dark:text-night-muted w-full">Tienes ${units.length}</span>` : '') +
               (it.slot ? `<button onclick="equipItem('${esc(u.id)}')" class="${smallGold}">Equipar</button>` : '') +
-              `<button onclick="sellItem('${esc(u.id)}')" class="${small}">Vender por ${sale(it)}</button>` +
+              `<button onclick="sellItem('${esc(u.id)}')" class="${small}">Vender por ${sale(it, u)}</button>` +
               (perksReady && others.length ? `<button onclick="openTrade('${esc(u.id)}')" class="${small}">Ofrecer</button>` : '') +
               (canForge ? `<button onclick="forgeItem('${esc(u.item_id)}', ${u.plus || 0})" class="${smallGold}"><i class="gi gi-anvil"></i> Forjar +${(u.plus || 0) + 1}</button>` : '')); }).join('')}
             ${Object.entries(consumables).map(([id, units]) => { const it = itemsById[id]; return itemCard(it,
@@ -6904,7 +7121,7 @@
       const shopCategories = {
         equipment: ['Equipo', Object.values(itemsById).filter(it => it.kind === 'gear'), 'anvil'],
         consumables: ['Consumibles', Object.values(itemsById).filter(it => it.kind === 'consumable'), 'health-potion'],
-        backgrounds: ['Fondos', null, 'sun'],
+        backgrounds: ['Apariencia', null, 'sun'],
         frames: ['Marcos', null, 'laurel-crown']
       };
       if (!shopCategories[bagShopCategory]) bagShopCategory = 'equipment';
@@ -7019,9 +7236,9 @@
 
     // Precio de la tienda para una persona (con su descuento) y lo que le dan al vender
     function priceFor(item, stats) { return Math.max(1, Math.round(item.price * (1 - ((stats && stats.perk ? stats.perk.shop : 0) / 100)))); }
-    function saleValue(item, stats) {
+    function saleValue(item, stats, source = '') {
       const plus = 1 + (item.plus || 0); // lo forjado vale tanto como las copias que lo formaron
-      if (item.price > 0) return Math.floor(item.price / 2) * plus; // lo de tienda, a mitad de precio y sin bonificación
+      if (item.price > 0 && (source === 'tienda' || String(source).startsWith('semana '))) return Math.floor(item.price / 2) * plus;
       return Math.round((RARITY[item.rarity] || RARITY['común']).sale * (1 + ((stats && stats.perk ? stats.perk.sale : 0) / 100))) * plus;
     }
     // Los cofres de prestigio no piden ganzúa; los menores tampoco con la habilidad adecuada
@@ -7448,7 +7665,7 @@
       if (!economyGuard() || !u) return;
       if (u.locked) { showToast('Está protegido con el candado: quítaselo para venderlo'); return; }
       const it = uItem(u);
-      const value = saleValue(it, guild[currentUser.id]);
+      const value = saleValue(it, guild[currentUser.id], u.source);
       if (!quiet && !confirm(`¿Vender «${it.name}» por ${value} de oro?`)) return;
       try {
         if (u.equipped) await closeEquip(u);
@@ -7749,7 +7966,7 @@
               <span class="w-12 h-12 shrink-0 flex items-center justify-center">${art(b.image, b.icon, 'w-12 h-12', 'text-3xl', '#9A4444')}</span>
               <span class="flex-1 min-w-0">
                 <span class="block word-title text-xl truncate">${b.position}. ${esc(b.name)}</span>
-                <span class="block label-caps text-[9px] text-paper-muted dark:text-night-muted truncate">Vida ${b.hp} · +${b.reward} XP · débil ante ${esc(b.weak || 'nada')} · resiste ${esc(b.strong || 'nada')}${done.has(b.position) ? ' · derrotado' : ''}</span>
+                <span class="block label-caps text-[9px] text-paper-muted dark:text-night-muted truncate">Vida ${b.hp} · +${b.reward} XP · ${b.goldReward} de oro · débil ante ${esc(b.weak || 'nada')} · resiste ${esc(b.strong || 'nada')}${done.has(b.position) ? ' · derrotado' : ''}</span>
                 <span class="block text-xs text-paper-muted dark:text-night-muted truncate">${b.relic ? 'Reliquia: ' + esc(b.relic.name) + ' — ' + esc(effectText(b.relic)) : 'Sin reliquia'}</span>
               </span>
               <button onclick="openBossEditor(${b.position})" class="${small}">Editar</button>
@@ -9254,6 +9471,7 @@
       document.getElementById('dmBossLore').value = b ? b.lore : '';
       document.getElementById('dmBossHp').value = b ? b.hp : 1000;
       document.getElementById('dmBossReward').value = b ? b.reward : 50;
+      document.getElementById('dmBossGoldReward').value = b ? b.goldReward : 20;
       document.getElementById('dmBossWeak').value = b && TONES.includes(b.weak) ? b.weak : '';
       document.getElementById('dmBossStrong').value = b && TONES.includes(b.strong) ? b.strong : '';
       document.getElementById('dmBossIcon').value = b ? b.icon : 'dragon-head';
@@ -9304,12 +9522,14 @@
       const name = val('dmBossName');
       const hp = parseInt(val('dmBossHp'), 10);
       const reward = parseInt(val('dmBossReward'), 10);
+      const goldReward = parseInt(val('dmBossGoldReward'), 10);
       const icon = val('dmBossIcon'), relicIcon = val('dmRelicIcon') || 'locked-chest';
       const relicName = val('dmRelicName');
       const relicType = val('dmRelicType');
       if (!name) { showToast('Ponle nombre al monstruo'); return; }
       if (!(hp > 0)) { showToast('La vida tiene que ser un número mayor que cero'); return; }
       if (!(reward >= 0)) { showToast('La recompensa tiene que ser cero o más'); return; }
+      if (!(goldReward >= 0)) { showToast('La recompensa de oro tiene que ser cero o más'); return; }
       if (!/^[a-z0-9-]+$/.test(icon) || !/^[a-z0-9-]+$/.test(relicIcon)) { showToast('Los iconos van en minúsculas y con guiones, por ejemplo dragon-head'); return; }
       if (relicName && EFFECTS[relicType].tone && !val('dmRelicTone')) { showToast('Ese efecto necesita una atmósfera'); return; }
 
@@ -9341,7 +9561,7 @@
           relicId = res.data.id;
         }
 
-        const row = { name, lore: val('dmBossLore'), hp, reward, weak: val('dmBossWeak'), strong: val('dmBossStrong'), icon, image_url: image, relic_id: relicName ? relicId : null, loot };
+        const row = { name, lore: val('dmBossLore'), hp, reward, gold_reward: goldReward, weak: val('dmBossWeak'), strong: val('dmBossStrong'), icon, image_url: image, relic_id: relicName ? relicId : null, loot };
         const res = existing
           ? await sb.from('bosses').update(row).eq('position', existing.position)
           : await sb.from('bosses').insert({ ...row, position: Math.max(0, ...BOSSES.map(b => b.position)) + 1 });
@@ -9517,6 +9737,7 @@
     let reviewHits = 0;
     let reviewRevealed = false;
     let lastReviewNote = '';
+    let lastReviewSummary = null;
     let reviewResult = null;  // null = aún sin responder; 'ok', 'accent' (bien salvo tildes) o 'fail'
     let reviewTyped = '';
     let reviewActive = false; // false = se muestra la portada del entrenamiento
@@ -9528,6 +9749,7 @@
       reviewDuel = null;
       reviewActive = false;
       reviewDeck = [];
+      lastReviewSummary = null;
       renderReview();
     }
 
@@ -9592,6 +9814,7 @@
       reviewResult = null;
       reviewTyped = '';
       lastReviewNote = '';
+      lastReviewSummary = null;
       reviewActive = true;
       renderReview();
     }
@@ -9617,10 +9840,19 @@
         ['failed', `Las que he fallado: ${GOLD.hitMine} de oro por acierto`]
       ];
       const failedCount = trainingPool('failed').length;
+      const progress = me.trainMax ? Math.min(100, Math.round(me.trainToday / me.trainMax * 100)) : 0;
       return `
           <h2 class="title-outline text-4xl">Entrenamiento</h2>
-          <p class="word-title text-5xl mt-6 text-paper-accent dark:text-night-accent">${me.trainToday} de ${me.trainMax}</p>
-          <p class="text-sm text-paper-muted dark:text-night-muted mt-1">entrenamientos hechos hoy</p>
+          <div class="max-w-sm mx-auto mt-6 text-left">
+            <div class="flex items-end justify-between gap-3">
+              <span class="label-caps text-[10px] text-paper-muted dark:text-night-muted">Progreso de hoy</span>
+              <span class="word-title text-2xl text-paper-accent dark:text-night-accent">${me.trainToday}<span class="text-base text-paper-muted dark:text-night-muted"> / ${me.trainMax}</span></span>
+            </div>
+            <div class="h-2 mt-2 rounded-full bg-paper-border dark:bg-night-border overflow-hidden" role="progressbar" aria-label="Entrenamientos de hoy" aria-valuemin="0" aria-valuemax="${me.trainMax}" aria-valuenow="${me.trainToday}">
+              <span class="block h-full rounded-full bg-paper-accent dark:bg-night-accent transition-all" style="width:${progress}%"></span>
+            </div>
+            <p class="text-xs text-paper-muted dark:text-night-muted mt-2">${done ? 'Has completado el máximo de hoy.' : `${me.trainMax - me.trainToday} ${me.trainMax - me.trainToday === 1 ? 'entrenamiento disponible' : 'entrenamientos disponibles'} hoy.`}</p>
+          </div>
           <p class="quote text-base mt-4">${next}</p>
           ${done ? '' : `
           <div class="max-w-sm mx-auto mt-6 text-left">
@@ -9634,6 +9866,7 @@
             ${paid && !tickets
               ? `<button onclick="switchTab('bag')" class="${primary}">Ir a la tienda</button>`
               : `<button onclick="beginTraining()" class="${primary}">Empezar entrenamiento</button>`}
+            ${failedCount ? `<button onclick="setTrainScope('failed')" class="${secondary}">Elegir falladas (${failedCount})</button>` : ''}
           </div>`}
           <div class="mt-5"><button onclick="openHelp()" class="${secondary}">Cómo se juega</button></div>
           <p class="text-sm text-paper-muted dark:text-night-muted mt-8 max-w-md mx-auto leading-relaxed">Cada entrenamiento son ${TRAIN.words} palabras al azar: lees la definición y escribes la palabra. Puedes hacer ${me.trainMax} al día como máximo. El primero es gratis; cada uno de los demás gasta un pergamino de entrenamiento, que se compra en la tienda. Todos dan ${XP.round} de experiencia más ${XP.hit} por acierto, y devuelven un corazón. Salen más a menudo las palabras que aún no has entrenado y las que más fallas.</p>`;
@@ -9669,6 +9902,9 @@
     async function recordReview() {
       if (!gameReady || !currentUser) return;
       const before = guild[currentUser.id] || computeStats(currentUser.id);
+      const beforeDungeon = dungeon && dungeon.boss
+        ? { position: dungeon.boss.position, hp: dungeon.boss.hp, dealt: dungeon.dealt }
+        : null;
       let { data, error } = await sb.from('review_sessions').insert({ total: reviewDeck.length, hits: reviewHits, scope: reviewMode }).select().single();
       // Si la base de datos aún no conoce el modo, se guarda como antes
       if (error && /scope/.test(error.message || '')) ({ data, error } = await sb.from('review_sessions').insert({ total: reviewDeck.length, hits: reviewHits }).select().single());
@@ -9679,6 +9915,23 @@
       const after = guild[currentUser.id] || before;
       const gained = after.xp - before.xp, gold = after.gold - before.gold;
       lastReviewNote = `+${gained} de experiencia` + (gold > 0 ? ` y +${gold} de oro` : '') + (after.level > before.level ? `. ¡Subes al nivel ${after.level}!` : '.');
+      const afterBoss = dungeon && dungeon.boss;
+      const bossChanged = Boolean(beforeDungeon && (!afterBoss || afterBoss.position !== beforeDungeon.position
+        || after.bossesDefeated > before.bossesDefeated));
+      const damage = !beforeDungeon ? null
+        : bossChanged ? Math.max(0, beforeDungeon.hp - beforeDungeon.dealt)
+          : afterBoss ? Math.max(0, dungeon.dealt - beforeDungeon.dealt) : 0;
+      lastReviewSummary = {
+        xp: gained,
+        gold,
+        damage,
+        bossDefeated: bossChanged || Boolean(beforeDungeon && afterBoss && dungeon.dealt >= beforeDungeon.hp),
+        level: after.level,
+        levelUp: after.level > before.level,
+        progress: after.progress,
+        toNext: after.toNext,
+        atMax: after.atMax
+      };
     }
 
     function renderReview() {
@@ -9691,7 +9944,19 @@
           <div class="rule"><span class="quote text-xs">${reviewDuel ? 'Duelo terminado' : 'Entrenamiento terminado'}</span></div>
           <p class="word-title text-5xl mt-8 text-paper-accent dark:text-night-accent">${reviewHits} de ${reviewDeck.length}</p>
           <p class="label-caps text-[10px] text-paper-muted dark:text-night-muted mt-2">palabras acertadas</p>
-          ${lastReviewNote ? `<p class="quote text-sm mt-4">${esc(lastReviewNote)}</p>` : ''}
+          ${lastReviewSummary && !reviewDuel ? `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 text-left">
+              <div class="rounded-xl bg-paper-light dark:bg-night-bg p-3"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Experiencia</p><p class="word-title text-lg mt-1">+${lastReviewSummary.xp} XP</p></div>
+              <div class="rounded-xl bg-paper-light dark:bg-night-bg p-3"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Oro</p><p class="word-title text-lg mt-1">+${lastReviewSummary.gold}</p></div>
+              <div class="rounded-xl bg-paper-light dark:bg-night-bg p-3"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Mazmorra</p><p class="word-title text-lg mt-1">${lastReviewSummary.bossDefeated ? '¡Jefe derrotado!' : lastReviewSummary.damage === null ? '—' : `${lastReviewSummary.damage} de daño`}</p></div>
+              <div class="rounded-xl bg-paper-light dark:bg-night-bg p-3"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${lastReviewSummary.levelUp ? 'Nuevo nivel' : 'Nivel actual'}</p><p class="word-title text-lg mt-1">${lastReviewSummary.level}</p></div>
+            </div>
+            ${lastReviewSummary.levelUp ? `<p class="quote text-sm mt-4">¡Has subido al nivel ${lastReviewSummary.level}!</p>` : ''}
+            ${lastReviewSummary.atMax ? `<p class="text-xs text-paper-muted dark:text-night-muted mt-3">Has alcanzado el nivel máximo.</p>` : `<div class="max-w-sm mx-auto mt-4 text-left">
+              <div class="flex justify-between gap-3 text-xs"><span class="text-paper-muted dark:text-night-muted">Siguiente nivel</span><span>${lastReviewSummary.toNext} XP</span></div>
+              <div class="h-1.5 mt-1.5 rounded-full bg-paper-border dark:bg-night-border overflow-hidden"><span class="block h-full rounded-full bg-paper-accent dark:bg-night-accent" style="width:${lastReviewSummary.progress}%"></span></div>
+            </div>`}
+          ` : lastReviewNote ? `<p class="quote text-sm mt-4">${esc(lastReviewNote)}</p>` : ''}
           <div class="mt-8">${reviewDuel
             ? `<button onclick="leaveDuel()" class="${primary}">Volver al gremio</button>`
             : `<button onclick="startReview()" class="${primary}">Volver</button>`}</div>`;
