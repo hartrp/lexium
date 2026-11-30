@@ -202,6 +202,8 @@
     header > div button:not([class*="bg-paper-ink"]) { border-color: transparent !important; }
     #btnDM { display: none; }
     /* Punto de aviso en las pestañas: hay algo pendiente */
+    .app-nav { display: flex; gap: 1.25rem; overflow-x: auto; }
+    .nav-label-short { display: none; }
     header nav button[id^="tab-"] { position: relative; }
     .nav-badge { position: absolute; top: 2px; right: -10px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 9999px; background: var(--gold); color: #06080F;
                  font: 600 9.5px/15px 'EB Garamond', Georgia, serif; letter-spacing: 0; text-align: center; }
@@ -549,42 +551,98 @@
     .shop-feat-tag { position: absolute; top: -0.7rem; left: 50%; transform: translateX(-50%); padding: 0 0.6rem; white-space: nowrap; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1rem; color: var(--gold); background: var(--card-bg, #0B0F1A); }
     :root:not(.dark) .shop-feat-tag { background: #F6EEDB; }
     .shop-feat-name { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.3rem; line-height: 1.05; }
-    .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     @media (min-width: 640px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .shop-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem; padding: 0.55rem 0.45rem; border: 1px solid var(--line); background: var(--cell); }
+    .shop-item { position: relative; display: flex; min-height: 11rem; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem; padding: 0.8rem 0.65rem; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(201, 162, 75, 0.055), transparent 44%), var(--cell); transition: border-color .18s ease, box-shadow .18s ease; }
+    .shop-item:hover { border-color: rgba(201, 162, 75, 0.6); box-shadow: 0 7px 16px rgba(0, 0, 0, 0.08); }
     .shop-item--compact { min-width: 0; }
     .shop-item--compact .shop-item-name { font-size: 0.88rem; }
     .shop-item--compact .shop-item-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.2em; font-size: 0.7rem; line-height: 1.1rem; }
-    .shop-category-tabs { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
-    .shop-category-tab { flex: 0 0 auto; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 0.75rem; font-size: 0.72rem; white-space: nowrap; }
-    .shop-category-tab[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.1); }
-    .guild-view-tabs { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.25rem 0 0.4rem; scrollbar-width: thin; }
-    .guild-view-tab { flex: 0 0 auto; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; font-size: 0.72rem; white-space: nowrap; }
-    .guild-view-tab[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.1); }
-    .guild-view-tabs--guild { gap: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 0.5rem; }
-    .guild-view-tabs--guild .guild-view-tab { padding: 0.55rem 0.1rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; opacity: 0.7; }
-    .guild-view-tabs--guild .guild-view-tab[aria-pressed="true"] { border-bottom-color: var(--gold); color: var(--gold); background: transparent; opacity: 1; }
-    .guild-home-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(201, 162, 75, 0.12), transparent 68%), var(--cell); }
-    .dark .guild-home-hero { background: linear-gradient(120deg, rgba(201, 162, 75, 0.09), transparent 68%), var(--cell); }
+    .shop-item--background .shop-cosmetic-preview { display: flex; width: 100%; align-items: center; justify-content: center; }
+    .shop-item--background .shop-cosmetic-preview .profile-cosmetic-preview { width: 100%; height: 6rem; border-color: rgba(201, 162, 75, 0.48); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28); }
+    .shop-item-type { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.45rem; border: 1px solid var(--line); color: var(--ink2); font-size: 0.55rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; }
+    .shop-item-type--animated { border-color: rgba(139, 154, 197, 0.58); color: #7885B0; }
+    .dark .shop-item-type { color: var(--night-muted); }
+    .dark .shop-item-type--animated { color: #AEB9E8; }
+    .shop-market-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .shop-wallet { display: flex; flex: none; align-items: center; gap: 0.55rem; padding: 0.35rem 0.65rem; border: 1px solid rgba(201, 162, 75, 0.48); background: linear-gradient(135deg, rgba(201, 162, 75, 0.12), transparent); }
+    .shop-wallet-mark { display: flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.45); border-radius: 50%; color: var(--gold); font-size: 1.05rem; }
+    .shop-wallet-value { display: block; color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.1rem; line-height: 1; white-space: nowrap; }
+    .shop-wallet-label { display: block; margin-top: 0.15rem; color: var(--ink2); font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .dark .shop-wallet-label { color: var(--night-muted); }
+    .shop-item--loot { border-color: color-mix(in srgb, var(--loot-color) 48%, var(--line)); background: linear-gradient(160deg, color-mix(in srgb, var(--loot-color) 12%, transparent), transparent 58%), var(--cell); }
+    .shop-rarity { color: var(--loot-color); font-size: 0.56rem; letter-spacing: 0.09em; text-transform: uppercase; }
+    .shop-buy { width: 100%; margin-top: auto; }
+    .shop-buy .section-primary-action { width: 100%; justify-content: space-between; }
+    .shop-buy-price { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; white-space: nowrap; }
+    .shop-category-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+    .shop-category-tab { display: flex; min-width: 0; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.55rem 0.45rem; border: 1px solid var(--line); background: var(--cell); font-size: 0.72rem; white-space: nowrap; transition: border-color .18s ease, background .18s ease, color .18s ease; }
+    .shop-category-tab:hover { border-color: rgba(201, 162, 75, 0.65); }
+    .shop-category-tab[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: linear-gradient(135deg, rgba(201, 162, 75, 0.17), var(--cell)); box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.16); }
+    .shop-category-tab i { flex: none; font-size: 1rem; }
+    .section-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.55rem; }
+    .section-tabs--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .section-tab { display: flex; min-width: 0; align-items: center; gap: 0.7rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); background: linear-gradient(135deg, var(--cell), rgba(201, 162, 75, 0.025)); color: inherit; text-align: left; transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, color .18s ease; }
+    .section-tab:hover { border-color: rgba(201, 162, 75, 0.58); }
+    .section-tab:focus-visible, .shop-category-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .section-tab[aria-pressed="true"] { border-color: rgba(201, 162, 75, 0.82); background: linear-gradient(135deg, rgba(201, 162, 75, 0.2), var(--cell) 78%); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.2), 0 4px 14px rgba(0, 0, 0, 0.08); }
+    .section-tab-icon { display: flex; width: 2.35rem; height: 2.35rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.3); border-radius: 50%; background: rgba(201, 162, 75, 0.07); color: var(--gold); font-size: 1.15rem; }
+    .section-tab[aria-pressed="true"] .section-tab-icon { border-color: rgba(201, 162, 75, 0.62); background: rgba(201, 162, 75, 0.17); box-shadow: inset 0 0 0 3px var(--cell); }
+    .section-tab-copy { display: block; min-width: 0; }
+    .section-tab-title { display: block; overflow: hidden; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.98rem; line-height: 1.1; text-overflow: ellipsis; }
+    .section-tab-hint { display: block; margin-top: 0.2rem; color: inherit; font-size: 0.62rem; line-height: 1.15; opacity: 0.72; }
+    .guild-home-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(201, 162, 75, 0.14), transparent 68%), var(--cell); }
+    .guild-home-hero::after { position: absolute; top: -5rem; right: -3rem; width: 11rem; height: 11rem; border: 1px solid rgba(201, 162, 75, 0.22); border-radius: 50%; box-shadow: 0 0 0 1rem rgba(201, 162, 75, 0.035), 0 0 0 2rem rgba(201, 162, 75, 0.025); content: ''; pointer-events: none; }
+    .guild-home-hero > * { position: relative; z-index: 1; }
+    .dark .guild-home-hero { background: linear-gradient(120deg, rgba(201, 162, 75, 0.11), transparent 68%), var(--cell); }
     .guild-home-mark { display: flex; width: 3.5rem; height: 3.5rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 9999px; color: var(--gold); box-shadow: inset 0 0 0 4px var(--cell), inset 0 0 0 5px rgba(201, 162, 75, 0.22); }
     .guild-conquest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin-top: 1rem; }
-    .guild-conquest-card { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 1rem 0.8rem; border: 1px solid var(--line); background: var(--cell); text-align: center; }
+    .guild-conquest-card { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 1rem 0.8rem; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(201, 162, 75, 0.045), transparent 48%), var(--cell); text-align: center; transition: border-color .18s ease, box-shadow .18s ease; }
+    .guild-conquest-card:hover { border-color: rgba(201, 162, 75, 0.55); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); }
     .guild-conquest-art { display: flex; width: 5rem; height: 5rem; align-items: center; justify-content: center; margin-bottom: 0.65rem; border: 1px solid rgba(201, 162, 75, 0.32); border-radius: 9999px; background: radial-gradient(circle, rgba(201, 162, 75, 0.12), transparent 72%); }
     .guild-timeline { position: relative; margin-top: 1rem; }
     .guild-timeline::before { content: ''; position: absolute; top: 1rem; bottom: 1rem; left: 1rem; width: 1px; background: var(--line); }
     .guild-timeline-entry { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; padding: 0.45rem 0; }
     .guild-timeline-mark { z-index: 1; display: flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.5); border-radius: 9999px; background: var(--cell); color: var(--gold); }
     .guild-timeline-copy { min-width: 0; padding: 0.15rem 0 0.65rem; border-bottom: 1px solid var(--line); }
-    .bag-local-head { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; }
-    .bag-view-tabs { display: flex; gap: 1.25rem; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
-    .bag-view-tab { flex: 0 0 auto; padding: 0.6rem 0.1rem; border-bottom: 2px solid transparent; color: var(--ink2); font-size: 0.75rem; white-space: nowrap; }
-    .bag-view-tab[aria-pressed="true"] { border-bottom-color: var(--gold); color: var(--gold); }
-    .character-subtabs { margin-top: 0.25rem; }
-    .adventure-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(111, 132, 180, 0.12), transparent 68%), var(--cell); }
-    .dark .adventure-hero { background: linear-gradient(120deg, rgba(111, 132, 180, 0.1), transparent 68%), var(--cell); }
+    .adventure-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(111, 132, 180, 0.16), transparent 68%), linear-gradient(300deg, rgba(201, 162, 75, 0.07), transparent 60%), var(--cell); }
+    .adventure-hero::after { position: absolute; top: -5rem; right: -3rem; width: 11rem; height: 11rem; border: 1px solid rgba(139, 154, 197, 0.3); border-radius: 50%; box-shadow: 0 0 0 1rem rgba(139, 154, 197, 0.045), 0 0 0 2rem rgba(139, 154, 197, 0.025); content: ''; pointer-events: none; }
+    .adventure-hero > * { position: relative; z-index: 1; }
+    .dark .adventure-hero { background: linear-gradient(120deg, rgba(111, 132, 180, 0.13), transparent 68%), linear-gradient(300deg, rgba(201, 162, 75, 0.06), transparent 60%), var(--cell); }
+    .member-card { position: relative; isolation: isolate; }
+    .member-card-self { position: absolute; z-index: 3; top: 0.55rem; right: 0.55rem; padding: 0.18rem 0.45rem; border: 1px solid rgba(201, 162, 75, 0.65); background: rgba(8, 12, 20, 0.78); color: #F3DE9A; font-size: 0.55rem; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
+    .member-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem; margin-top: 0.6rem; }
+    .member-card-meta span { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.4rem; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.56); color: var(--ink2); font-size: 0.62rem; line-height: 1.1; }
+    .dark .member-card-meta span { background: rgba(8, 12, 20, 0.72); color: var(--night-muted); }
+    .member-card-meta .member-card-level { border-color: rgba(201, 162, 75, 0.52); color: var(--gold); }
+    .dark .member-card-meta .member-card-level { color: var(--gold); }
+    .member-card-progress { max-width: 18rem; margin: 0.7rem auto 0; }
+    .member-card-progress-copy { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--ink2); font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .dark .member-card-progress-copy { color: var(--night-muted); }
+    .member-card-progress-track { height: 0.38rem; margin-top: 0.25rem; overflow: hidden; border: 1px solid rgba(201, 162, 75, 0.38); background: rgba(8, 12, 20, 0.35); }
+    .member-card-progress-fill { height: 100%; background: linear-gradient(90deg, #9C7734, #E8D596); box-shadow: 0 0 8px rgba(232, 213, 150, 0.45); }
+    .section-primary-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.4rem; padding: 0.45rem 0.85rem; border: 1px solid #E1C47B; background: linear-gradient(135deg, #E2C575, #B88B38); color: #1A1307; font-size: 0.82rem; font-weight: 600; line-height: 1.2; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16); transition: filter .18s ease, box-shadow .18s ease; }
+    .section-primary-action:hover:not(:disabled) { filter: brightness(1.06); box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2); }
+    .section-primary-action:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .section-primary-action:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .section-primary-action.btn-sm { min-height: 2rem; padding: 0.3rem 0.65rem; font-size: 0.75rem; }
+    .shop-item .btn-gold { border-color: #E1C47B; background: linear-gradient(135deg, #E2C575, #B88B38); color: #1A1307; font-weight: 600; }
+    @media (max-width: 639px) {
+      .section-tabs, .shop-category-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-tabs.section-tabs--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .section-tab { min-height: 4.4rem; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 0.55rem 0.35rem; text-align: center; }
+      .section-tab-icon { width: 2rem; height: 2rem; font-size: 1rem; }
+      .section-tab-title { font-size: 0.9rem; }
+      .section-tab-hint { display: none; }
+      .shop-category-tab { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shop-category-tab, .section-tab, .guild-conquest-card, .member-more > summary, .shop-item, .section-primary-action { transition: none; }
+      .shop-category-tab:hover, .section-tab:hover, .guild-conquest-card:hover, .shop-item:hover, .section-primary-action:hover:not(:disabled) { transform: none; }
+    }
     .shop-item .bag-cell { width: 3rem; cursor: default; }
-    .shop-item-name { font-size: 0.95rem; line-height: 1.15; }
+    .shop-item-name { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.95rem; line-height: 1.15; }
     .shop-item .btn-gold { margin-top: auto; }
     .tome-left { padding: 9% 9% 7% 11% !important; overflow: hidden; }
     .tome-right { padding: 9% 11% 7% 9% !important; }
@@ -814,7 +872,6 @@
     .big-portrait.sf-archivo { border-color: #C9984D; box-shadow: inset 0 0 0 2px #302312, 0 0 0 4px var(--cell), 0 0 0 5px rgba(201, 152, 77, 0.45); }
     .big-portrait.sf-eclipse { border-color: #9A7AD0; box-shadow: inset 0 0 0 1px #211B35, 0 0 0 4px var(--cell), 0 0 0 5px rgba(154, 122, 208, 0.45); }
     .shop-cosmetic-preview .rank-icon { width: 3.6rem; height: 3.6rem; margin: 0 auto; font-size: 1.65rem; }
-    .shop-item:hover .shop-cosmetic-preview .rank-icon { transform: scale(1.08); }
     @keyframes aurora-glow { from { box-shadow: 0 0 9px rgba(104, 201, 178, 0.25); } to { box-shadow: 0 0 23px rgba(104, 255, 207, 0.78); } }
     @keyframes frost-aura { from { box-shadow: 0 0 8px rgba(150, 205, 240, 0.32); } to { box-shadow: 0 0 24px rgba(155, 223, 255, 0.85); } }
     @keyframes frost-orbit { to { transform: rotate(360deg); } }
@@ -865,7 +922,6 @@
       .rank-icon.sf-eclipse, .rank-icon.sf-eclipse::before, .rank-icon.sf-eclipse::after,
       .portrait-badge.sf-badge-aurora::after, .portrait-badge.sf-badge-archivo::after, .portrait-badge.sf-badge-eclipse::after,
       .big-portrait.sf-aurora::before, .big-portrait.sf-archivo::before, .big-portrait.sf-eclipse::before { animation: none !important; }
-      .shop-item:hover .shop-cosmetic-preview .rank-icon { transform: none; transition: none; }
     }
     /* Objetos forjados: un brillo extra */
     .item-forged { box-shadow: inset 0 0 0 1px rgba(232, 200, 119, 0.35), 0 0 12px rgba(232, 200, 119, 0.18); }
@@ -892,7 +948,8 @@
     .member-card .rank-icon { width: 4.2rem; height: 4.2rem; font-size: 1.9rem; margin-bottom: 0.55rem; }
     .member-card .rank-icon.portrait { width: 5rem; height: 5rem; }
     @media (max-width: 639px) { .member-card .rank-icon { width: 3.6rem; height: 3.6rem; font-size: 1.6rem; } .member-card .rank-icon.portrait { width: 4.4rem; height: 4.4rem; } }
-    .member-more > summary { list-style: none; }
+    .member-more > summary { list-style: none; padding: 0.45rem 0.25rem 0.2rem; border-top: 1px solid var(--line); color: var(--ink2); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color .18s ease; }
+    .member-more > summary:hover, .member-more[open] > summary { color: var(--gold); }
     .member-more > summary::-webkit-details-marker { display: none; }
     .member-more > summary::after { content: ' ▾'; }
     .member-more[open] > summary::after { content: ' ▴'; }
@@ -905,9 +962,13 @@
     /* En móvil la navegación baja al pie, al alcance del pulgar */
     @media (max-width: 639px) {
       header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--deep) !important; }
-      header nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: linear-gradient(180deg, var(--cell), var(--deep)); border-top: 1px solid var(--gold) !important;
-                   padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.35); }
-      header nav button[id^="tab-"]:not(.plain) { font-size: 8.5px !important; letter-spacing: 0.06em; border-bottom-width: 0 !important; border-top: 2px solid transparent; padding: 0.5rem 0 0.45rem !important; }
+      header nav.app-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; overflow: hidden;
+                           background: linear-gradient(180deg, var(--cell), var(--deep)); border-top: 1px solid var(--gold) !important;
+                           padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.35); }
+      header nav.app-nav button[id^="tab-"]:not(.plain) { min-width: 0; flex-direction: column; justify-content: center; gap: 0.15rem; font-size: 8px !important; letter-spacing: 0.035em; border-bottom-width: 0 !important; border-top: 2px solid transparent; padding: 0.4rem 0 0.45rem !important; }
+      header nav.app-nav button[id^="tab-"] > i { font-size: 1rem; line-height: 1; }
+      #tab-adventure .nav-label-long { display: none; }
+      #tab-adventure .nav-label-short { display: inline; }
       header nav button.font-medium { border-top-color: var(--gold) !important; }
       #tab-dm { display: none !important; }
       #btnDM:not(.hidden) { display: inline-flex; }
@@ -983,25 +1044,25 @@
     </div>
 
     <div id="seasonAccessBanner" class="max-w-5xl w-full mx-auto px-4"></div>
-    <nav class="max-w-5xl mx-auto px-4 flex gap-5 sm:gap-8 text-[11px] border-t border-paper-border/50 dark:border-night-border/50 overflow-x-auto">
-      <button onclick="switchTab('glossary')" id="tab-glossary" class="py-2.5 border-b-2 border-paper-ink dark:border-night-accent font-medium whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-book-cover"></i><span>Grimorio</span>
+    <nav class="app-nav max-w-5xl mx-auto px-4 text-[11px] border-t border-paper-border/50 dark:border-night-border/50">
+      <button onclick="switchTab('glossary')" id="tab-glossary" aria-label="Grimorio" title="Grimorio" class="py-2.5 border-b-2 border-paper-ink dark:border-night-accent font-medium whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-book-cover" aria-hidden="true"></i><span>Grimorio</span>
         <span id="glossaryCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-paper-card dark:bg-night-card">0</span>
       </button>
-      <button onclick="switchTab('review')" id="tab-review" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-target-dummy"></i><span>Entren<span class="tab-long">amient</span>o</span>
+      <button onclick="switchTab('review')" id="tab-review" aria-label="Entrenamiento" title="Entrenamiento" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-target-dummy" aria-hidden="true"></i><span>Entren<span class="tab-long">amient</span>o</span>
       </button>
-      <button onclick="switchTab('character')" id="tab-character" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-visored-helm"></i><span>Personaje</span>
+      <button onclick="switchTab('character')" id="tab-character" aria-label="Personaje" title="Personaje" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-visored-helm" aria-hidden="true"></i><span>Personaje</span>
       </button>
-      <button onclick="switchTab('bag')" id="tab-bag" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-swap-bag"></i><span>Zurrón</span>
+      <button onclick="switchTab('bag')" id="tab-bag" aria-label="Zurrón" title="Zurrón" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-swap-bag" aria-hidden="true"></i><span>Zurrón</span>
       </button>
-      <button onclick="switchTab('guild')" id="tab-guild" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-tavern-sign"></i><span>Gremio</span>
+      <button onclick="switchTab('guild')" id="tab-guild" aria-label="Gremio" title="Gremio" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-tavern-sign" aria-hidden="true"></i><span>Gremio</span>
       </button>
-      <button onclick="switchTab('adventure')" id="tab-adventure" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-crossed-swords"></i><span>Aventuras</span>
+      <button onclick="switchTab('adventure')" id="tab-adventure" aria-label="Aventuras" title="Aventuras" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-crossed-swords" aria-hidden="true"></i><span class="nav-label-long">Aventuras</span><span class="nav-label-short">Aventura</span>
       </button>
       <button onclick="switchTab('dm')" id="tab-dm" class="hidden">
         <i class="gi gi-castle"></i><span>Máster</span>
@@ -3631,6 +3692,7 @@
     let bagSel = null;     // unidad (user_items.id) cuya ficha está abierta
     let bagShopCategory = 'equipment';
     let bagView = 'inventory';
+    let bagCollectionView = 'album';
     let guildView = 'miembros';
     let adventureView = 'mazmorra';
     const LOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
@@ -4010,9 +4072,9 @@
           : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
             : `<button onclick="equipProfileCosmetic('plate', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
           : `<button onclick="buyProfileCosmetic('${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
-        return `<div class="shop-item shop-item--compact">
+        return `<div class="shop-item shop-item--compact shop-item--background">
           <div class="shop-cosmetic-preview">${profileCosmeticPreview('plate', id)}</div>
-          <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span>
+          <span class="shop-item-type${item.type === 'animated' ? ' shop-item-type--animated' : ''}">${item.type === 'animated' ? 'Animado' : 'Estático'}</span>
           <p class="shop-item-name">${esc(item.name)}</p>
           <p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(item.description)}</p>
           ${action}
@@ -4671,7 +4733,7 @@
       return it.rarity === 'común' ? 'cofres menores' : it.rarity === 'raro' ? 'cofres' : 'cofres de jefe';
     }
     let bookTurn = false;
-    function setBookCh(id) { if (id !== bookCh) bookTurn = true; bookCh = id; renderCharacter(); }
+    function setBookCh(id) { if (id !== bookCh) bookTurn = true; bookCh = id; renderBag(); }
     function bookStep(d) { const list = collections(), i = list.findIndex(c => c.id === bookCh); const n = list[i + d]; if (n) setBookCh(n.id); }
     function bookBlock() {
       if (!collReady || !currentUser) return '';
@@ -4699,7 +4761,7 @@
       };
       return `
         <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5 tome">
-          ${flourish('Libro de colección')}
+          ${flourish('Álbum de reliquias')}
           <div class="tome-book">
             <div class="tome-pages">
               <section class="tome-page tome-left${turn ? ' fade' : ''}">
@@ -4792,7 +4854,7 @@
       const hidden = all.length - list.length;
       return `
         <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5">
-          ${flourish('Conjuntos')}
+          ${flourish('Conjuntos equipables')}
           <p class="text-xs text-paper-muted dark:text-night-muted text-center">Con todas las piezas equipadas ganas la bonificación y, la primera vez, el epíteto para siempre.</p>
           <div class="mt-2">
             ${list.map(s => {
@@ -4912,6 +4974,15 @@
           ${!worn && !spare.length ? `<p class="quote text-sm text-center mt-3">No tienes nada para este hueco. Los objetos salen de los cofres.</p>` : ''}`;
     }
 
+    function iconTabBar(items, active, ariaLabel) {
+      return `<div class="section-tabs${items.length === 3 ? ' section-tabs--three' : ''}" role="group" aria-label="${esc(ariaLabel)}">
+        ${items.map(item => `<button type="button" aria-pressed="${item.id === active}" onclick="${item.action}" class="section-tab">
+          <span class="section-tab-icon"><i class="gi gi-${item.icon}" aria-hidden="true"></i></span>
+          <span class="section-tab-copy"><span class="section-tab-title">${esc(item.label)}</span><span class="section-tab-hint">${esc(item.hint)}</span></span>
+        </button>`).join('')}
+      </div>`;
+    }
+
     function renderCharacter() {
       const panel = document.getElementById('characterPanel');
       const p = currentUser ? profiles[currentUser.id] : null;
@@ -4926,6 +4997,7 @@
       const hero = `
         <div class="${box} ${profilePlateClass(p.id)}" ${profilePlateStyle(p.id)}>
           <div class="char-head char-head-e"><span class="word-title char-name">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'char-epi profile-epithet-line')}</div>
+          <p class="text-center mt-3"><button type="button" onclick="setCharacterView('aspecto')" class="section-primary-action btn-sm"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar aspecto</button></p>
           <div class="sheet-level mt-2"><span>Nivel ${s.level}</span><span class="xp-bar"><span style="width:${s.progress}%"></span></span><span class="opacity-70">XP</span></div>
           <p class="text-xs text-paper-muted dark:text-night-muted mt-1 text-center">${xpLine(s)}</p>
           <div class="char-doll mt-4">
@@ -4956,17 +5028,19 @@
       const views = {
         ficha: ['Ficha', () => attrsBlock() + classChooser()],
         aspecto: ['Aspecto', () => epi + frameChooser() + profileCosmeticChooser()],
-        colecciones: ['Colecciones', () => bookBlock() + achievementsLegend()]
+        progreso: ['Progreso', () => achievementsLegend()]
       };
       if (!views[characterView]) characterView = 'ficha';
-      const tabs = `<div class="guild-view-tabs guild-view-tabs--guild character-subtabs" role="group" aria-label="Secciones del personaje">
-        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === characterView}" onclick="setCharacterView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
-      </div>`;
-      panel.innerHTML = hero + tabs + views[characterView][1]();
+      const tabs = iconTabBar([
+        { id: 'ficha', label: 'Ficha', hint: 'Atributos y clase', icon: 'quill-ink', action: "setCharacterView('ficha')" },
+        { id: 'aspecto', label: 'Aspecto', hint: 'Cosméticos y epíteto', icon: 'cape', action: "setCharacterView('aspecto')" },
+        { id: 'progreso', label: 'Progreso', hint: 'Logros y metas', icon: 'trophy-cup', action: "setCharacterView('progreso')" }
+      ], characterView, 'Secciones del personaje');
+      panel.innerHTML = `<div class="space-y-4">${hero}${tabs}${views[characterView][1]()}</div>`;
     }
 
     function setCharacterView(view) {
-      if (!['ficha', 'aspecto', 'colecciones'].includes(view)) return;
+      if (!['ficha', 'aspecto', 'progreso'].includes(view)) return;
       characterView = view;
       renderCharacter();
     }
@@ -5014,6 +5088,11 @@
       renderGuild();
     }
 
+    function focusGuildDuels() {
+      const section = document.getElementById('guildDuels');
+      if (section) section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
     function renderGuild() {
       const panel = document.getElementById('guildPanel');
       if (!currentUser || !guild[currentUser.id]) { panel.innerHTML = ''; return; }
@@ -5023,6 +5102,7 @@
       const members = people.map(p => {
         const s = guild[p.id];
         const me = p.id === currentUser.id;
+        const progress = Math.max(0, Math.min(100, Math.round(Number(s.progress) || 0)));
         const rows = [
           ['Palabras', s.words], ['Este mes', s.thisMonth], ['Citas con fuente', s.sourced],
           ['Ya usadas', `${s.used} (${pct(s.used, s.words)})`], ['Entrenamientos', s.rounds],
@@ -5035,12 +5115,20 @@
         const earned = s.achievements.filter(Boolean).length;
         return `
         <div class="frame member-card ${profilePlateClass(p.id)} flex flex-col bg-paper-card dark:bg-night-card border ${me ? 'border-paper-accent/60 dark:border-night-accent/50' : 'border-paper-border dark:border-night-border'} p-3 sm:p-5" ${profilePlateStyle(p.id)}>
+          ${me ? '<span class="member-card-self">Tu personaje</span>' : ''}
           <div class="text-center flex-1">
             ${portrait(p, s)}
             <p class="word-title text-2xl sm:text-3xl text-paper-accent dark:text-night-accent leading-tight break-words">${esc(p.display_name)}</p>
             ${profileEpithetMarkup(p.id, 'quote text-sm leading-tight mt-0.5')}
-            <p class="text-xs text-paper-muted dark:text-night-muted mt-1.5 leading-snug">${esc(s.className || 'Sin clase')} · ${esc(s.title.name)}<br>nivel ${s.level}</p>
-            <div class="mt-2.5 h-px bg-paper-border dark:bg-night-border"><div class="h-px bg-paper-accent dark:bg-night-accent" style="width:${s.progress}%; box-shadow:0 0 6px var(--gold)"></div></div>
+            <div class="member-card-meta">
+              <span><i class="gi gi-visored-helm" aria-hidden="true"></i>${esc(s.className || 'Sin clase')}</span>
+              <span><i class="gi gi-scroll-unfurled" aria-hidden="true"></i>${esc(s.title.name)}</span>
+              <span class="member-card-level"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Nivel ${s.level}</span>
+            </div>
+            <div class="member-card-progress">
+              <div class="member-card-progress-copy"><span>Próximo nivel</span><span>${progress} %</span></div>
+              <div class="member-card-progress-track" role="progressbar" aria-label="Progreso de nivel de ${esc(p.display_name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="member-card-progress-fill" style="width:${progress}%"></div></div>
+            </div>
             ${heartsRow(s)}
             ${gearRow(p.id)}
           </div>
@@ -5066,7 +5154,7 @@
         </div>`;
       }).join('');
 
-      const cards = `<div class="grid ${Object.keys(profiles).length === 1 ? 'grid-cols-1' : 'grid-cols-2'} ${{ 1: '', 2: '', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[cardCols(Object.keys(profiles).length)] || ''} gap-2 sm:gap-3 items-stretch">${members}</div>`;
+      const cards = `<div class="grid ${Object.keys(profiles).length === 1 ? 'grid-cols-1' : 'grid-cols-2'} ${{ 1: '', 2: '', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[cardCols(Object.keys(profiles).length)] || ''} gap-3 sm:gap-4 items-stretch">${members}</div>`;
       const views = {
         miembros: ['Miembros', () => `
           <div class="space-y-6">
@@ -5077,6 +5165,7 @@
                   <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">El refugio de las palabras</p>
                   <h2 class="title-outline text-3xl sm:text-4xl leading-tight">La compañía</h2>
                   <p class="quote text-sm mt-1">Retratos, equipo y desafíos compartidos.</p>
+                  <button type="button" onclick="focusGuildDuels()" class="section-primary-action btn-sm mt-3"><i class="gi gi-crossed-swords" aria-hidden="true"></i> Ir a duelos</button>
                 </div>
                 <span class="ml-auto shrink-0 text-center"><span class="word-title text-2xl text-paper-accent dark:text-night-accent">${people.length}</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">${people.length === 1 ? 'miembro' : 'miembros'}</span></span>
               </div>
@@ -5095,10 +5184,12 @@
         actividad: ['Actividad', () => chronicleBlock() || '<p class="quote text-sm text-center py-8">Todavía no hay actividad reciente.</p>'],
       };
       if (!views[guildView]) guildView = 'miembros';
-      const tabs = `<div class="guild-view-tabs guild-view-tabs--guild" role="group" aria-label="Secciones del gremio">
-        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === guildView}" onclick="setGuildView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
-      </div>`;
-      panel.innerHTML = tabs + views[guildView][1]();
+      const tabs = iconTabBar([
+        { id: 'miembros', label: 'Miembros', hint: 'Retratos y duelos', icon: 'tavern-sign', action: "setGuildView('miembros')" },
+        { id: 'conquistas', label: 'Conquistas', hint: 'Victorias y reliquias', icon: 'trophy-cup', action: "setGuildView('conquistas')" },
+        { id: 'actividad', label: 'Actividad', hint: 'La vida del gremio', icon: 'quill-ink', action: "setGuildView('actividad')" }
+      ], guildView, 'Secciones del gremio');
+      panel.innerHTML = `<div class="space-y-4">${tabs}${views[guildView][1]()}</div>`;
     }
 
     function setAdventureView(view) {
@@ -5120,9 +5211,12 @@
         calendario: ['Calendario', () => '<div id="adventPanel" class="space-y-5 max-w-3xl mx-auto"></div>']
       };
       if (!views[adventureView]) adventureView = 'mazmorra';
-      const tabs = `<div class="guild-view-tabs" role="group" aria-label="Secciones de aventuras">
-        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === adventureView}" onclick="setAdventureView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
-      </div>`;
+      const tabs = iconTabBar([
+        { id: 'mazmorra', label: 'Mazmorra', hint: 'Jefes y combate', icon: 'crossed-swords', action: "setAdventureView('mazmorra')" },
+        { id: 'misiones', label: 'Misiones', hint: 'Encargos del gremio', icon: 'scroll-unfurled', action: "setAdventureView('misiones')" },
+        { id: 'temporada', label: 'Temporada', hint: 'Desafío estacional', icon: 'laurel-crown', action: "setAdventureView('temporada')" },
+        { id: 'calendario', label: 'Calendario', hint: 'Sorpresas diarias', icon: 'polar-star', action: "setAdventureView('calendario')" }
+      ], adventureView, 'Secciones de aventuras');
       const intro = `<section class="adventure-hero frame p-4 sm:p-5">
         <div class="flex items-center gap-4">
           <span class="guild-home-mark"><i class="gi gi-crossed-swords text-3xl" aria-hidden="true"></i></span>
@@ -5130,6 +5224,7 @@
             <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">El camino aguarda</p>
             <h2 class="title-outline text-3xl leading-tight">Aventuras</h2>
             <p class="quote text-sm mt-1">Mazmorras, encargos y relatos por descubrir.</p>
+            <button type="button" onclick="switchTab('review')" class="section-primary-action btn-sm mt-3"><i class="gi gi-target-dummy" aria-hidden="true"></i> Entrenar y ayudar al equipo</button>
           </div>
           <span class="ml-auto shrink-0 text-center"><span class="word-title text-2xl text-paper-accent dark:text-night-accent">04</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">capítulos</span></span>
         </div>
@@ -6202,7 +6297,7 @@
           <span class="word-title text-paper-accent dark:text-night-accent">${guild[p.id].prestige || 0} <span class="text-[10px] text-paper-muted dark:text-night-muted">prestigio</span></span>
         </li>`).join('');
       return `
-        <section class="frame bg-paper-card dark:bg-night-card border border-paper-accent/40 dark:border-night-accent/30 p-4 sm:p-5">
+        <section id="guildDuels" class="frame bg-paper-card dark:bg-night-card border border-paper-accent/40 dark:border-night-accent/30 p-4 sm:p-5">
           <div class="flex items-center gap-3">
             <span class="guild-home-mark"><i class="gi gi-crossed-swords text-2xl" aria-hidden="true"></i></span>
             <div class="min-w-0">
@@ -6506,10 +6601,10 @@
         </div>`;
 
       const shopCategories = {
-        equipment: ['Equipo', Object.values(itemsById).filter(it => it.kind === 'gear')],
-        consumables: ['Consumibles', Object.values(itemsById).filter(it => it.kind === 'consumable')],
-        backgrounds: ['Fondos', null],
-        frames: ['Marcos', null]
+        equipment: ['Equipo', Object.values(itemsById).filter(it => it.kind === 'gear'), 'anvil'],
+        consumables: ['Consumibles', Object.values(itemsById).filter(it => it.kind === 'consumable'), 'health-potion'],
+        backgrounds: ['Fondos', null, 'sun'],
+        frames: ['Marcos', null, 'laurel-crown']
       };
       if (!shopCategories[bagShopCategory]) bagShopCategory = 'equipment';
       const stock = (shopCategories[bagShopCategory][1] || []).filter(it => it.for_sale && it.price > 0)
@@ -6523,47 +6618,63 @@
             <span class="bag-cell r-${RARITY_ORDER.indexOf(f.item.rarity)}" style="--r:${fr}"><span class="bag-in">${art(f.item.image, f.item.icon, 'w-10 h-10', 'text-4xl', fr)}</span></span>
             <div class="min-w-0 flex-1"><p class="shop-feat-name">${esc(f.item.name)}</p><p class="text-sm opacity-85">${esc(effectText(f.item))}</p><p class="text-xs text-paper-muted dark:text-night-muted">Hasta el domingo · uno por persona</p></div>
           </div>
-          <p class="text-right mt-2">${boughtIt ? '<span class="text-xs text-paper-muted dark:text-night-muted">Ya lo has comprado</span>' : `<button onclick="buyFeatured()" class="btn-gold"${me.gold >= priceFor(f, me) ? '' : ' disabled'}>Comprar · ${priceFor(f, me)} de oro</button>`}</p>` : '';
+          <p class="text-right mt-2">${boughtIt ? '<span class="text-xs text-paper-muted dark:text-night-muted">Ya lo has comprado</span>' : `<button onclick="buyFeatured()" class="section-primary-action"${me.gold >= priceFor(f, me) ? '' : ' disabled'}>Comprar · ${priceFor(f, me)} de oro</button>`}</p>` : '';
       const shopTabs = `<div class="shop-category-tabs" role="group" aria-label="Categorías de la tienda">
-        ${Object.entries(shopCategories).map(([id, [label]]) => `<button type="button" aria-pressed="${id === bagShopCategory}" onclick="setBagShopCategory('${id}')" class="shop-category-tab">${label}</button>`).join('')}
+        ${Object.entries(shopCategories).map(([id, [label, , icon]]) => `<button type="button" aria-pressed="${id === bagShopCategory}" onclick="setBagShopCategory('${id}')" class="shop-category-tab"><i class="gi gi-${icon}" aria-hidden="true"></i><span>${label}</span></button>`).join('')}
       </div>`;
       const shopProducts = bagShopCategory === 'backgrounds' ? cosmeticShopBlock(me, section, 'backgrounds')
         : bagShopCategory === 'frames' ? cosmeticShopBlock(me, section, 'frames')
           : `<div class="${section}">
               ${flourish(bagShopCategory === 'equipment' ? 'Equipo' : 'Consumibles')}
               ${weekly}
-              ${stock.length ? `<div class="shop-grid mt-3">
-                ${stock.map(it => { const col = (RARITY[it.rarity] || RARITY['común']).color, pr = priceFor(it, me); return `<div class="shop-item shop-item--compact" title="${esc(effectText(it))}">
-                  <span class="bag-cell r-${RARITY_ORDER.indexOf(it.rarity)}" style="--r:${col}"><span class="bag-in">${art(it.image, it.icon, 'w-8 h-8', 'text-3xl', col)}</span></span>
-                  <p class="shop-item-name">${esc(it.name)}</p><p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(effectText(it))}</p>
-                  <button onclick="buyItem('${esc(it.id)}')" class="btn-gold btn-sm"${me.gold >= pr ? '' : ' disabled'}>${pr.toLocaleString('es')} de oro</button></div>`; }).join('')}
+              ${stock.length ? `              <div class="shop-grid mt-3">
+                      ${stock.map(it => { const col = (RARITY[it.rarity] || RARITY['común']).color, pr = priceFor(it, me); return `<div class="shop-item shop-item--compact shop-item--loot" style="--loot-color:${col}">
+                        <span class="bag-cell r-${RARITY_ORDER.indexOf(it.rarity)}" style="--r:${col}"><span class="bag-in">${art(it.image, it.icon, 'w-8 h-8', 'text-3xl', col)}</span></span>
+                        <span class="shop-rarity">${esc(it.rarity)}</span><p class="shop-item-name">${esc(it.name)}</p><p class="shop-item-description text-xs text-paper-muted dark:text-night-muted">${esc(effectText(it))}</p>
+                        <div class="shop-buy"><button aria-label="Comprar ${esc(it.name)} por ${pr.toLocaleString('es')} de oro" onclick="buyItem('${esc(it.id)}')" class="section-primary-action btn-sm"${me.gold >= pr ? '' : ' disabled'}><span>Comprar</span><span class="shop-buy-price"><i class="gi gi-two-coins" aria-hidden="true"></i>${pr.toLocaleString('es')}</span></button></div></div>`; }).join('')}
               </div>` : (f ? '' : '<p class="quote text-sm text-center mt-4">No hay productos disponibles en esta categoría.</p>')}
             </div>`;
       const shop = `<div class="space-y-3">
         <div class="${section} !p-3 sm:!p-4">
-          <div class="bag-local-head">
-            <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tesoros y cosméticos</p><h3 class="title-outline text-2xl">Tienda del gremio</h3></div>
-            <span class="word-title text-lg text-paper-accent dark:text-night-accent">${me.gold.toLocaleString('es')} <span class="text-xs text-paper-muted dark:text-night-muted">oro</span></span>
+          <div class="shop-market-head">
+            <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Mercado del gremio</p><h3 class="title-outline text-2xl">Puesto del mercader</h3></div>
+            <div class="shop-wallet" aria-label="${me.gold.toLocaleString('es')} monedas de oro disponibles">
+              <span class="shop-wallet-mark"><i class="gi gi-two-coins" aria-hidden="true"></i></span>
+              <span><span class="shop-wallet-value">${me.gold.toLocaleString('es')}</span><span class="shop-wallet-label">Oro disponible</span></span>
+            </div>
           </div>
           <div class="mt-3">${shopTabs}</div>
         </div>
         ${shopProducts}
       </div>`;
+      const collectionTabs = iconTabBar([
+        { id: 'album', label: 'Álbum', hint: 'Objetos descubiertos', icon: 'book-cover', action: "setBagCollectionView('album')" },
+        { id: 'sets', label: 'Conjuntos', hint: 'Equipo y bonificaciones', icon: 'linked-rings', action: "setBagCollectionView('sets')" }
+      ], bagCollectionView, 'Colecciones del zurrón');
+      const collectionPanel = () => {
+        const content = bagCollectionView === 'album' ? bookBlock() : setsBlock();
+        return `<div class="space-y-3">${collectionTabs}${content || `<div class="${section}"><p class="quote text-sm text-center py-4">Todavía no hay contenido en esta sección.</p></div>`}</div>`;
+      };
       const views = {
         inventory: ['Mi zurrón', () => purse + chests + tradesBlock() + grid],
-        collections: ['Conjuntos', () => setsBlock() || '<p class="quote text-sm text-center py-8">Las colecciones aparecerán aquí.</p>'],
+        collections: ['Colecciones', collectionPanel],
         shop: ['Tienda', () => shop]
       };
       if (!views[bagView]) bagView = 'inventory';
-      const tabs = `<div class="bag-view-tabs" role="group" aria-label="Secciones del zurrón">
-        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === bagView}" onclick="setBagView('${id}')" class="bag-view-tab">${label}</button>`).join('')}
-      </div>`;
+      const tabs = iconTabBar([
+        { id: 'inventory', label: 'Mi zurrón', hint: 'Equipo y tesoros', icon: 'swap-bag', action: "setBagView('inventory')" },
+        { id: 'collections', label: 'Colecciones', hint: 'Reliquias y conjuntos', icon: 'linked-rings', action: "setBagView('collections')" },
+        { id: 'shop', label: 'Tienda', hint: 'Equipo y cosméticos', icon: 'two-coins', action: "setBagView('shop')" }
+      ], bagView, 'Secciones del zurrón');
+      const bagIntroLabel = bagView === 'shop' ? 'Mercado del gremio' : bagView === 'collections' ? 'Álbum y conjuntos' : 'Inventario y tesoros';
+      const bagIntroTitle = bagView === 'shop' ? 'El mercado' : bagView === 'collections' ? 'Colecciones' : 'El zurrón';
+      const bagIntroText = bagView === 'shop' ? 'Equipo, suministros y reliquias para tu aventura.' : bagView === 'collections' ? 'Tus hallazgos y conjuntos equipables, reunidos en un solo lugar.' : 'Hallazgos, equipo y tesoros del gremio.';
       const intro = `<section class="guild-home-hero frame p-4 sm:p-5">
         <div class="flex items-center gap-4">
-          <span class="guild-home-mark"><i class="gi gi-swap-bag text-3xl" aria-hidden="true"></i></span>
-          <div class="min-w-0"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Inventario y mercado</p><h2 class="title-outline text-3xl leading-tight">El zurrón</h2>
-            <p class="quote text-sm mt-1">Hallazgos, equipo y tesoros del gremio.</p></div>
-          <span class="ml-auto shrink-0 text-center"><span class="word-title text-xl text-paper-accent dark:text-night-accent">${me.gold.toLocaleString('es')}</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">de oro</span></span>
+          <span class="guild-home-mark"><i class="gi ${bagView === 'shop' ? 'gi-two-coins' : bagView === 'collections' ? 'gi-book-cover' : 'gi-swap-bag'} text-3xl" aria-hidden="true"></i></span>
+          <div class="min-w-0"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${bagIntroLabel}</p><h2 class="title-outline text-3xl leading-tight">${bagIntroTitle}</h2>
+            <p class="quote text-sm mt-1">${bagIntroText}</p></div>
+          ${bagView === 'shop' ? '' : `<span class="ml-auto shrink-0 text-center"><span class="word-title text-xl text-paper-accent dark:text-night-accent">${me.gold.toLocaleString('es')}</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">de oro</span></span>`}
         </div>
       </section>`;
       panel.innerHTML = `<div class="space-y-4">${intro}${tabs}${views[bagView][1]()}</div>`;
@@ -6572,6 +6683,12 @@
     function setBagView(view) {
       if (!['inventory', 'collections', 'shop'].includes(view)) return;
       bagView = view;
+      renderBag();
+    }
+
+    function setBagCollectionView(view) {
+      if (!['album', 'sets'].includes(view)) return;
+      bagCollectionView = view;
       renderBag();
     }
 
