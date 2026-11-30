@@ -1128,7 +1128,7 @@
 
     .app-header-actions { min-width: 0; }
     .app-brand { min-width: 0; }
-    .app-brand-mark { width: 2rem; height: 2rem; flex: none; color: var(--gold); }
+    .app-brand-mark { width: 2rem; height: 2rem; flex: none; object-fit: contain; }
     #btnDM:not(.hidden) { display: flex; }
     #btnBack { display: inline-flex; width: 2.25rem; height: 2.25rem; flex: none; align-items: center; justify-content: center; border: 1px solid var(--line); border-color: var(--line) !important; border-radius: 0.65rem; color: var(--ink2); transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
     #btnBack[hidden] { display: none; }
@@ -1204,11 +1204,7 @@
       <div class="flex min-w-0 items-center gap-2">
         <button type="button" id="btnBack" onclick="goBack()" aria-label="Volver" title="Volver" disabled><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
         <div class="app-brand flex items-center gap-3">
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="app-brand-mark" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 7.5C10.4 5.8 7.9 5 4 5v14c3.9 0 6.4.8 8 2.5 1.6-1.7 4.1-2.5 8-2.5V5c-3.9 0-6.4.8-8 2.5Z"></path>
-          <path d="M12 7.5v14"></path>
-          <path d="M7 9h2M7 12h2m6-3h2m-2 3h2"></path>
-        </svg>
+        <img src="icon-192.png" alt="" aria-hidden="true" class="app-brand-mark" width="192" height="192" />
         <div>
           <h1 class="title-outline text-3xl sm:text-4xl">Lexium</h1>
         </div>
@@ -1305,6 +1301,7 @@
       </div>
 
       <div id="wordOfDayPanel"></div>
+      <div id="grimoireCollections"></div>
       <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <div id="glossaryCollection"></div>
       <div id="ranksPanel"></div>
@@ -1929,6 +1926,12 @@
       'Cultismo / Precisión': 'Pensamiento y lenguaje'
     };
     let TONES = Object.keys(BASE_SCHOOLS);
+    const GRIMOIRE_COLLECTIONS = [
+      { id: 'landscapes', name: 'Paisajes y sentidos', description: 'La naturaleza, la luz y las sensaciones que deja una escena.', tones: ['Naturaleza y paisaje', 'Luz y color', 'Sentidos'] },
+      { id: 'inner-world', name: 'Cuerpo, ánimo y carácter', description: 'Gestos, emociones y maneras de estar en el mundo.', tones: ['Cuerpo y gesto', 'Ánimo y emoción', 'Carácter y conducta'] },
+      { id: 'shadows-and-time', name: 'Sombras, memoria y tiempo', description: 'Lo antiguo, lo perdido y aquello que guarda un secreto.', tones: ['Sombra y misterio', 'Tiempo y memoria', 'Mundo antiguo'] },
+      { id: 'thought-and-language', name: 'Ideas y lenguaje', description: 'Palabras para nombrar, pensar y afinar lo que queremos decir.', tones: ['Pensamiento y lenguaje'] }
+    ];
 
     function normalizeTone(tone) {
       if (TONES.includes(tone)) return tone;
@@ -2009,6 +2012,7 @@
     let dmSeasonDraft = null; // temporadas en edición
     let grimView = (() => { try { return localStorage.getItem('lexium-grim-view') === 'guild' ? 'guild' : 'mine'; } catch (e) { return 'mine'; } })();
     let grimMine = 'all'; // en mi grimorio: 'all', 'own' (escritas por mí) o 'got' (recogidas)
+    let activeGrimoireCollection = '';
     let guildNewSince = null; // desde cuándo se marcan como nuevas las palabras del gremio en esta visita
     let currentTab = 'character';
     const appTabHistory = [];
@@ -5801,6 +5805,54 @@
         </details>`;
     }
 
+    function grimoireCollectionMatches(word, collection) {
+        return collection.tones.includes(word.tone) || collection.tones.includes(word.tone2);
+    }
+
+    function setGrimoireCollection(id) {
+        const collection = GRIMOIRE_COLLECTIONS.find(item => item.id === id);
+        if (!collection) return;
+        activeGrimoireCollection = activeGrimoireCollection === id ? '' : id;
+        document.getElementById('glossarySearch').value = '';
+        document.getElementById('glossaryToneFilter').value = 'Todas';
+        document.getElementById('glossaryAuthorFilter').value = 'all';
+        document.getElementById('glossaryMark').value = 'all';
+        renderGlossary();
+        document.getElementById('glossaryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderGrimoireCollections() {
+        const box = document.getElementById('grimoireCollections');
+        if (!box) return;
+        const wasOpen = Boolean(box.querySelector('details')?.open);
+        const collections = GRIMOIRE_COLLECTIONS.map(collection => {
+          const words = glossary.filter(word => grimoireCollectionMatches(word, collection));
+          return { ...collection, words, saved: words.filter(word => myMarks(word).inMine).length };
+        }).filter(collection => collection.words.length > 0);
+        const active = GRIMOIRE_COLLECTIONS.find(collection => collection.id === activeGrimoireCollection);
+        const activeCount = active ? glossary.filter(word => grimoireCollectionMatches(word, active)).length : 0;
+
+        box.innerHTML = `<details${wasOpen ? ' open' : ''} class="rounded-2xl border border-paper-border dark:border-night-border bg-paper-card dark:bg-night-card">
+          <summary class="cursor-pointer px-4 py-3 text-sm">
+            <span class="font-medium">Colecciones temáticas</span>
+            <span class="text-paper-muted dark:text-night-muted"> · ${active ? `${esc(active.name)} · ${activeCount} palabras` : `${collections.length} selecciones`}</span>
+          </summary>
+          <div class="px-4 pb-4">
+            <p class="text-xs text-paper-muted dark:text-night-muted mb-3">Recorridos por atmósferas del Grimorio. Las palabras siguen siendo del gremio; explora una selección y guarda las que quieras en tu propio grimorio.</p>
+            ${collections.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${collections.map(collection => {
+              const school = BASE_SCHOOLS[collection.tones[0]] || BASE_SCHOOLS[DEFAULT_TONE];
+              const selected = activeGrimoireCollection === collection.id;
+              return `<button type="button" onclick="setGrimoireCollection('${esc(collection.id)}')" aria-pressed="${selected}" class="plain text-left p-3 border border-paper-border dark:border-night-border rounded-xl transition ${selected ? 'bg-paper-light dark:bg-night-bg' : 'hover:bg-paper-light dark:hover:bg-night-bg'}">
+                <span class="flex items-center gap-2 text-sm"><i class="gi gi-${esc(school.icon)}" style="color:${esc(school.color)}" aria-hidden="true"></i><span class="font-medium">${esc(collection.name)}</span></span>
+                <span class="block text-xs text-paper-muted dark:text-night-muted mt-1">${esc(collection.description)}</span>
+                <span class="block text-[10px] text-paper-muted dark:text-night-muted mt-2">${collection.words.length} ${collection.words.length === 1 ? 'palabra' : 'palabras'} · ${collection.saved} en tu grimorio</span>
+              </button>`;
+            }).join('')}</div>` : '<p class="text-xs text-paper-muted dark:text-night-muted">El gremio aún no tiene palabras para estas selecciones.</p>'}
+            ${active ? `<button type="button" onclick="setGrimoireCollection('${esc(active.id)}')" class="plain text-xs text-paper-muted dark:text-night-muted mt-3 underline">Quitar selección y ver todo</button>` : ''}
+          </div>
+        </details>`;
+    }
+
     function renderGlossary() {
       renderAuthorFilter();
       refreshGuild();
@@ -5830,6 +5882,7 @@
       });
       document.getElementById('glossaryCount').textContent = byAuthor.length;
 
+      const collectionFilter = GRIMOIRE_COLLECTIONS.find(item => item.id === activeGrimoireCollection);
       const filtered = byAuthor.filter(item => {
         const matchesTone = tone === 'Todas' || item.tone === tone || item.tone2 === tone;
         const matchesQuery = !query ||
@@ -5839,11 +5892,13 @@
         const marks = myMarks(item);
         const matchesMark = mark === 'all' || grimView !== 'mine' ||
           (marks.inMine && (mark === 'fav' ? marks.fav : mark === 'used' ? marks.used : !marks.used));
-        return matchesTone && matchesQuery && matchesMark;
+        const matchesCollection = !collectionFilter || grimoireCollectionMatches(item, collectionFilter);
+        return matchesTone && matchesQuery && matchesMark && matchesCollection;
       });
 
       const grid = document.getElementById('glossaryGrid');
       renderToneCollection();
+      renderGrimoireCollections();
       if (filtered.length === 0) {
         if (glossary.length === 0) {
           grid.innerHTML = `<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted">
@@ -5855,6 +5910,15 @@
             <p class="text-sm">Tu grimorio está vacío. Apunta una palabra o encuentra una en el grimorio del gremio.</p>
             <button type="button" onclick="setGrimView('guild')" class="section-primary-action btn-sm mt-4"><i class="gi gi-book-cover mr-1" aria-hidden="true"></i>Explorar el grimorio del gremio</button>
           </div>`;
+        } else if (activeGrimoireCollection && grimView === 'mine') {
+          const collection = GRIMOIRE_COLLECTIONS.find(item => item.id === activeGrimoireCollection);
+          grid.innerHTML = `<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted">
+            <p class="text-sm">Aún no tienes palabras de «${esc(collection ? collection.name : 'esta colección')}» en tu grimorio.</p>
+            <button type="button" onclick="setGrimView('guild')" class="section-primary-action btn-sm mt-4"><i class="gi gi-book-cover mr-1" aria-hidden="true"></i>Explorar las palabras del gremio</button>
+          </div>`;
+        } else if (activeGrimoireCollection) {
+          const collection = GRIMOIRE_COLLECTIONS.find(item => item.id === activeGrimoireCollection);
+          grid.innerHTML = `<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted text-sm">No hay palabras en «${esc(collection ? collection.name : 'esta colección')}» con esta selección.</div>`;
         } else {
           grid.innerHTML = '<div class="col-span-full text-center py-12 text-paper-muted dark:text-night-muted text-sm">No se encontraron palabras con esa búsqueda.</div>';
         }
