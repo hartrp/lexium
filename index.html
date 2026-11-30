@@ -493,7 +493,6 @@
     :root:not(.dark) .big-portrait { background: radial-gradient(circle at 50% 35%, #F3EAD3, #D9C9A3 80%); color: #8A7A5A; }
     .big-portrait img { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .big-portrait::after { content: ''; position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(6, 8, 15, 0.85)); pointer-events: none; }
-    .big-portrait-cls { position: absolute; left: 0.5rem; bottom: 0.45rem; z-index: 3; font-family: 'EB Garamond', Georgia, serif; font-size: 0.8rem; color: #CFC6B4; }
     @media (min-width: 640px) { .big-portrait { width: 15rem; height: 20rem; } }
     .medals-up { margin-top: -2.1rem !important; position: relative; z-index: 2; align-items: flex-end !important; }
     .medals-up .medal-mini { padding-bottom: 0.3rem; }
@@ -521,11 +520,53 @@
     .rule:has(> span.quote)::after { display: block !important; content: '◆'; flex: none; height: auto; background: none; color: var(--gold); font-size: 0.5rem; opacity: 0.75; }
     .char-head-e { flex-direction: column; align-items: center; text-align: center; gap: 0.25rem; }
     .char-name { font-size: 2.3rem; line-height: 1; color: var(--gold); }
+    .char-rpg-rank { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem; margin-top: 0.45rem; }
+    .char-rpg-badge { display: inline-flex; min-height: 1.65rem; align-items: center; gap: 0.35rem; padding: 0.25rem 0.55rem; border: 1px solid rgba(201, 162, 75, 0.48); background: linear-gradient(135deg, rgba(201, 162, 75, 0.12), rgba(201, 162, 75, 0.025)); color: #E8D596; font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.06em; }
+    .char-rpg-badge .gi { color: #E8C877; font-size: 0.92rem; }
+    .char-rpg-level { border-color: rgba(137, 159, 199, 0.52); background: linear-gradient(135deg, rgba(137, 159, 199, 0.12), rgba(137, 159, 199, 0.025)); color: #C4D0E6; }
+    .char-rpg-level .gi { color: #AFC1E0; }
     .big-portrait { width: 10.5rem; height: 15rem; }
     .gslot { width: 3.9rem !important; height: 3.9rem !important; }
     .gslot .gi, .gslot i { font-size: 1.9rem; }
     .char-doll { gap: 0.5rem 0.6rem !important; }
     @media (min-width: 640px) { .big-portrait { width: 15rem; height: 20rem; } .gslot { width: 4.8rem !important; height: 4.8rem !important; } .gslot .gi, .gslot i { font-size: 2.3rem; } .char-doll { gap: 0.6rem 1.2rem !important; } }
+    .sheet-level { max-width: 25rem; padding: 0.35rem 0.65rem; border: 1px solid rgba(201, 162, 75, 0.48); background: linear-gradient(90deg, rgba(201, 162, 75, 0.09), transparent 28%, transparent 72%, rgba(201, 162, 75, 0.09)); color: var(--gold); }
+    .xp-bar { height: 0.5rem; overflow: hidden; border-color: rgba(201, 162, 75, 0.55); background: rgba(201, 162, 75, 0.12); }
+    .xp-bar span { box-shadow: 0 0 8px rgba(232, 200, 119, 0.55); }
+    .char-doll { position: relative; isolation: isolate; padding: 1.1rem 0.65rem; border: 1px solid rgba(201, 162, 75, 0.58); background: radial-gradient(ellipse at center, rgba(201, 162, 75, 0.16), transparent 52%), linear-gradient(145deg, #192237, #090D17 72%); box-shadow: inset 0 0 0 4px #0B0F1A, inset 0 0 0 5px rgba(201, 162, 75, 0.28), 0 8px 18px rgba(10, 12, 20, 0.16); }
+    .char-doll::before { position: absolute; z-index: 0; inset: 0.42rem; border: 1px solid rgba(201, 162, 75, 0.2); content: ''; pointer-events: none; }
+    .char-doll > div { position: relative; z-index: 1; }
+    :root:not(.dark) .char-doll { background: radial-gradient(ellipse at center, rgba(232, 200, 119, 0.22), transparent 52%), linear-gradient(145deg, #655238, #302719 72%); box-shadow: inset 0 0 0 4px #3B3020, inset 0 0 0 5px rgba(232, 200, 119, 0.3), 0 8px 18px rgba(58, 45, 23, 0.2); }
+    .gslot { position: relative; aspect-ratio: 1; height: auto !important; min-height: 0; padding: 0.32rem 0.18rem 0.28rem; gap: 0.12rem; overflow: hidden; border-color: rgba(201, 162, 75, 0.52); background: linear-gradient(155deg, rgba(201, 162, 75, 0.09), transparent 48%), linear-gradient(180deg, #141B2E, #0B0F1A); box-shadow: inset 0 0 0 2px rgba(201, 162, 75, 0.08), 0 3px 8px rgba(0, 0, 0, 0.24); transition: background-color 140ms ease, border-color 140ms ease; }
+    :root:not(.dark) .gslot { border-color: rgba(232, 200, 119, 0.68); background: linear-gradient(155deg, rgba(232, 200, 119, 0.2), transparent 48%), linear-gradient(180deg, #655238, #3B3020); box-shadow: inset 0 0 0 2px rgba(232, 200, 119, 0.12), 0 3px 8px rgba(10, 8, 3, 0.25); }
+    .gslot.is-full { border-color: var(--r); box-shadow: inset 0 0 0 1px var(--r), inset 0 0 0 3px rgba(0, 0, 0, 0.15), 0 0 12px rgba(201, 162, 75, 0.12); }
+    .gslot.is-full::after { position: absolute; top: 0.18rem; right: 0.24rem; color: var(--r); content: '◆'; font-size: 0.35rem; line-height: 1; }
+    .gslot:not(.is-locked):hover { background: linear-gradient(155deg, rgba(232, 200, 119, 0.22), transparent 55%), linear-gradient(180deg, #1B2740, #0B0F1A); }
+    :root:not(.dark) .gslot:not(.is-locked):hover { background: linear-gradient(155deg, rgba(232, 200, 119, 0.32), transparent 55%), linear-gradient(180deg, #75613D, #3B3020); }
+    .gslot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .gslot-label { max-width: 100%; overflow: hidden; color: #C9B781; font-family: 'Cinzel', serif; font-size: 0.48rem; line-height: 1; letter-spacing: 0.04em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .gslot-art { display: flex; height: 1.85rem; align-items: center; justify-content: center; }
+    .gslot-art .gi, .gslot-art i { font-size: 1.55rem !important; }
+    .gslot-art > img, .gslot-art > span { max-width: 1.8rem; max-height: 1.8rem; }
+    .gslot-name { display: block; max-width: 100%; overflow: hidden; color: #F0E7D1; font-family: 'EB Garamond', Georgia, serif; font-size: 0.58rem; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
+    .gslot.is-locked { gap: 0.22rem; }
+    .gslot-lock-level { font-size: 0.58rem; line-height: 1; }
+    .big-portrait { border: 2px solid rgba(232, 200, 119, 0.82); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.85), 0 0 0 3px var(--cell), 0 0 0 5px rgba(201, 162, 75, 0.55), 0 9px 22px rgba(0, 0, 0, 0.32); }
+    .big-portrait::before { position: absolute; z-index: 1; inset: 0.42rem; border: 1px solid rgba(232, 200, 119, 0.5); content: ''; pointer-events: none; }
+    .medals-up { margin-top: 0.9rem !important; align-items: center !important; }
+    .medals-up .medal-mini { padding-bottom: 0; }
+    @media (max-width: 390px) {
+      .char-doll { grid-template-columns: 3.35rem 9.25rem 3.35rem !important; column-gap: 0.3rem !important; }
+      .char-doll > div[style*="grid-area:s"] { width: 3.35rem; }
+      .gslot { width: 3.35rem !important; }
+      .big-portrait { width: 9.25rem; height: 13.25rem; }
+    }
+    @media (max-width: 360px) {
+      .char-doll { grid-template-columns: 3rem 8.5rem 3rem !important; column-gap: 0.2rem !important; }
+      .char-doll > div[style*="grid-area:s"] { width: 3rem; }
+      .gslot { width: 3rem !important; }
+      .big-portrait { width: 8.5rem; height: 12rem; }
+    }
     .ab-card { justify-content: center; }
     .btn-gold { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border: 1px solid var(--gold); color: var(--gold); background: transparent; font-family: 'EB Garamond', Georgia, serif; font-size: 0.92rem; line-height: 1.2; }
     .btn-gold:hover:not(:disabled) { background: rgba(201, 162, 75, 0.1); }
@@ -597,6 +638,10 @@
     .guild-home-hero > * { position: relative; z-index: 1; }
     .dark .guild-home-hero { background: linear-gradient(120deg, rgba(201, 162, 75, 0.11), transparent 68%), var(--cell); }
     .guild-home-mark { display: flex; width: 3.5rem; height: 3.5rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 9999px; color: var(--gold); box-shadow: inset 0 0 0 4px var(--cell), inset 0 0 0 5px rgba(201, 162, 75, 0.22); }
+    .guild-home-count { display: flex; width: 4.1rem; height: 4.1rem; flex: none; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.48); border-radius: 50%; background: radial-gradient(circle, rgba(201, 162, 75, 0.12), transparent 72%), var(--cell); box-shadow: inset 0 0 0 4px var(--cell), inset 0 0 0 5px rgba(201, 162, 75, 0.16); }
+    .guild-arena { position: relative; isolation: isolate; overflow: hidden; background-image: linear-gradient(135deg, rgba(201, 162, 75, 0.1), transparent 42%); }
+    .guild-arena::before { position: absolute; z-index: 0; top: -6rem; right: -3rem; width: 13rem; height: 13rem; border: 1px solid rgba(201, 162, 75, 0.18); border-radius: 50%; box-shadow: 0 0 0 1rem rgba(201, 162, 75, 0.025), 0 0 0 2rem rgba(201, 162, 75, 0.02); content: ''; pointer-events: none; }
+    .guild-arena > * { position: relative; z-index: 1; }
     .guild-conquest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin-top: 1rem; }
     .guild-conquest-card { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 1rem 0.8rem; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(201, 162, 75, 0.045), transparent 48%), var(--cell); text-align: center; transition: border-color .18s ease, box-shadow .18s ease; }
     .guild-conquest-card:hover { border-color: rgba(201, 162, 75, 0.55); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); }
@@ -610,13 +655,25 @@
     .adventure-hero::after { position: absolute; top: -5rem; right: -3rem; width: 11rem; height: 11rem; border: 1px solid rgba(139, 154, 197, 0.3); border-radius: 50%; box-shadow: 0 0 0 1rem rgba(139, 154, 197, 0.045), 0 0 0 2rem rgba(139, 154, 197, 0.025); content: ''; pointer-events: none; }
     .adventure-hero > * { position: relative; z-index: 1; }
     .dark .adventure-hero { background: linear-gradient(120deg, rgba(111, 132, 180, 0.13), transparent 68%), linear-gradient(300deg, rgba(201, 162, 75, 0.06), transparent 60%), var(--cell); }
-    .member-card { position: relative; isolation: isolate; }
-    .member-card-self { position: absolute; z-index: 3; top: 0.55rem; right: 0.55rem; padding: 0.18rem 0.45rem; border: 1px solid rgba(201, 162, 75, 0.65); background: rgba(8, 12, 20, 0.78); color: #F3DE9A; font-size: 0.55rem; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
+    .member-card { position: relative; isolation: isolate; overflow: hidden; }
+    .member-card::before { position: absolute; z-index: 0; top: -5.5rem; left: 50%; width: 12rem; height: 12rem; border: 1px solid rgba(201, 162, 75, 0.16); border-radius: 50%; box-shadow: 0 0 0 0.8rem rgba(201, 162, 75, 0.025), 0 0 0 1.6rem rgba(201, 162, 75, 0.02); content: ''; transform: translateX(-50%); pointer-events: none; }
+    .member-card > * { position: relative; z-index: 1; }
+    .member-portrait-stage { position: relative; isolation: isolate; display: grid; width: 7rem; aspect-ratio: 1; place-items: center; margin: 0 auto 0.7rem; border: 1px solid rgba(201, 162, 75, 0.45); border-radius: 50%; background: radial-gradient(circle, rgba(201, 162, 75, 0.12), rgba(201, 162, 75, 0.025) 60%, transparent 72%); box-shadow: inset 0 0 0 0.35rem var(--cell), inset 0 0 0 0.42rem rgba(201, 162, 75, 0.18); }
+    .member-portrait-stage::before { position: absolute; inset: 0.6rem; border: 1px dashed rgba(201, 162, 75, 0.38); border-radius: 1rem; content: ''; transform: rotate(45deg); pointer-events: none; }
+    .member-card .member-portrait-stage .rank-icon { z-index: 1; width: 4.6rem; height: 4.6rem; margin: 0; font-size: 1.85rem; }
+    .member-card .member-portrait-stage .rank-icon.portrait { width: 5.25rem; height: 5.25rem; }
     .member-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem; margin-top: 0.6rem; }
     .member-card-meta span { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.4rem; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.56); color: var(--ink2); font-size: 0.62rem; line-height: 1.1; }
     .dark .member-card-meta span { background: rgba(8, 12, 20, 0.72); color: var(--night-muted); }
+    .member-card-meta .member-card-self { border-color: rgba(201, 162, 75, 0.58); background: rgba(201, 162, 75, 0.1); color: var(--gold); font-weight: 600; }
+    .dark .member-card-meta .member-card-self { background: rgba(201, 162, 75, 0.13); color: var(--gold); }
     .member-card-meta .member-card-level { border-color: rgba(201, 162, 75, 0.52); color: var(--gold); }
     .dark .member-card-meta .member-card-level { color: var(--gold); }
+    .member-card-gear { display: grid; justify-items: center; gap: 0.35rem; margin: 0.75rem auto 0; }
+    .member-card-gear-label { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink2); font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .dark .member-card-gear-label { color: var(--night-muted); }
+    .member-card-gear-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+    .member-card-gear-items > span { display: flex; width: 1.85rem; height: 1.85rem; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb, var(--gear-color) 58%, var(--line)); background: var(--cell); }
     .member-card-progress { max-width: 18rem; margin: 0.7rem auto 0; }
     .member-card-progress-copy { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--ink2); font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .dark .member-card-progress-copy { color: var(--night-muted); }
@@ -947,7 +1004,7 @@
     /* Fichas del gremio: retrato grande, el nombre manda y lo demás en «Ver más» */
     .member-card .rank-icon { width: 4.2rem; height: 4.2rem; font-size: 1.9rem; margin-bottom: 0.55rem; }
     .member-card .rank-icon.portrait { width: 5rem; height: 5rem; }
-    @media (max-width: 639px) { .member-card .rank-icon { width: 3.6rem; height: 3.6rem; font-size: 1.6rem; } .member-card .rank-icon.portrait { width: 4.4rem; height: 4.4rem; } }
+    @media (max-width: 639px) { .member-portrait-stage { width: 6rem; margin-bottom: 0.55rem; } .member-card .rank-icon { width: 3.6rem; height: 3.6rem; font-size: 1.6rem; } .member-card .rank-icon.portrait { width: 4.4rem; height: 4.4rem; } .member-card .member-portrait-stage .rank-icon { width: 4rem; height: 4rem; font-size: 1.55rem; } .member-card .member-portrait-stage .rank-icon.portrait { width: 4.45rem; height: 4.45rem; } }
     .member-more > summary { list-style: none; padding: 0.45rem 0.25rem 0.2rem; border-top: 1px solid var(--line); color: var(--ink2); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color .18s ease; }
     .member-more > summary:hover, .member-more[open] > summary { color: var(--gold); }
     .member-more > summary::-webkit-details-marker { display: none; }
@@ -961,6 +1018,7 @@
 
     /* En móvil la navegación baja al pie, al alcance del pulgar */
     @media (max-width: 639px) {
+      header { position: static !important; }
       header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--deep) !important; }
       header nav.app-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; overflow: hidden;
                            background: linear-gradient(180deg, var(--cell), var(--deep)); border-top: 1px solid var(--gold) !important;
@@ -4882,6 +4940,7 @@
     let charSlot = null; // hueco del muñeco que se ha pulsado
     let characterView = 'ficha';
     const SLOT_ICONS = { pluma: 'quill', amuleto: 'gem-pendant', capa: 'cape', anillo: 'diamond-ring', tintero: 'ink-swirl', marcapaginas: 'bookmark' };
+    const SLOT_SHORT_NAMES = { pluma: 'Pluma', amuleto: 'Amuleto', capa: 'Capa', anillo: 'Anillo', tintero: 'Tintero', marcapaginas: 'Marcapág.' };
     const RARITY_ORDER = ['común', 'raro', 'épico', 'legendario'];
 
     // Aura: la rareza del mejor objeto que lleva puesto (0 si nada; 2 raro, 3 épico, 4 legendario)
@@ -4945,14 +5004,16 @@
     function slotBox(key) {
       const me = currentUser ? guild[currentUser.id] : null;
       if (!slotOpen(key, me)) return `<div class="gslot is-locked" title="${esc(SLOTS[key])}: se abre en el nivel ${SLOT_LEVELS[key]}">
+          <span class="gslot-label">${esc(SLOT_SHORT_NAMES[key])}</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-          <span>nv ${SLOT_LEVELS[key]}</span></div>`;
+          <span class="gslot-lock-level">Nv. ${SLOT_LEVELS[key]}</span></div>`;
       const u = myItems().find(x => x.equipped && itemsById[x.item_id].slot === key);
       const it = uItem(u);
-      const tier = it ? RARITY_ORDER.indexOf(it.rarity) + 1 : 0;
       const color = it ? (RARITY[it.rarity] || RARITY['común']).color : '';
-      return `<button type="button" onclick="pickSlot('${key}')" class="plain gslot${it ? ' is-full' : ''}${charSlot === key ? ' is-open' : ''}" style="${it ? '--r:' + color : ''}" title="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-label="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}">
-          ${it ? art(it.image, it.icon, 'w-9 h-9', 'text-3xl', color) : `<i class="gi gi-${SLOT_ICONS[key]} text-2xl opacity-25"></i>`}
+      return `<button type="button" onclick="pickSlot('${key}')" class="plain gslot${it ? ' is-full' : ''}${charSlot === key ? ' is-open' : ''}" style="${it ? '--r:' + color : ''}" title="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-label="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-pressed="${charSlot === key}">
+          <span class="gslot-label">${esc(SLOT_SHORT_NAMES[key])}</span>
+          <span class="gslot-art">${it ? art(it.image, it.icon, 'w-9 h-9', 'text-3xl', color) : `<i class="gi gi-${SLOT_ICONS[key]} text-2xl opacity-25"></i>`}</span>
+          <span class="gslot-name">${it ? esc(it.name) : 'Vacío'}</span>
         </button>`;
     }
 
@@ -4997,10 +5058,14 @@
       const hero = `
         <div class="${box} ${profilePlateClass(p.id)}" ${profilePlateStyle(p.id)}>
           <div class="char-head char-head-e"><span class="word-title char-name">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'char-epi profile-epithet-line')}</div>
+          <div class="char-rpg-rank">
+            <span class="char-rpg-badge"><i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${esc(s.className || 'Sin clase')}</span>
+            <span class="char-rpg-badge char-rpg-level"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Nivel ${s.level}</span>
+          </div>
           <p class="text-center mt-3"><button type="button" onclick="setCharacterView('aspecto')" class="section-primary-action btn-sm"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar aspecto</button></p>
-          <div class="sheet-level mt-2"><span>Nivel ${s.level}</span><span class="xp-bar"><span style="width:${s.progress}%"></span></span><span class="opacity-70">XP</span></div>
+          <div class="sheet-level mt-2"><span>XP</span><span class="xp-bar"><span style="width:${s.progress}%"></span></span><span class="opacity-70">${Math.round(s.progress)}%</span></div>
           <p class="text-xs text-paper-muted dark:text-night-muted mt-1 text-center">${xpLine(s)}</p>
-          <div class="char-doll mt-4">
+          <div class="char-doll mt-5">
             <div style="grid-area:s1">${slotBox('pluma')}</div>
             <div style="grid-area:s2">${slotBox('anillo')}</div>
             <div style="grid-area:s3">${slotBox('marcapaginas')}</div>
@@ -5115,15 +5180,15 @@
         const earned = s.achievements.filter(Boolean).length;
         return `
         <div class="frame member-card ${profilePlateClass(p.id)} flex flex-col bg-paper-card dark:bg-night-card border ${me ? 'border-paper-accent/60 dark:border-night-accent/50' : 'border-paper-border dark:border-night-border'} p-3 sm:p-5" ${profilePlateStyle(p.id)}>
-          ${me ? '<span class="member-card-self">Tu personaje</span>' : ''}
           <div class="text-center flex-1">
-            ${portrait(p, s)}
+            <div class="member-portrait-stage">${portrait(p, s)}</div>
             <p class="word-title text-2xl sm:text-3xl text-paper-accent dark:text-night-accent leading-tight break-words">${esc(p.display_name)}</p>
             ${profileEpithetMarkup(p.id, 'quote text-sm leading-tight mt-0.5')}
             <div class="member-card-meta">
               <span><i class="gi gi-visored-helm" aria-hidden="true"></i>${esc(s.className || 'Sin clase')}</span>
               <span><i class="gi gi-scroll-unfurled" aria-hidden="true"></i>${esc(s.title.name)}</span>
               <span class="member-card-level"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Nivel ${s.level}</span>
+              ${me ? '<span class="member-card-self" title="Tu personaje" aria-label="Tu personaje"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Tú</span>' : ''}
             </div>
             <div class="member-card-progress">
               <div class="member-card-progress-copy"><span>Próximo nivel</span><span>${progress} %</span></div>
@@ -5165,9 +5230,9 @@
                   <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">El refugio de las palabras</p>
                   <h2 class="title-outline text-3xl sm:text-4xl leading-tight">La compañía</h2>
                   <p class="quote text-sm mt-1">Retratos, equipo y desafíos compartidos.</p>
-                  <button type="button" onclick="focusGuildDuels()" class="section-primary-action btn-sm mt-3"><i class="gi gi-crossed-swords" aria-hidden="true"></i> Ir a duelos</button>
+                  <button type="button" onclick="focusGuildDuels()" class="section-primary-action btn-sm mt-3"><i class="gi gi-crossed-swords" aria-hidden="true"></i> Ir a la Arena</button>
                 </div>
-                <span class="ml-auto shrink-0 text-center"><span class="word-title text-2xl text-paper-accent dark:text-night-accent">${people.length}</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">${people.length === 1 ? 'miembro' : 'miembros'}</span></span>
+                <span class="guild-home-count ml-auto"><span class="word-title text-2xl text-paper-accent dark:text-night-accent">${people.length}</span><span class="label-caps text-[8px] text-paper-muted dark:text-night-muted">${people.length === 1 ? 'miembro' : 'miembros'}</span></span>
               </div>
             </section>
             <section>
@@ -6297,13 +6362,13 @@
           <span class="word-title text-paper-accent dark:text-night-accent">${guild[p.id].prestige || 0} <span class="text-[10px] text-paper-muted dark:text-night-muted">prestigio</span></span>
         </li>`).join('');
       return `
-        <section id="guildDuels" class="frame bg-paper-card dark:bg-night-card border border-paper-accent/40 dark:border-night-accent/30 p-4 sm:p-5">
+        <section id="guildDuels" class="guild-arena frame bg-paper-card dark:bg-night-card border border-paper-accent/40 dark:border-night-accent/30 p-4 sm:p-5">
           <div class="flex items-center gap-3">
             <span class="guild-home-mark"><i class="gi gi-crossed-swords text-2xl" aria-hidden="true"></i></span>
             <div class="min-w-0">
               <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Honor y estrategia</p>
-              <h2 class="title-outline text-2xl sm:text-3xl leading-tight">Duelos del gremio</h2>
-              <p class="quote text-sm mt-1">Un reto amistoso, una apuesta y las mismas palabras para ambos.</p>
+              <h2 class="title-outline text-2xl sm:text-3xl leading-tight">Arena del gremio</h2>
+              <p class="quote text-sm mt-1">Duelos, prestigio y clasificación en un mismo lugar.</p>
             </div>
           </div>
           ${open ? `<div class="rule mt-5"><span class="quote text-xs">Retos por resolver</span></div><div class="space-y-3 mt-3">${open}</div>`
@@ -6520,8 +6585,10 @@
     function gearRow(userId) {
       const worn = userItems.filter(u => u.user_id === userId && u.equipped && itemsById[u.item_id]).map(uItem);
       if (worn.length === 0) return '';
-      return `<p class="flex items-center justify-center gap-2 mt-2.5">${worn.map(it =>
-        `<span title="${esc(it.name + ': ' + effectText(it))}">${art(it.image, it.icon, 'w-6 h-6', 'text-lg', (RARITY[it.rarity] || RARITY['común']).color)}</span>`).join('')}</p>`;
+      return `<div class="member-card-gear">
+        <span class="member-card-gear-label"><i class="gi gi-anvil" aria-hidden="true"></i>Equipo equipado</span>
+        <div class="member-card-gear-items">${worn.map(it => { const color = (RARITY[it.rarity] || RARITY['común']).color; return `<span style="--gear-color:${color}" title="${esc(it.name + ': ' + effectText(it))}">${art(it.image, it.icon, 'w-5 h-5', 'text-base', color)}</span>`; }).join('')}</div>
+      </div>`;
     }
 
     function renderBag() {
