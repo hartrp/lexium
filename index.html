@@ -1169,6 +1169,36 @@
       .shop-feature-copy { padding: 0.8rem; }
       .shop-feature-copy .shop-item-name { font-size: 1.2rem; }
     }
+
+    /* ===== Escritorio y tablet: más aire y tamaño; el móvil (<640px) queda intacto ===== */
+    @media screen and (min-width: 768px) {
+      html { font-size: 16.5px; }
+      header .app-header-bar.px-4, header nav.app-nav.px-4, header #rpgHud, main.px-4 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      main.py-6 { padding-top: 2rem; padding-bottom: 3rem; }
+      header nav.app-nav { gap: 1.75rem; }
+      header nav button[id^="tab-"]:not(.plain) { font-size: 0.8rem !important; }
+      label { font-size: 0.95rem !important; }
+      .label-caps { font-size: 0.88rem !important; }
+      input, textarea, select { font-size: 1rem !important; }
+      .app-header-actions button:not(#btnAddWord) { padding: 0.55rem !important; }
+      .app-brand-mark { width: 2.4rem; height: 2.4rem; }
+    }
+    @media screen and (min-width: 1024px) {
+      html { font-size: 17.5px; }
+      header .max-w-5xl, body > main.max-w-5xl, header #rpgHud.max-w-5xl { max-width: 76rem; }
+      header .app-header-bar.px-4, header nav.app-nav.px-4, header #rpgHud, main.px-4 { padding-left: 2rem; padding-right: 2rem; }
+      main.py-6 { padding-top: 2.5rem; padding-bottom: 4rem; }
+      #view-reverse { max-width: 48rem; }
+      #view-review { max-width: 44rem; }
+      .tome-book { max-width: 64rem !important; }
+      .bag-detail { max-width: 56rem; }
+      .shop-feature-copy .shop-item-description { font-size: 0.95rem; }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+    }
+    @media screen and (min-width: 1536px) {
+      html { font-size: 19px; }
+      header .max-w-5xl, body > main.max-w-5xl, header #rpgHud.max-w-5xl { max-width: 88rem; }
+    }
   </style>
 </head>
 <body class="bg-paper-light text-paper-ink dark:bg-night-bg dark:text-night-ink min-h-screen transition-colors duration-300 flex flex-col">
