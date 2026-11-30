@@ -545,6 +545,10 @@
     .char-doll > div.char-doll-slot-open { z-index: 31 !important; }
     #characterAppearanceContent { scroll-margin-top: 1rem; }
     .slot-picker { position: absolute; z-index: 40; bottom: calc(100% + 0.55rem); width: min(80vw, 23rem); max-height: min(42vh, 20rem); overflow: auto; padding: 0.8rem; border: 1px solid rgba(201, 162, 75, 0.72); background: var(--cell); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(201, 162, 75, 0.07); }
+    @media (max-width: 639px) {
+      .slot-picker { width: min(68vw, 16rem); max-height: min(30vh, 12rem); padding: 0.55rem; }
+      .slot-picker > .grid > .frame { padding: 0.55rem; }
+    }
     .char-slot-wrap--left .slot-picker { left: 0; }
     .char-slot-wrap--right .slot-picker { right: 0; }
     .slot-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.1rem; }
@@ -1051,32 +1055,35 @@
     .rpg-hud { display: none; }
     .rpg-hud.is-empty { display: none !important; }
     .rpg-hud-inner { min-width: 0; }
-    .rpg-hud-panel { padding: 0.55rem 0.65rem; border: 1px solid rgba(201, 162, 75, 0.38); border-radius: 0.85rem; background: linear-gradient(120deg, rgba(201, 162, 75, 0.08), var(--cell) 72%); }
-    .rpg-hud-identity { display: flex; min-width: 0; align-items: center; gap: 0.5rem; }
-    .rpg-hud-avatar { display: flex; width: 2rem; height: 2rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 50%; color: var(--gold); background: radial-gradient(circle at 35% 30%, rgba(201, 162, 75, 0.2), var(--deep) 72%); font-size: 1rem; }
-    .rpg-hud-player { flex: 1; min-width: 0; }
-    .rpg-hud-player strong, .rpg-hud-player small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .rpg-hud-player strong { color: var(--ink); font-size: 0.78rem; font-weight: 500; line-height: 1.1; }
-    .rpg-hud-player small { margin-top: 0.12rem; color: var(--ink2); font-size: 0.58rem; }
+    .rpg-hud-panel { padding: 0.3rem 0.45rem; border: 1px solid rgba(201, 162, 75, 0.38); border-radius: 0.72rem; background: linear-gradient(120deg, rgba(201, 162, 75, 0.08), var(--cell) 72%); }
+    .rpg-hud-line { display: flex; min-width: 0; align-items: center; gap: 0.35rem; }
+    .rpg-hud-identity { display: flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: 0.32rem; }
+    .rpg-hud-avatar { display: flex; width: 1.45rem; height: 1.45rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 50%; color: var(--gold); background: radial-gradient(circle at 35% 30%, rgba(201, 162, 75, 0.2), var(--deep) 72%); font-size: 0.78rem; }
+    .rpg-hud-player { flex: 0 1 auto; min-width: 0; max-width: 7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rpg-hud-player strong, .rpg-hud-player small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rpg-hud-player strong { color: var(--ink); font-size: 0.68rem; font-weight: 500; }
+    .rpg-hud-player small { margin-left: 0.15rem; color: var(--ink2); font-size: 0.52rem; }
     .dark .rpg-hud-player small { color: var(--night-muted); }
-    .rpg-hud-level { flex: none; padding: 0.28rem 0.42rem; border: 1px solid rgba(201, 162, 75, 0.5); color: var(--gold); font: 700 0.57rem 'Cinzel', serif; letter-spacing: 0.05em; }
-    .rpg-hud-progress-copy { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.42rem 0 0.2rem; color: var(--ink2); font-size: 0.57rem; }
-    .dark .rpg-hud-progress-copy { color: var(--night-muted); }
-    .rpg-hud-progress-copy strong { color: var(--gold); font-size: 0.6rem; font-weight: 600; white-space: nowrap; }
-    .rpg-hud-track { height: 0.32rem; overflow: hidden; border: 1px solid rgba(201, 162, 75, 0.38); background: var(--deep); }
+    .rpg-hud-level { flex: none; padding: 0.14rem 0.24rem; border: 1px solid rgba(201, 162, 75, 0.5); color: var(--gold); font: 700 0.5rem 'Cinzel', serif; letter-spacing: 0.025em; white-space: nowrap; }
+    .rpg-hud-progress { display: flex; flex: 1 1 2rem; min-width: 1.7rem; align-items: center; gap: 0.2rem; }
+    .rpg-hud-progress-value { flex: none; color: var(--gold); font-size: 0.55rem; font-weight: 600; white-space: nowrap; }
     .rpg-hud-track > span { display: block; height: 100%; background: linear-gradient(90deg, #927132, #f0d483); box-shadow: 0 0 7px rgba(232, 200, 119, 0.42); }
-    .rpg-hud-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.48rem; }
-    .rpg-hud-resources--single { grid-template-columns: 1fr; }
-    .rpg-hud-chip { display: flex; min-width: 0; min-height: 2.2rem; align-items: center; gap: 0.34rem; padding: 0.3rem 0.42rem; border: 1px solid rgba(201, 162, 75, 0.26); border-radius: 0.65rem; color: var(--ink); background: var(--deep); text-align: left; }
+    .rpg-hud-track { height: 0.24rem; flex: 1; min-width: 0.9rem; overflow: hidden; border: 1px solid rgba(201, 162, 75, 0.38); background: var(--deep); }
+    .rpg-hud-resources { display: flex; flex: none; align-items: center; gap: 0.12rem; margin: 0; }
+    .rpg-hud-chip { display: flex; min-width: 0; align-items: center; gap: 0.18rem; padding: 0.16rem 0.24rem; border: 1px solid rgba(201, 162, 75, 0.26); border-radius: 0.55rem; color: var(--ink); background: var(--deep); text-align: left; }
     .rpg-hud-chip > .gi { flex: none; color: var(--gold); font-size: 0.9rem; }
     .rpg-hud-chip--life > .gi { color: #d98a82; }
-    .rpg-hud-chip strong { color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.9rem; font-weight: 400; white-space: nowrap; }
-    .rpg-hud-chip small { color: var(--ink2); font-size: 0.56rem; white-space: nowrap; }
-    .dark .rpg-hud-chip small { color: var(--night-muted); }
-    .rpg-hud-chip-label { display: flex; min-width: 0; flex-direction: column; line-height: 1.1; }
-    .rpg-hud-chip-action { overflow: hidden; margin-left: auto; color: var(--ink2); font-size: 0.52rem; text-overflow: ellipsis; white-space: nowrap; }
-    .dark .rpg-hud-chip-action { color: var(--night-muted); }
+    .rpg-hud-chip strong { color: var(--gold); font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 0.72rem; font-weight: 400; white-space: nowrap; }
+    .rpg-hud-chip-label { display: inline-flex; min-width: 0; line-height: 1; }
+    .rpg-hud-chip small, .rpg-hud-chip-action { display: none; }
     .rpg-hud-chip:hover { border-color: rgba(201, 162, 75, 0.58); }
+    @media (max-width: 390px) {
+      .rpg-hud-line { gap: 0.2rem; }
+      .rpg-hud-avatar { width: 1.25rem; height: 1.25rem; font-size: 0.68rem; }
+      .rpg-hud-player small { display: none; }
+      .rpg-hud-chip { gap: 0.12rem; padding-inline: 0.18rem; }
+      .rpg-hud-chip > .gi { font-size: 0.78rem; }
+    }
     .character-mobile-prestige { display: none; }
 
     .app-header-actions { min-width: 0; }
@@ -1099,9 +1106,7 @@
       .app-header-actions button { min-width: 2rem; padding: 0.4rem !important; }
       .app-header-actions #btnAddWord { padding-inline: 0.55rem !important; }
       #btnBack { width: 2rem; height: 2rem; }
-      .rpg-hud { display: block; padding: 0 0.65rem 0.55rem; background: var(--deep); }
-      .rpg-hud-panel { padding: 0.48rem 0.52rem; border-radius: 0.72rem; }
-      .rpg-hud-chip { min-height: 2.05rem; padding-inline: 0.34rem; }
+      .rpg-hud { display: block; padding: 0 0.65rem 0.35rem; background: var(--deep); }
       .character-desktop-stats { display: none !important; }
       .character-mobile-prestige { display: flex; align-items: center; justify-content: center; gap: 0.35rem; margin-top: 0.8rem; color: var(--gold); font-size: 0.72rem; }
       header nav.app-nav { position: fixed; left: 0.55rem; right: 0.55rem; bottom: calc(env(safe-area-inset-bottom) + 0.4rem); z-index: 40; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.1rem; overflow: hidden !important;
@@ -1215,41 +1220,46 @@
 
     <section id="view-glossary" class="hidden space-y-5">
       <div id="grimTabs" class="no-print"></div>
-      <div class="no-print grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap gap-2 sm:gap-3">
-        <div class="relative col-span-2 flex-1 sm:basis-full lg:basis-0 lg:min-w-[16rem]">
+      <div class="no-print space-y-2">
+        <div class="relative">
           <input type="text" id="glossarySearch" oninput="renderGlossary()" placeholder="Busca por palabra culta o por idea llana (ej: 'oscuro', 'triste', 'atardecer')..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none focus:ring-2 focus:ring-paper-ink/20 dark:focus:ring-night-ink/20" />
           <i class="gi gi-magnifying-glass absolute left-3.5 top-3.5 text-sm text-paper-muted dark:text-night-muted"></i>
         </div>
 
-        <select id="glossaryAuthorFilter" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
-          <option value="all">Todos los autores</option>
-          <option value="mine">Solo mi grimorio</option>
-        </select>
+        <details class="grimorio-filters rounded-2xl border border-paper-border dark:border-night-border bg-paper-card dark:bg-night-card">
+          <summary class="cursor-pointer px-4 py-2.5 text-xs text-paper-muted dark:text-night-muted">Filtros y orden</summary>
+          <div class="grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap gap-2 sm:gap-3 px-2 pb-2">
+            <select id="glossaryAuthorFilter" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
+              <option value="all">Todos los autores</option>
+              <option value="mine">Solo mi grimorio</option>
+            </select>
 
-        <select id="glossaryToneFilter" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
-          <option value="Todas">Todas las atmósferas</option>
-          <option value="Gótico / Sombrío">Gótico / Sombrío</option>
-          <option value="Naturaleza / Sensorial">Naturaleza / Sensorial</option>
-          <option value="Psicológico / Emocional">Psicológico / Emocional</option>
-          <option value="Arcaísmo / Histórico">Arcaísmo / Histórico</option>
-          <option value="Cultismo / Precisión">Cultismo / Precisión</option>
-        </select>
+            <select id="glossaryToneFilter" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
+              <option value="Todas">Todas las atmósferas</option>
+              <option value="Gótico / Sombrío">Gótico / Sombrío</option>
+              <option value="Naturaleza / Sensorial">Naturaleza / Sensorial</option>
+              <option value="Psicológico / Emocional">Psicológico / Emocional</option>
+              <option value="Arcaísmo / Histórico">Arcaísmo / Histórico</option>
+              <option value="Cultismo / Precisión">Cultismo / Precisión</option>
+            </select>
 
-        <select id="glossaryMark" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
-          <option value="all">Con o sin marcas</option>
-          <option value="fav">Mis favoritas</option>
-          <option value="used">Mis palabras ya usadas</option>
-          <option value="unused">Mis palabras sin usar</option>
-        </select>
+            <select id="glossaryMark" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
+              <option value="all">Con o sin marcas</option>
+              <option value="fav">Mis favoritas</option>
+              <option value="used">Mis palabras ya usadas</option>
+              <option value="unused">Mis palabras sin usar</option>
+            </select>
 
-        <select id="glossarySort" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
-          <option value="recent">Más recientes</option>
-          <option value="liked">Más queridas</option>
-          <option value="oldest">Más antiguas</option>
-          <option value="hard">Las que más fallo</option>
-          <option value="az">A → Z</option>
-          <option value="za">Z → A</option>
-        </select>
+            <select id="glossarySort" onchange="renderGlossary()" class="px-4 py-2.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm focus:outline-none">
+              <option value="recent">Más recientes</option>
+              <option value="liked">Más queridas</option>
+              <option value="oldest">Más antiguas</option>
+              <option value="hard">Las que más fallo</option>
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+            </select>
+          </div>
+        </details>
       </div>
 
       <div id="wordOfDayPanel"></div>
@@ -2228,14 +2238,18 @@
       hud.setAttribute('aria-label', `${name}, ${className}, nivel ${stats.level}, ${stats.atMax ? 'nivel máximo' : Math.round(progress) + ' % de experiencia'}, ${stats.gold.toLocaleString('es')} de oro${lifeReady && stats.life ? `, ${stats.life.hearts} de ${LIFE.hearts} de vida` : ''}`);
       hud.innerHTML = `<div class="rpg-hud-inner">
         <div class="rpg-hud-panel">
-          <div class="rpg-hud-identity">
-            <span class="rpg-hud-avatar" aria-hidden="true"><i class="gi gi-${emblem(stats)}"></i></span>
-            <span class="rpg-hud-player"><strong>${esc(name)}</strong><small>${esc(className)}</small></span>
-            <span class="rpg-hud-level">Nivel ${stats.level}</span>
+          <div class="rpg-hud-line">
+            <div class="rpg-hud-identity" title="${esc(name)} · ${esc(className)}">
+              <span class="rpg-hud-avatar" aria-hidden="true"><i class="gi gi-${emblem(stats)}"></i></span>
+              <span class="rpg-hud-player"><strong>${esc(name)}</strong><small> · ${esc(className)}</small></span>
+              <span class="rpg-hud-level">Nv. ${stats.level}</span>
+            </div>
+            <div class="rpg-hud-progress" role="progressbar" aria-label="Progreso al siguiente nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${stats.atMax ? 100 : Math.round(progress)}">
+              <div class="rpg-hud-track"><span style="width:${stats.atMax ? 100 : progress}%"></span></div>
+              <strong class="rpg-hud-progress-value">${stats.atMax ? 'Máx.' : Math.round(progress) + '%'}</strong>
+            </div>
+            <div class="rpg-hud-resources">${life}${gold}</div>
           </div>
-          <div class="rpg-hud-progress-copy"><span>Progreso al siguiente nivel</span><strong>${stats.atMax ? 'Máximo' : Math.round(progress) + ' %'}</strong></div>
-          <div class="rpg-hud-track" role="progressbar" aria-label="Experiencia del personaje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${stats.atMax ? 100 : Math.round(progress)}"><span style="width:${stats.atMax ? 100 : progress}%"></span></div>
-          <div class="rpg-hud-resources${life ? '' : ' rpg-hud-resources--single'}">${life}${gold}</div>
         </div>
       </div>`;
     }
@@ -2413,6 +2427,7 @@
     function switchTab(tab, options = {}) {
       const tabs = ['glossary', 'reverse', 'review', 'character', 'bag', 'guild', 'adventure', 'dm'];
       if (!tabs.includes(tab) || (tab === 'dm' && !isDM())) return;
+      const previousTab = currentTab;
       if (!options.fromBack && tab !== currentTab) {
         appTabHistory.push(currentTab);
         if (appTabHistory.length > 30) appTabHistory.shift();
@@ -2441,6 +2456,7 @@
       if (tab === 'character') { renderCharacter(); markEpithetsSeen(); }
       if (tab === 'dm') renderDM();
       updateBackButton();
+      if (tab !== previousTab) window.scrollTo(0, 0);
     }
 
     // ---------- EXPERIENCIA, CLASES, NIVELES Y LOGROS ----------
@@ -4285,17 +4301,23 @@
               const cosmetics = Object.entries(PROFILE_COSMETICS).filter(([, c]) => c.slot === slot.id);
               const owned = profileCosmeticsOwned(currentUser.id, slot.id);
               const current = equippedProfileCosmetic(currentUser.id, slot.id);
-              const choices = cosmetics.map(([id, info]) => {
-                const ownedItem = owned.find(o => o.id === id);
+              const ownedCosmetics = cosmetics.filter(([id]) => owned.some(item => item.id === id));
+              const lockedCosmetics = slot.id === 'plate' ? [] : cosmetics.filter(([id]) => !owned.some(item => item.id === id));
+              const renderChoice = ([id, info], ownedItem) => {
                 return `<div class="flex items-center gap-3 border border-paper-border dark:border-night-border p-3">
                   ${profileCosmeticPreview(slot.id, id)}
                   <span class="flex-1 min-w-0"><span class="block text-sm">${esc(info.name)}</span><span class="block text-[10px] text-paper-muted dark:text-night-muted">${ownedItem ? esc(ownedItem.source === 'adviento' ? 'Del calendario de adviento' : ownedItem.source === 'tienda' ? 'De la tienda' : 'Recompensa especial') : esc(profileCosmeticUnlockText(slot.id, id))}</span></span>
                   ${ownedItem ? current === id ? '<span class="text-[10px] text-paper-muted dark:text-night-muted">Equipado</span>' : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
                 </div>`;
-              }).join('');
+              };
+              const choices = ownedCosmetics.map(entry => renderChoice(entry, owned.find(item => item.id === entry[0]))).join('');
+              const lockedChoices = lockedCosmetics.map(entry => renderChoice(entry, null)).join('');
               return `<section><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mb-2"><i class="gi gi-${slot.icon} mr-1"></i>${esc(slot.name)}</p>
                 <button type="button" onclick="equipProfileCosmetic('${slot.id}', '')" class="plain text-xs text-paper-muted dark:text-night-muted mb-2"${current ? '' : ' disabled'}>Quitar</button>
-                ${choices || '<p class="text-xs text-paper-muted dark:text-night-muted">Aún no hay diseños.</p>'}
+                ${choices || (slot.id === 'plate'
+                  ? `<div class="text-center"><p class="text-xs text-paper-muted dark:text-night-muted">Sin fondos todavía.</p><button type="button" onclick="openBackgroundShop()" class="section-primary-action btn-sm mt-2">Ver tienda de fondos</button></div>`
+                  : `<p class="text-xs text-paper-muted dark:text-night-muted">${lockedCosmetics.length ? 'Aún no tienes ninguno.' : 'Aún no hay diseños.'}</p>`)}
+                ${lockedChoices ? `<details class="mt-2"><summary class="cursor-pointer text-xs text-paper-muted dark:text-night-muted">Por ganar (${lockedCosmetics.length})</summary><div class="space-y-2 mt-2">${lockedChoices}</div></details>` : ''}
               </section>`;
             }).join('')}
           </div>
@@ -6987,6 +7009,12 @@
       bagShopCategory = category;
       renderBag();
       updateBackButton();
+    }
+
+    function openBackgroundShop() {
+      bagView = 'shop';
+      bagShopCategory = 'backgrounds';
+      switchTab('bag');
     }
 
     // Precio de la tienda para una persona (con su descuento) y lo que le dan al vender
