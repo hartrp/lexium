@@ -172,7 +172,7 @@
 
     /* Impresión o PDF: solo las fichas del grimorio, en tinta sobre blanco */
     @media print {
-      header, #ranksPanel, #dungeonStrip, #dailyPanel, #toast, #authView, #addModal, #settingsModal, #tonesModal, #view-reverse, #view-review, #view-character, #view-bag, #view-guild, #view-advent, #view-dm, #dmBossModal, #dmItemModal, #lootModal, #tradeModal, #helpModal, #welcomeModal, #notifModal, #newsModal, .no-print, .ribbon-wrap { display: none !important; }
+      header, #ranksPanel, #dungeonStrip, #dailyPanel, #toast, #authView, #addModal, #settingsModal, #tonesModal, #view-reverse, #view-review, #view-character, #view-bag, #view-guild, #view-adventure, #view-dm, #dmBossModal, #dmItemModal, #lootModal, #tradeModal, #helpModal, #welcomeModal, #notifModal, #newsModal, .no-print, .ribbon-wrap { display: none !important; }
       html { font-size: 12px; }
       body::before { display: none !important; }
       body, #view-glossary article { background: #fff !important; background-image: none !important; color: #000 !important; }
@@ -562,6 +562,12 @@
     .guild-view-tabs { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.25rem 0 0.4rem; scrollbar-width: thin; }
     .guild-view-tab { flex: 0 0 auto; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; font-size: 0.72rem; white-space: nowrap; }
     .guild-view-tab[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 75, 0.1); }
+    .guild-view-tabs--guild { gap: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 0.5rem; }
+    .guild-view-tabs--guild .guild-view-tab { padding: 0.55rem 0.1rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; opacity: 0.7; }
+    .guild-view-tabs--guild .guild-view-tab[aria-pressed="true"] { border-bottom-color: var(--gold); color: var(--gold); background: transparent; opacity: 1; }
+    .guild-home-hero { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(201, 162, 75, 0.12), transparent 68%), var(--cell); }
+    .dark .guild-home-hero { background: linear-gradient(120deg, rgba(201, 162, 75, 0.09), transparent 68%), var(--cell); }
+    .guild-home-mark { display: flex; width: 3.5rem; height: 3.5rem; flex: none; align-items: center; justify-content: center; border: 1px solid rgba(201, 162, 75, 0.55); border-radius: 9999px; color: var(--gold); box-shadow: inset 0 0 0 4px var(--cell), inset 0 0 0 5px rgba(201, 162, 75, 0.22); }
     .shop-item .bag-cell { width: 3rem; cursor: default; }
     .shop-item-name { font-size: 0.95rem; line-height: 1.15; }
     .shop-item .btn-gold { margin-top: auto; }
@@ -634,6 +640,27 @@
     .duel-rank-n { font-size: 0.85rem; line-height: 1.1; text-align: center; }
     .duel-crown { position: absolute; top: -0.5rem; left: 50%; transform: translateX(-50%); color: #E3C987; font-size: 0.9rem; }
     .duel-mini-shield { width: 2.6rem; height: 2.9rem; } .duel-mini-shield .medal-v { font-size: 1.2rem; }
+    .duel-leaderboard { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .duel-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0.5rem; max-width: 34rem; margin: 1rem auto 0; }
+    .duel-podium-place { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.75rem 0.35rem; border: 1px solid var(--line); background: var(--cell); text-align: center; }
+    .duel-podium-place[data-rank="1"] { grid-column: 2; grid-row: 1; padding-bottom: 1rem; border-color: rgba(201, 162, 75, 0.75); background: linear-gradient(180deg, rgba(201, 162, 75, 0.16), var(--cell)); }
+    .duel-podium-place[data-rank="2"] { grid-column: 1; grid-row: 2; }
+    .duel-podium-place[data-rank="3"] { grid-column: 3; grid-row: 2; }
+    .duel-podium-place.is-you { box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.55); }
+    .duel-podium--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 24rem; }
+    .duel-podium--two .duel-podium-place[data-rank="1"] { grid-column: 2; grid-row: 1; }
+    .duel-podium--two .duel-podium-place[data-rank="2"] { grid-column: 1; grid-row: 1; }
+    .duel-podium--one { grid-template-columns: 1fr; max-width: 12rem; }
+    .duel-podium--one .duel-podium-place[data-rank="1"] { grid-column: 1; grid-row: 1; }
+    .duel-podium-label { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+    .duel-podium-place[data-rank="1"] .duel-podium-label, .duel-podium-score { color: var(--gold); }
+    .duel-podium-name { max-width: 100%; overflow-wrap: anywhere; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1rem; line-height: 1.05; }
+    .duel-podium-score { display: flex; align-items: baseline; gap: 0.25rem; font-size: 0.8rem; }
+    .duel-ladder { max-width: 34rem; margin: 0.75rem auto 0; border-top: 1px solid var(--line); }
+    .duel-ladder-row { display: grid; grid-template-columns: 2rem auto minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.2rem; border-bottom: 1px solid var(--line); font-size: 0.82rem; }
+    .duel-ladder-rank { color: var(--ink2); font-variant-numeric: tabular-nums; }
+    .duel-ladder-row.is-you { color: var(--gold); }
+    @media (max-width: 380px) { .duel-podium { gap: 0.3rem; } .duel-podium-place { padding-right: 0.2rem; padding-left: 0.2rem; } .duel-podium-name { font-size: 0.88rem; } }
     .duel-new { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--line); background: var(--cell); }
     .dark .duel-new { border-color: #2A3350; }
     .duel-pick { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.6rem; }
@@ -658,6 +685,11 @@
     .duel-row-p.is-win { opacity: 1; color: #E3C987; }
     .duel-score { font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.2rem; }
     .duel-res { font-size: 0.75rem; color: #9AA0B4; min-width: 3.5rem; text-align: right; }
+    .guild-duel-detail { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+    .guild-duel-detail > summary { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; list-style: none; font-size: 0.82rem; }
+    .guild-duel-detail > summary::-webkit-details-marker { display: none; }
+    .guild-duel-detail > summary::after { content: '+'; margin-left: auto; font-size: 1rem; color: var(--gold); }
+    .guild-duel-detail[open] > summary::after { content: '−'; }
     /* Filtro dentro de mi grimorio */
     .grim-chip { padding: 0.3rem 0.8rem; border: 1px solid var(--line); font-size: 0.85rem; background: transparent; }
     .grim-chip.is-on { border-color: var(--gold); color: var(--gold); }
@@ -914,6 +946,9 @@
         <button onclick="openAddModal()" class="px-3.5 py-2 rounded-md bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg text-xs sm:text-sm font-medium hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
           <i class="gi gi-quill-ink text-base"></i> <span class="hidden sm:inline">Apuntar palabra</span>
         </button>
+        <button onclick="switchTab('reverse')" title="Magia inversa: buscar palabras desde una idea" aria-label="Magia inversa" class="p-2 rounded-md border border-paper-border dark:border-night-border hover:bg-paper-card dark:hover:bg-night-card transition">
+          <i class="gi gi-crystal-ball"></i>
+        </button>
         
         <button onclick="switchTab('dm')" id="btnDM" title="Panel de máster" class="hidden p-2 rounded-md border border-paper-border dark:border-night-border">
           <i class="gi gi-castle"></i>
@@ -938,9 +973,6 @@
         <i class="gi gi-book-cover"></i><span>Grimorio</span>
         <span id="glossaryCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-paper-card dark:bg-night-card">0</span>
       </button>
-      <button onclick="switchTab('reverse')" id="tab-reverse" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="gi gi-crystal-ball"></i><span>Magia<span class="tab-long"> inversa</span></span>
-      </button>
       <button onclick="switchTab('review')" id="tab-review" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
         <i class="gi gi-target-dummy"></i><span>Entren<span class="tab-long">amient</span>o</span>
       </button>
@@ -952,6 +984,9 @@
       </button>
       <button onclick="switchTab('guild')" id="tab-guild" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
         <i class="gi gi-tavern-sign"></i><span>Gremio</span>
+      </button>
+      <button onclick="switchTab('adventure')" id="tab-adventure" class="py-2.5 border-b-2 border-transparent text-paper-muted dark:text-night-muted hover:text-paper-ink dark:hover:text-night-ink whitespace-nowrap transition flex items-center gap-1.5">
+        <i class="gi gi-crossed-swords"></i><span>Aventuras</span>
       </button>
       <button onclick="switchTab('dm')" id="tab-dm" class="hidden">
         <i class="gi gi-castle"></i><span>Máster</span>
@@ -1042,8 +1077,8 @@
       <div id="guildPanel" class="space-y-5"></div>
     </section>
 
-    <section id="view-advent" class="hidden">
-      <div id="adventPanel" class="space-y-5 max-w-3xl mx-auto"></div>
+    <section id="view-adventure" class="hidden">
+      <div id="adventurePanel" class="space-y-5"></div>
     </section>
 
     <section id="view-dm" class="hidden">
@@ -2056,7 +2091,7 @@
     function switchTab(tab) {
       updateSeasonBanner();
       currentTab = tab;
-      ['glossary', 'reverse', 'review', 'character', 'bag', 'guild', 'advent', 'dm'].forEach(t => {
+      ['glossary', 'reverse', 'review', 'character', 'bag', 'guild', 'adventure', 'dm'].forEach(t => {
         if (t === 'dm') document.getElementById('btnDM').classList.toggle('hidden', !isDM());
         if (t === 'dm' && !isDM()) { document.getElementById('view-dm').classList.add('hidden'); document.getElementById('tab-dm').className = 'hidden'; return; }
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
@@ -2070,7 +2105,7 @@
       });
       if (tab === 'review') renderReview();
       if (tab === 'guild') renderGuild();
-      if (tab === 'advent') renderAdventView();
+      if (tab === 'adventure') renderAdventure();
       if (tab === 'bag') renderBag();
       if (tab === 'character') { renderCharacter(); markEpithetsSeen(); }
       if (tab === 'dm') renderDM();
@@ -2689,6 +2724,7 @@
       const c = pendingCounts();
       setBadge('tab-bag', c.bag);
       setBadge('tab-guild', c.guild);
+      setBadge('tab-adventure', c.advent);
       setBadge('tab-character', c.attrs + c.epithets);
       setBadge('tab-review', c.train);
       setBadge('btnNotifs', c.bag + c.guild + c.attrs + c.train + (c.advent ? 1 : 0));
@@ -2704,7 +2740,7 @@
       const left = me.attrBudget - me.attrSpent;
       const pending = [
         c.epithets ? row('laurel-crown', c.epithets === 1 ? `Has ganado un epíteto: «${esc(epithetText(newEpithets()[0].id, currentUser.id))}».` : `Has ganado ${c.epithets} epítetos nuevos.`, 'character', 'Ir a tu personaje') : '',
-        c.advent ? row('present', c.advent === 1 ? 'Tienes una casilla del calendario de adviento por abrir.' : `Tienes ${c.advent} casillas del calendario de adviento por abrir.`, 'advent', 'Abrir calendario') : '',
+        c.advent ? row('present', c.advent === 1 ? 'Tienes una casilla del calendario de adviento por abrir.' : `Tienes ${c.advent} casillas del calendario de adviento por abrir.`, 'adventure', 'Abrir calendario') : '',
         c.chests ? row('locked-chest', c.chests === 1 ? 'Tienes un cofre por abrir.' : `Tienes ${c.chests} cofres por abrir.`, 'bag', 'Ir al zurrón') : '',
         c.offers ? row('swap-bag', c.offers === 1 ? 'Te han hecho una oferta de intercambio.' : `Te han hecho ${c.offers} ofertas de intercambio.`, 'bag', 'Ir al zurrón') : '',
         newGuildWords().length ? row('quill-ink', newGuildWords().length === 1 ? 'Hay una palabra nueva en el grimorio del gremio.' : `Hay ${newGuildWords().length} palabras nuevas en el grimorio del gremio.`, 'glossary', 'Verlas') : '',
@@ -2727,7 +2763,12 @@
       document.getElementById('notifModal').classList.add('hidden');
       document.getElementById('notifModal').classList.remove('flex');
     }
-    function notifGo(tab) { closeNotifs(); if (tab === 'glossary') { setGrimView('guild'); } switchTab(tab); }
+    function notifGo(tab) {
+      closeNotifs();
+      if (tab === 'glossary') setGrimView('guild');
+      if (tab === 'adventure') { openAdventureTab('calendario'); return; }
+      switchTab(tab);
+    }
     async function notifRefresh() {
       await reloadFromCloud(true);
       document.getElementById('notifBody').innerHTML = notifContent();
@@ -3158,7 +3199,7 @@
           ${teaser}`;
     }
 
-    // Panel completo de la mazmorra, en la pestaña Gremio
+    // Panel completo de la mazmorra, en Aventuras
     function dungeonPanel() {
       if (!dungeon) return '';
       const people = Object.values(profiles).sort((a, b) => (guild[b.id]?.damage || 0) - (guild[a.id]?.damage || 0));
@@ -3209,7 +3250,6 @@
               </li>`;
             }).join('')}
           </ul>
-          ${relicsBlock()}
           ${fallen ? `<div class="rule mt-6"><span class="quote text-xs">Jefes caídos</span></div><ul class="mt-3 space-y-1.5 max-w-md mx-auto">${fallen}</ul>` : ''}
           <p class="text-xs text-paper-muted dark:text-night-muted mt-5 text-center">Apuntar palabras, entrenar y recibir me gusta hace daño al jefe actual. No hay plazo, y el daño que sobra al derrotarlo no pasa al siguiente.</p>
         </div>`;
@@ -3477,7 +3517,7 @@
         if (!b) return;
         const chest = guild[me].chests.some(c => c.tier === 'boss' || c.loot);
         items.push({ icon: 'crossed-swords', big: true, text: `¡Ha caído ${b.name}!${r.defeated_by ? ' El golpe de gracia fue ' + (r.defeated_by === me ? 'tuyo' : 'de ' + authorName(r.defeated_by)) + '.' : ''}${chest ? ' Tienes su cofre en el zurrón.' : ''}`,
-          buttons: chest ? [[`newsGo('bag')`, 'Ir al zurrón', true]] : [[`newsGo('guild')`, 'Ver la mazmorra']] });
+          buttons: chest ? [[`newsGo('bag')`, 'Ir al zurrón', true]] : [[`newsGo('adventure')`, 'Ver la mazmorra']] });
       });
       fresh.filter(k => k.startsWith('season:')).forEach(k => {
         const se = SEASONS.find(s => s.id === k.slice(7));
@@ -3575,7 +3615,8 @@
     let bagFilter = 'all'; // 'all', un hueco o 'consumable'
     let bagSel = null;     // unidad (user_items.id) cuya ficha está abierta
     let bagShopCategory = 'equipment';
-    let guildView = 'resumen';
+    let guildView = 'miembros';
+    let adventureView = 'mazmorra';
     const LOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
     function seenItemsKey() { return 'lexium-seen-items-' + currentUser.id; }
     function seenItems() { try { const v = JSON.parse(localStorage.getItem(seenItemsKey())); return Array.isArray(v) ? new Set(v) : null; } catch (e) { return null; } }
@@ -4324,7 +4365,7 @@
         <div class="${box} flex items-center gap-3">
           <i class="gi gi-${se.icon} text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
           <p class="flex-1 min-w-0 text-sm leading-relaxed"><strong class="font-medium">${esc(se.name)}.</strong> ${esc(text)}</p>
-          <button onclick="switchTab('${se.advent.on ? 'advent' : 'guild'}')" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border whitespace-nowrap">${upcoming ? 'Ver calendario' : se.advent.on ? 'Abrir calendario' : 'Ir al gremio'}</button>
+          <button onclick="openAdventureTab('${se.advent.on ? 'calendario' : 'temporada'}')" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border whitespace-nowrap">${upcoming ? 'Ver calendario' : se.advent.on ? 'Abrir calendario' : 'Ver temporada'}</button>
         </div>`;
     }
     function seasonBlock() {
@@ -4358,7 +4399,7 @@
           <div class="frame bg-paper-light/50 dark:bg-night-bg/50 border border-paper-border dark:border-night-border p-4 mt-5 flex items-center gap-3">
             <i class="gi gi-present text-2xl text-paper-accent dark:text-night-accent"></i>
             <p class="flex-1 min-w-0 text-sm">El calendario de adviento guarda ${days.length} regalos para esta temporada.</p>
-            <button onclick="switchTab('advent')" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border whitespace-nowrap">Abrir calendario</button>
+            <button onclick="openAdventureTab('calendario')" class="px-3 py-1.5 rounded-xl text-xs border border-paper-border dark:border-night-border whitespace-nowrap">Abrir calendario</button>
           </div>` : '';
       const coll = seasonCollections().find(c => c.season === se.id);
       const have = currentUser ? sealedMap(currentUser.id) : new Map();
@@ -4898,43 +4939,35 @@
       panel.innerHTML = hero + epi + attrsBlock() + bookBlock() + frameChooser() + profileCosmeticChooser() + classChooser() + achievementsLegend();
     }
 
-    function guildSummaryBlock() {
-      const members = Object.keys(profiles).length;
-      const myStats = guild[currentUser.id];
-      const boss = dungeon && dungeon.boss ? `${dungeon.boss.name} · ${Math.max(0, dungeon.boss.hp - dungeon.dealt).toLocaleString('es')} de vida` : 'Mazmorra conquistada';
-      const season = activeSeason();
-      const mission = missionFor(weekKey(Date.now()));
-      const progress = mission ? missionProgress(mission) : null;
-      const recent = chronicle(3);
+    function guildConquestsBlock() {
+      const fallen = [...dungeonRows].sort((a, b) => a.boss - b.boss).map(r => {
+        const boss = bossAt(r.boss);
+        if (!boss) return '';
+        const when = new Date(r.defeated_at);
+        const date = isNaN(when) ? '' : when.toLocaleDateString('es-ES');
+        return `<li class="flex items-center gap-3 py-2 border-b border-paper-border/50 dark:border-night-border/50 last:border-0">
+          ${art(boss.image, boss.icon, 'w-8 h-8 opacity-80', 'text-2xl text-paper-accent dark:text-night-accent')}
+          <span class="flex-1 min-w-0"><span class="word-title text-lg">${esc(boss.name)}</span><span class="block text-xs text-paper-muted dark:text-night-muted">Mazmorra${r.defeated_at ? ' · ' + esc(date) : ''}</span></span>
+          <i class="gi gi-trophy-cup text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
+        </li>`;
+      }).filter(Boolean).join('');
+      const seasonal = SEASONS.filter(se => se.boss && seasonState(se).defeated).map(se => `
+        <li class="flex items-center gap-3 py-2 border-b border-paper-border/50 dark:border-night-border/50 last:border-0">
+          <i class="gi gi-${se.icon} w-8 text-center text-2xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
+          <span class="flex-1 min-w-0"><span class="word-title text-lg">${esc(se.boss.name)}</span><span class="block text-xs text-paper-muted dark:text-night-muted">Temporada · ${esc(se.name)}</span></span>
+          <i class="gi gi-trophy-cup text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
+        </li>`).join('');
       return `
         <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-4 sm:p-5">
-          <div class="flex flex-wrap items-end justify-between gap-2">
-            <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Vista rápida</p><h2 class="title-outline text-2xl">El gremio</h2></div>
-            <p class="text-xs text-paper-muted dark:text-night-muted">${members} ${members === 1 ? 'miembro' : 'miembros'} · ${Math.round(myStats.week || 0)} XP esta semana</p>
-          </div>
-          <div class="grid sm:grid-cols-3 gap-2 mt-4">
-            <button type="button" onclick="setGuildView('mazmorra')" class="text-left border border-paper-border dark:border-night-border p-3 hover:border-paper-accent dark:hover:border-night-accent">
-              <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Mazmorra</span><span class="block word-title text-lg mt-1">${esc(boss)}</span>
-            </button>
-            <button type="button" onclick="setGuildView('retos')" class="text-left border border-paper-border dark:border-night-border p-3 hover:border-paper-accent dark:hover:border-night-accent">
-              <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">${season ? 'Temporada' : 'Reto de la semana'}</span>
-              <span class="block word-title text-lg mt-1">${esc(season ? season.name : mission ? mission.name : 'Sin reto activo')}</span>
-              <span class="text-xs text-paper-muted dark:text-night-muted">${season ? `${Math.max(1, Math.ceil((season.toMs - Date.now()) / 86400000))} días restantes` : progress ? `${Math.min(progress.total, mission.target)} / ${mission.target} aportaciones` : 'Consulta los retos del gremio'}</span>
-            </button>
-            <button type="button" onclick="setGuildView('miembros')" class="text-left border border-paper-border dark:border-night-border p-3 hover:border-paper-accent dark:hover:border-night-accent">
-              <span class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Tu semana</span><span class="block word-title text-lg mt-1">${esc(authorName(currentUser.id))}</span>
-              <span class="text-xs text-paper-muted dark:text-night-muted">${Math.round(myStats.week || 0)} XP · ver clasificación</span>
-            </button>
-          </div>
-          ${recent.length ? `<div class="mt-4 pt-3 border-t border-paper-border/60 dark:border-night-border/60">
-            <div class="flex items-center justify-between gap-2"><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Actividad reciente</p><button type="button" onclick="setGuildView('actividad')" class="plain text-xs underline">Ver toda</button></div>
-            <ul class="mt-2 space-y-1.5">${recent.map(event => `<li class="flex items-center gap-2 text-xs"><i class="gi gi-${event.icon} text-paper-accent dark:text-night-accent"></i><span class="flex-1 min-w-0 truncate">${esc(event.text)}</span><span class="text-paper-muted dark:text-night-muted whitespace-nowrap">${esc(daysAgo(event.at))}</span></li>`).join('')}</ul>
-          </div>` : ''}
-        </div>`;
+          <div class="rule"><span class="quote text-xs">Las gestas del gremio</span></div>
+          <h2 class="title-outline text-2xl text-center mt-3">Conquistas</h2>
+          ${fallen || seasonal ? `<ul class="mt-4 divide-y divide-paper-border/50 dark:divide-night-border/50">${fallen}${seasonal}</ul>` : '<p class="quote text-sm text-center mt-4">Aún no hay jefes derrotados. La primera leyenda está por escribirse.</p>'}
+        </div>
+        ${relicsBlock()}`;
     }
 
     function setGuildView(view) {
-      if (!['resumen', 'actividad', 'mazmorra', 'retos', 'miembros'].includes(view)) return;
+      if (!['miembros', 'conquistas', 'actividad'].includes(view)) return;
       guildView = view;
       renderGuild();
     }
@@ -4942,11 +4975,6 @@
     function renderGuild() {
       const panel = document.getElementById('guildPanel');
       if (!currentUser || !guild[currentUser.id]) { panel.innerHTML = ''; return; }
-      const myProfile = profiles[currentUser.id] || {};
-      const form = ['m', 'f', 'n'].includes(myProfile.class_form) ? myProfile.class_form : 'n';
-      const sample = CLASSES[myProfile.class] || CLASSES.mago;
-
-      // La clase, los atributos y los logros propios están en la pestaña Personaje
 
       const people = Object.values(profiles).sort((a, b) => (guild[b.id]?.xp || 0) - (guild[a.id]?.xp || 0));
       const pct = (a, b) => b ? Math.round((a / b) * 100) + ' %' : '—';
@@ -4972,12 +5000,12 @@
             <p class="text-xs text-paper-muted dark:text-night-muted mt-1.5 leading-snug">${esc(s.className || 'Sin clase')} · ${esc(s.title.name)}<br>nivel ${s.level}</p>
             <div class="mt-2.5 h-px bg-paper-border dark:bg-night-border"><div class="h-px bg-paper-accent dark:bg-night-accent" style="width:${s.progress}%; box-shadow:0 0 6px var(--gold)"></div></div>
             ${heartsRow(s)}
+            ${gearRow(p.id)}
           </div>
           <details class="member-more mt-auto pt-3"${dmOpen.has('m' + p.id) ? ' open' : ''} ontoggle="dmToggle('m${esc(p.id)}', this.open)">
           <summary class="cursor-pointer text-center text-xs text-paper-muted dark:text-night-muted">Ver más</summary>
           <div class="text-center">
             <p class="quote text-xs mt-2">${xpLine(s)}</p>
-            ${gearRow(p.id)}
             ${perkLine(p.id, s.cls)}
             ${attrLine(s)}
           </div>
@@ -4998,17 +5026,63 @@
 
       const cards = `<div class="grid ${Object.keys(profiles).length === 1 ? 'grid-cols-1' : 'grid-cols-2'} ${{ 1: '', 2: '', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[cardCols(Object.keys(profiles).length)] || ''} gap-2 sm:gap-3 items-stretch">${members}</div>`;
       const views = {
-        resumen: ['Resumen', () => guildSummaryBlock() + helpLink()],
+        miembros: ['Miembros', () => `
+          <div class="space-y-6">
+            <section class="guild-home-hero frame p-4 sm:p-6">
+              <div class="flex items-center gap-4">
+                <span class="guild-home-mark"><i class="gi gi-tavern-sign text-3xl" aria-hidden="true"></i></span>
+                <div class="min-w-0">
+                  <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">El refugio de las palabras</p>
+                  <h2 class="title-outline text-3xl sm:text-4xl leading-tight">La compañía</h2>
+                  <p class="quote text-sm mt-1">Retratos, equipo y desafíos compartidos.</p>
+                </div>
+                <span class="ml-auto shrink-0 text-center"><span class="word-title text-2xl text-paper-accent dark:text-night-accent">${people.length}</span><span class="block label-caps text-[8px] text-paper-muted dark:text-night-muted">${people.length === 1 ? 'miembro' : 'miembros'}</span></span>
+              </div>
+            </section>
+            <section>
+              <div class="flex items-end justify-between gap-3 mb-3">
+                <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">En una misma mesa</p><h3 class="title-outline text-2xl">El equipo</h3></div>
+                <i class="gi gi-linked-rings text-xl text-paper-accent dark:text-night-accent" aria-hidden="true"></i>
+              </div>
+              ${cards}
+            </section>
+            ${duelsBlock()}
+            ${tradesBlock()}
+          </div>`],
+        conquistas: ['Conquistas', () => guildConquestsBlock()],
         actividad: ['Actividad', () => chronicleBlock() || '<p class="quote text-sm text-center py-8">Todavía no hay actividad reciente.</p>'],
-        mazmorra: ['Mazmorra y temporada', () => seasonBlock() + dungeonPanel()],
-        retos: ['Retos', () => missionBlock() + weeklyBlock() + duelsBlock() + tradesBlock()],
-        miembros: ['Miembros', () => cards]
       };
-      if (!views[guildView]) guildView = 'resumen';
-      const tabs = `<div class="guild-view-tabs" role="group" aria-label="Secciones del gremio">
+      if (!views[guildView]) guildView = 'miembros';
+      const tabs = `<div class="guild-view-tabs guild-view-tabs--guild" role="group" aria-label="Secciones del gremio">
         ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === guildView}" onclick="setGuildView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
       </div>`;
       panel.innerHTML = tabs + views[guildView][1]();
+    }
+
+    function setAdventureView(view) {
+      if (!['mazmorra', 'misiones', 'temporada', 'calendario'].includes(view)) return;
+      adventureView = view;
+      renderAdventure();
+    }
+    function openAdventureTab(view = 'mazmorra') {
+      if (['mazmorra', 'misiones', 'temporada', 'calendario'].includes(view)) adventureView = view;
+      switchTab('adventure');
+    }
+    function renderAdventure() {
+      const panel = document.getElementById('adventurePanel');
+      if (!panel) return;
+      const views = {
+        mazmorra: ['Mazmorra', () => dungeonPanel() || '<p class="quote text-sm text-center py-8">La mazmorra aún no está disponible.</p>'],
+        misiones: ['Misiones', () => missionBlock() + weeklyBlock() || '<p class="quote text-sm text-center py-8">No hay misiones activas.</p>'],
+        temporada: ['Temporada', () => seasonBlock() || '<p class="quote text-sm text-center py-8">La próxima aventura está cerca.</p>'],
+        calendario: ['Calendario', () => '<div id="adventPanel" class="space-y-5 max-w-3xl mx-auto"></div>']
+      };
+      if (!views[adventureView]) adventureView = 'mazmorra';
+      const tabs = `<div class="guild-view-tabs" role="group" aria-label="Secciones de aventuras">
+        ${Object.entries(views).map(([id, [label]]) => `<button type="button" aria-pressed="${id === adventureView}" onclick="setAdventureView('${id}')" class="guild-view-tab">${label}</button>`).join('')}
+      </div>`;
+      panel.innerHTML = tabs + views[adventureView][1]();
+      if (adventureView === 'calendario') renderAdventView();
     }
 
     async function updateMyProfile(changes, okMessage) {
@@ -5101,7 +5175,7 @@
       renderRanks();
       renderDungeonStrip();
       renderGuild();
-      renderAdventView();
+      if (currentTab === 'adventure') renderAdventure();
       renderBag();
       renderCharacter();
       updateStatus();
@@ -6050,19 +6124,49 @@
           <span class="duel-res">${r === 'draw' ? 'empate' : pot ? '+' + pot * 2 + ' oro' : ''}</span></div>`;
       }).join('');
       const people = Object.values(profiles).sort((a, b) => guild[b.id].prestige - guild[a.id].prestige);
-      return `
-        <div class="frame bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-5">
-          ${flourish('Duelos')}
-          <div class="duel-ranks">${people.map((p, i) => { const t = laurelTier(guild[p.id].prestige || 0); return `<div class="duel-rank">
-              <div class="relative">${duelFace(p.id, 'w-14 h-14')}${i === 0 && guild[p.id].prestige ? '<span class="duel-crown" title="Más prestigio">✦</span>' : ''}</div>
-              <span class="duel-rank-n">${esc(p.display_name)}</span>
-              <span class="medal-shield lt-${t} duel-mini-shield"><span class="medal-v">${guild[p.id].prestige}</span></span>
-            </div>`; }).join('')}</div>
-          ${challengeForm()}
-          ${open ? `<div class="space-y-3 mt-5">${open}</div>` : ''}
-          ${done ? `${flourish('Últimos duelos')}<div class="space-y-1.5">${done}</div>` : ''}
-          <p class="text-xs text-paper-muted dark:text-night-muted text-center mt-4">Son ${DUEL.words} palabras, las mismas para las dos: gana quien acierte más y, si empatáis, quien tarde menos. Quien gana se lleva el bote; en empate cada una recupera lo suyo, y si no se juega en ${DUEL.expireDays} días caduca y se devuelve. Ganar da ${DUEL.win} de prestigio, empatar ${DUEL.draw} y perder ${DUEL.lose}; cada ${DUEL.chestEvery}, un cofre de prestigio.</p>
+      const podiumOrder = people.length === 1 ? [0] : people.length === 2 ? [1, 0] : [1, 0, 2];
+      const podium = podiumOrder.filter(i => people[i]).map(i => {
+        const p = people[i], rank = i + 1, prestige = guild[p.id].prestige || 0;
+        const rankName = ['Primer puesto', 'Segundo puesto', 'Tercer puesto'][i];
+        return `<div class="duel-podium-place${p.id === me ? ' is-you' : ''}" data-rank="${rank}">
+          <span class="duel-podium-label">${rank === 1 ? '✦ ' : ''}${rankName}</span>
+          ${duelFace(p.id, 'w-12 h-12 sm:w-14 sm:h-14')}
+          <span class="duel-podium-name">${esc(p.display_name)}${p.id === me ? ' · tú' : ''}</span>
+          <span class="duel-podium-score"><i class="gi gi-laurel-crown" aria-hidden="true"></i>${prestige}<span class="text-[10px] text-paper-muted dark:text-night-muted">prestigio</span></span>
         </div>`;
+      }).join('');
+      const ladder = people.slice(3).map((p, i) => `
+        <li class="duel-ladder-row${p.id === me ? ' is-you' : ''}">
+          <span class="duel-ladder-rank">${i + 4}.</span>${duelFace(p.id, 'w-7 h-7')}
+          <span class="min-w-0 truncate">${esc(p.display_name)}${p.id === me ? ' · tú' : ''}</span>
+          <span class="word-title text-paper-accent dark:text-night-accent">${guild[p.id].prestige || 0} <span class="text-[10px] text-paper-muted dark:text-night-muted">prestigio</span></span>
+        </li>`).join('');
+      return `
+        <section class="frame bg-paper-card dark:bg-night-card border border-paper-accent/40 dark:border-night-accent/30 p-4 sm:p-5">
+          <div class="flex items-center gap-3">
+            <span class="guild-home-mark"><i class="gi gi-crossed-swords text-2xl" aria-hidden="true"></i></span>
+            <div class="min-w-0">
+              <p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Honor y estrategia</p>
+              <h2 class="title-outline text-2xl sm:text-3xl leading-tight">Duelos del gremio</h2>
+              <p class="quote text-sm mt-1">Un reto amistoso, una apuesta y las mismas palabras para ambos.</p>
+            </div>
+          </div>
+          ${open ? `<div class="rule mt-5"><span class="quote text-xs">Retos por resolver</span></div><div class="space-y-3 mt-3">${open}</div>`
+            : '<p class="quote text-sm text-center mt-5">El tablero está en calma. ¿Quién se atreve a lanzar el próximo reto?</p>'}
+          ${challengeForm()}
+          <div class="duel-leaderboard">
+            <div class="flex items-end justify-between gap-3">
+              <div><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted">Laureles del gremio</p><h3 class="title-outline text-2xl">Clasificación</h3></div>
+              <span class="quote text-xs">${people.length} ${people.length === 1 ? 'participante' : 'participantes'}</span>
+            </div>
+            <div class="duel-podium${people.length === 1 ? ' duel-podium--one' : people.length === 2 ? ' duel-podium--two' : ''}">${podium}</div>
+            ${ladder ? `<ol class="duel-ladder" start="4" aria-label="Resto de la clasificación">${ladder}</ol>` : ''}
+          </div>
+          ${done ? `<details class="guild-duel-detail"><summary><i class="gi gi-scroll-unfurled text-lg text-paper-accent dark:text-night-accent"></i>Últimos duelos</summary><div class="space-y-1.5 mt-3">${done}</div></details>` : ''}
+          <details class="guild-duel-detail"><summary><i class="gi gi-book-open text-lg text-paper-accent dark:text-night-accent"></i>Cómo se juega</summary>
+            <p class="text-xs text-paper-muted dark:text-night-muted mt-3">Son ${DUEL.words} palabras, las mismas para las dos: gana quien acierte más y, si empatáis, quien tarde menos. Quien gana se lleva el bote; en empate cada una recupera lo suyo, y si no se juega en ${DUEL.expireDays} días caduca y se devuelve. Ganar da ${DUEL.win} de prestigio, empatar ${DUEL.draw} y perder ${DUEL.lose}; cada ${DUEL.chestEvery}, un cofre de prestigio.</p>
+          </details>
+        </section>`;
     }
 
     function lifeGuard() {
