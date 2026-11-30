@@ -1141,7 +1141,7 @@
     .hs-flourish::after { transform: scaleX(-1); }
     .hs-flourish i { font-style: normal; color: var(--hs-gold); font-size: 0.7rem; }
     .hs-stage { position: relative; height: 28rem; isolation: isolate; }
-    .hs-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #0a0c26 0%, #1a1450 38%, #3a2470 62%, #17102e 100%); background-size: cover; background-position: center; }
+    .hs-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #0d0f16 0%, #090a10 100%); background-size: cover; background-position: center; }
     .hs-stage.has-bg .hs-bg::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 10, 30, 0.3), rgba(8, 10, 30, 0.5) 60%, rgba(8, 10, 30, 0.85)); pointer-events: none; }
     .hs-stage.has-bg .hs-scene { display: none; }
     .hs-scene { position: absolute; inset: 0; }
@@ -5482,8 +5482,7 @@
 
     const HS_CORNER = '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 56 V14 Q4 4 14 4 H56"/><path d="M12 56 V22 Q12 12 22 12 H56" opacity=".6"/><circle cx="14" cy="14" r="4" fill="#E8C877"/><path d="M24 4 q6 8 0 14 M4 24 q8 6 14 0"/></svg>';
     const HS_RUNES = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
-    const HS_SCENE = `<div class="hs-scene"><div class="hs-stars"></div><div class="hs-moon"></div>
-      <svg class="hs-ridge" viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L60 80 L110 110 L170 50 L230 105 L290 70 L350 112 L420 60 L490 108 L560 72 L630 110 L700 78 L800 105 L800 180 L0 180Z" fill="#17112e" opacity=".9"/><path d="M0 150 L90 122 L160 140 L250 108 L340 145 L440 118 L540 142 L650 114 L800 140 L800 180 L0 180Z" fill="#0a0720"/><g fill="#0a0720"><path d="M40 134 h18 v-36 l9 -14 l9 14 v36 h18 v46 h-54z"/><path d="M700 140 h16 v-44 l8 -14 l8 14 v44 h16 v40 h-48z"/></g><g fill="#ffd98a"><rect x="64" y="108" width="4" height="8"/><rect x="722" y="106" width="4" height="8"/></g></svg></div>`;
+    const HS_SCENE = '';
     const HS_CIRCLE = `<div class="hs-circle"><svg viewBox="0 0 400 400" aria-hidden="true">
       <defs><path id="hs-rr" d="M200 200 m-150 0 a150 150 0 1 1 300 0 a150 150 0 1 1 -300 0"/></defs>
       <g fill="none" stroke="#E8C877" stroke-width="2"><circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="120" stroke-width="1.5"/><circle cx="200" cy="200" r="178" stroke-dasharray="3 7" stroke="#C9A24B"/></g>
@@ -5497,8 +5496,7 @@
       <circle cx="100" cy="100" r="77" fill="none" stroke="url(#hs-gg)" stroke-width="3.5"/>
       <circle cx="100" cy="100" r="80.5" fill="none" stroke="#06080F" stroke-width="1.5" opacity=".7"/>
       <g class="hs-spin-m"><text font-size="13" fill="#F3DE9A" font-family="'Segoe UI Symbol','Noto Sans Runic',serif" letter-spacing="5.4"><textPath href="#hs-mr">${HS_RUNES}</textPath></text></g>
-      <g stroke="#06080F" stroke-width="1.2"><circle cx="100" cy="3" r="5.5" fill="#c8232c"/><circle cx="100" cy="197" r="5.5" fill="#c8232c"/><circle cx="3" cy="100" r="5.5" fill="#1d6fd1"/><circle cx="197" cy="100" r="5.5" fill="#1d6fd1"/></g>
-      <g fill="#E8C877"><circle cx="30.8" cy="30.8" r="3"/><circle cx="169.2" cy="30.8" r="3"/><circle cx="30.8" cy="169.2" r="3"/><circle cx="169.2" cy="169.2" r="3"/></g></svg>`;
+            <g fill="#E8C877"><circle cx="30.8" cy="30.8" r="3"/><circle cx="169.2" cy="30.8" r="3"/><circle cx="30.8" cy="169.2" r="3"/><circle cx="169.2" cy="169.2" r="3"/></g></svg>`;
 
     // Ficha de héroe de escritorio: escenario con medallón y equipo, y hoja de personaje debajo
     function heroDesktop(p, s, perks, epithet) {
