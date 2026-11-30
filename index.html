@@ -1127,11 +1127,7 @@
     .character-mobile-prestige { display: none; }
 
     /* ---------- Ficha de héroe (escritorio ≥ 1024 px) ---------- */
-    .hs-desktop { display: none; }
-    @media (min-width: 1024px) {
-      .hs-desktop { display: block; }
-      .hs-legacy, .hs-legacy-attrs { display: none !important; }
-    }
+    .hs-legacy, .hs-legacy-attrs { display: none !important; }
     .hs { --hs-gold: #C9A24B; --hs-hi: #E8C877; --hs-lo: #8A6A22; --hs-ink: #EDE5D0; --hs-leaf: linear-gradient(135deg, #7A5A1C 0%, #E8C877 38%, #A9812F 55%, #F3DE9A 75%, #8A6A22 100%); position: relative; padding: 1.1rem; color: var(--hs-ink); border: 1px solid rgba(201, 162, 75, 0.6);
       background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px), linear-gradient(160deg, #151a2b, #090c16 70%);
       box-shadow: inset 0 0 0 4px #0B0F1A, inset 0 0 0 5px rgba(201, 162, 75, 0.4), 0 14px 40px rgba(0, 0, 0, 0.35); }
@@ -1155,16 +1151,16 @@
     @keyframes hs-pulse { 50% { opacity: 0.55; } }
     .hs-medal { position: absolute; z-index: 3; left: 50%; top: 5%; height: 82%; aspect-ratio: 1; transform: translateX(-50%); --fc: #E8C877; }
     .hs-aura { position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 200, 119, 0.5), rgba(232, 200, 119, 0.12) 55%, transparent 72%); }
-    .hs-ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 5px rgba(232, 200, 119, 0.7)) drop-shadow(0 0 2px #000); }
-    .hs-photo { position: absolute; inset: 4.5%; z-index: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--hs-hi); font-size: 5rem; background: radial-gradient(circle at 50% 35%, #2a2160, #0a0820); box-shadow: 0 0 0 2px #06080F, 0 0 20px var(--fc), inset 0 0 24px rgba(0, 0, 0, 0.55); }
+    .hs-ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 3px rgba(232, 200, 119, 0.6)); }
+    .hs-photo { position: absolute; inset: 4.2%; z-index: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--hs-hi); font-size: 5rem; background: radial-gradient(circle at 50% 35%, #2a2160, #0a0820); box-shadow: 0 0 0 2px #06080F, 0 0 20px var(--fc), inset 0 0 24px rgba(0, 0, 0, 0.55); }
     .hs-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hs-photo.is-empty { border: 2px dashed rgba(232, 200, 119, 0.6); flex-direction: column; gap: 0.5rem; }
     .hs-photo.is-empty > .gi { font-size: 4.2rem; opacity: 0.35; }
     .hs-upload { position: relative; z-index: 4; display: inline-block; padding: 0.4rem 1rem; font: 600 0.72rem 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; color: #F3E7C8; cursor: pointer; border: 1px solid var(--hs-gold); background: linear-gradient(180deg, rgba(201, 162, 75, 0.3), rgba(90, 60, 10, 0.4)); }
     .hs-upload:hover { filter: brightness(1.2); }
     .hs-upload input { display: none; }
-    .hs-change { position: absolute; z-index: 5; left: 50%; bottom: 4%; transform: translateX(-50%); font-size: 0.55rem; padding: 0.15rem 0.6rem; background: rgba(10, 8, 20, 0.88); opacity: 0; transition: opacity 0.2s; }
-    .hs-medal:hover .hs-change, .hs-change:focus-within { opacity: 1; }
+    .hs-actions { position: absolute; z-index: 6; top: 0.8rem; right: 0.8rem; display: flex; gap: 0.5rem; }
+    .hs-actions .hs-upload, .hs-actions .hs-btn { width: auto; margin: 0; padding: 0.35rem 0.7rem; font-size: 0.6rem; background: rgba(10, 8, 20, 0.85); }
     .hs-medal[data-frame="escarcha"] { --fc: #A9D3EC; } .hs-medal[data-frame="acebo"] { --fc: #4C8A5C; } .hs-medal[data-frame="brasas"] { --fc: #E07A45; }
     .hs-medal[data-frame="aurora"] { --fc: #9AEAD4; } .hs-medal[data-frame="eclipse"] { --fc: #C8B2F2; } .hs-medal[data-frame="matices"] { --fc: #C4E4D7; }
     .hs-medal[data-frame="tinta"] { --fc: #CFC6BA; } .hs-medal[data-frame="oro"], .hs-medal[data-frame="estrella"] { --fc: #F3DE9A; }
@@ -1245,6 +1241,24 @@
       .hs-lower { grid-template-columns: 1fr 1fr; } .hs-lower .hs-box:first-child { grid-column: 1 / -1; }
       .hs-hex { width: 4.1rem; height: 4.6rem; } .hs-hex .gi { font-size: 1.45rem; } .hs-hexcol { gap: 1.9rem; } .hs-hexcol.l { left: 1rem; } .hs-hexcol.r { right: 1rem; }
       .hs-nameplate .nm { font-size: 1.7rem; }
+    }
+    @media (max-width: 699px) {
+      .hs { padding: 0.6rem; }
+      .hs-stage { height: auto; display: flex; flex-direction: column; align-items: center; padding: 3.4rem 0.8rem 2.4rem; }
+      .hs-actions { top: 0.7rem; left: 0.7rem; right: 0.7rem; justify-content: center; }
+      .hs-actions .hs-upload, .hs-actions .hs-btn { padding: 0.35rem 0.55rem; font-size: 0.55rem; letter-spacing: 0.08em; }
+      .hs-medal { position: relative; left: auto; top: auto; height: auto; width: min(62vw, 14rem); transform: none; margin: 0.6rem 0 1rem; order: 1; }
+      .hs-nameplate { position: relative; left: auto; bottom: auto; transform: none; width: 100%; max-width: 20rem; order: 2; }
+      .hs-hexcol { position: static; transform: none; flex-direction: row; justify-content: center; gap: 1.1rem; margin-top: 1.4rem; order: 3; }
+      .hs-hexcol.r { margin-top: 2.4rem; }
+      .hs-ab .ab-card { aspect-ratio: 1 / 1; }
+      .hs-hexcol.l, .hs-hexcol.r { left: auto; right: auto; }
+      .hs-hex { width: 3.9rem; height: 4.4rem; }
+      .hs-hexcol .char-slot-wrap { position: static; }
+      .hs-hexcol .slot-picker { position: absolute; top: auto; bottom: 0.8rem; left: 50%; right: auto; transform: translateX(-50%); width: min(92%, 19rem); }
+      .hs-hexcol.l .slot-picker, .hs-hexcol.r .slot-picker { left: 50%; right: auto; }
+      .hs .ab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+      .hs-lower { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { .hs *, .hs *::before, .hs *::after { animation: none !important; } }
 
@@ -4512,17 +4526,16 @@
               const cosmetics = Object.entries(PROFILE_COSMETICS).filter(([, c]) => c.slot === slot.id);
               const owned = profileCosmeticsOwned(currentUser.id, slot.id);
               const current = equippedProfileCosmetic(currentUser.id, slot.id);
-              const dmAll = slot.id === 'plate' && isDM();
-              const ownedCosmetics = cosmetics.filter(([id]) => dmAll || owned.some(item => item.id === id));
+              const ownedCosmetics = cosmetics.filter(([id]) => owned.some(item => item.id === id));
               const lockedCosmetics = slot.id === 'plate' ? [] : cosmetics.filter(([id]) => !owned.some(item => item.id === id));
               const renderChoice = ([id, info], ownedItem) => {
                 return `<div class="flex items-center gap-3 border border-paper-border dark:border-night-border p-3">
                   ${profileCosmeticPreview(slot.id, id)}
                   <span class="flex-1 min-w-0"><span class="block text-sm">${esc(info.name)}</span><span class="block text-[10px] text-paper-muted dark:text-night-muted">${ownedItem ? esc(ownedItem.source === 'adviento' ? 'Del calendario de adviento' : ownedItem.source === 'tienda' ? 'De la tienda' : 'Recompensa especial') : esc(profileCosmeticUnlockText(slot.id, id))}</span></span>
-                  ${ownedItem ? current === id ? '<span class="text-[10px] text-paper-muted dark:text-night-muted">Equipado</span>' : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
+                  ${ownedItem ? current === id ? `<button onclick="equipProfileCosmetic('${slot.id}', '')" class="px-2.5 py-1 rounded-md text-[10px] border border-paper-border dark:border-night-border">Quitar</button>` : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
                 </div>`;
               };
-              const choices = ownedCosmetics.map(entry => renderChoice(entry, owned.find(item => item.id === entry[0]) || { source: 'máster' })).join('');
+              const choices = ownedCosmetics.map(entry => renderChoice(entry, owned.find(item => item.id === entry[0]))).join('');
               const lockedChoices = lockedCosmetics.map(entry => renderChoice(entry, null)).join('');
               return `<section><p class="label-caps text-[9px] text-paper-muted dark:text-night-muted mb-2"><i class="gi gi-${slot.icon} mr-1"></i>${esc(slot.name)}</p>
                 <button type="button" onclick="equipProfileCosmetic('${slot.id}', '')" class="plain text-xs text-paper-muted dark:text-night-muted mb-2"${current ? '' : ' disabled'}>Quitar</button>
@@ -4538,8 +4551,7 @@
     async function equipProfileCosmetic(slot, id) {
       if (!currentUser || !PROFILE_COSMETIC_SLOTS.some(s => s.id === slot) || (id && !profileCosmeticById(slot, id))) return;
       if (!profileCosmeticsReady) { showToast('Ejecuta user_profile_cosmetics.sql en Supabase para guardar cosméticos.'); return; }
-      const dmGrant = Boolean(id) && slot === 'plate' && isDM() && !profileCosmeticsOwned(currentUser.id, slot).some(o => o.id === id);
-      if (id && !dmGrant && !profileCosmeticsOwned(currentUser.id, slot).some(o => o.id === id)) return;
+      if (id && !profileCosmeticsOwned(currentUser.id, slot).some(o => o.id === id)) return;
       const previous = equippedProfileCosmetic(currentUser.id, slot);
       if (previous === id) return;
       if (previous) {
@@ -4547,13 +4559,9 @@
           .eq('user_id', currentUser.id).eq('slot', slot).eq('cosmetic', previous).select('id').single();
         if (clearError) { showToast('No se pudo cambiar el cosmético: ' + clearError.message); return; }
       }
-      let granted = null;
       if (id) {
-        const { data: row, error } = dmGrant
-          ? await sb.from('user_profile_cosmetics').insert({ slot, cosmetic: id, source: 'máster', equipped: true }).select().single()
-          : await sb.from('user_profile_cosmetics').update({ equipped: true })
-            .eq('user_id', currentUser.id).eq('slot', slot).eq('cosmetic', id).select('id').single();
-        granted = row;
+        const { error } = await sb.from('user_profile_cosmetics').update({ equipped: true })
+          .eq('user_id', currentUser.id).eq('slot', slot).eq('cosmetic', id).select('id').single();
         if (error) {
           if (previous) {
             const restore = await sb.from('user_profile_cosmetics').update({ equipped: true })
@@ -4566,7 +4574,6 @@
       }
       userProfileCosmetics = userProfileCosmetics.map(row => row.user_id === currentUser.id && row.slot === slot
         ? { ...row, equipped: row.cosmetic === id } : row);
-      if (dmGrant && granted) userProfileCosmetics.push(granted);
       renderGlossary();
       showToast(id ? `Llevas «${profileCosmeticById(slot, id).name}»` : `Has quitado el ${PROFILE_COSMETIC_SLOTS.find(s => s.id === slot).name.toLowerCase()}`);
     }
@@ -4580,7 +4587,7 @@
           const price = priceFor(item, me);
           const action = !profileCosmeticsReady
             ? '<span class="text-xs text-paper-muted dark:text-night-muted">Migración de cosméticos pendiente</span>'
-            : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
+            : owned ? equipped ? `<button onclick="equipProfileCosmetic('${slot.id}', '')" class="px-2.5 py-1 rounded-md text-[10px] border border-paper-border dark:border-night-border">Quitar</button>`
               : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
             : `<button onclick="buyProfileCosmetic('${slot.id}', '${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
           return `<div class="shop-item shop-item--compact${slot.id === 'plate' ? ' shop-item--background' : ''}">
@@ -5485,8 +5492,8 @@
     const HS_CIRCLE = '';
     const HS_RING = `<svg class="hs-ring" viewBox="0 0 200 200" aria-hidden="true">
       <defs><linearGradient id="hs-gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A22"/><stop offset=".35" stop-color="#F3DE9A"/><stop offset=".6" stop-color="#A9812F"/><stop offset="1" stop-color="#E8C877"/></linearGradient></defs>
-      <circle cx="100" cy="100" r="98.5" fill="none" stroke="url(#hs-gg)" stroke-width="1"/>
-      <circle cx="100" cy="100" r="95" fill="none" stroke="url(#hs-gg)" stroke-width="2"/></svg>`;
+      <circle cx="100" cy="100" r="99" fill="none" stroke="url(#hs-gg)" stroke-width="0.6"/>
+      <circle cx="100" cy="100" r="93.5" fill="none" stroke="url(#hs-gg)" stroke-width="1"/></svg>`;
 
     // Ficha de héroe de escritorio: escenario con medallón y equipo, y hoja de personaje debajo
     function heroDesktop(p, s, perks, epithet) {
@@ -5529,11 +5536,11 @@
               <div class="hs-photo${src ? '' : ' is-empty'}">
                 ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">${effectMark}` : `<i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${upload('', 'Subir foto')}`}
               </div>
-              ${src ? upload('hs-change', 'Cambiar foto') : ''}
             </div>
             <div class="hs-motes" aria-hidden="true">${motes}</div>
             <div class="hs-hexcol l">${hexSlot('pluma', 'left')}${hexSlot('anillo', 'left')}${hexSlot('marcapaginas', 'left')}</div>
             <div class="hs-hexcol r">${hexSlot('amuleto', 'right')}${hexSlot('capa', 'right')}${hexSlot('tintero', 'right')}</div>
+            <div class="hs-actions">${src ? upload('', 'Cambiar foto') : ''}<button type="button" onclick="setCharacterView('aspecto', true)" class="plain hs-btn"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar fondo</button></div>
             <div class="hs-frame"></div>
             <div class="hs-nameplate"><span class="nm">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'ep') || `<span class="ep">${esc(s.title.name)}</span>`}</div>
           </div>
@@ -5565,7 +5572,7 @@
                 <div><dt>Epíteto</dt><dd>${epithet ? esc(epithetText(epithet, p.id)) : '<span class="opacity-60">Ninguno</span>'}</dd></div>
                 ${perks.length ? `<div><dt>Habilidades</dt><dd>${esc(perks.join(', '))}</dd></div>` : ''}
               </dl>
-              <button type="button" onclick="setCharacterView('aspecto', true)" class="plain hs-btn"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar fondo y aspecto</button>
+
             </div>
           </div>
         </div>`;
@@ -9170,6 +9177,13 @@
               <span class="flex-1 min-w-[8rem] text-sm">${esc(item.name)} <span class="block text-xs text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span></span>
               <label class="flex items-center gap-1.5 text-xs"><input type="checkbox" id="profile-cosmetic-sale-${esc(id)}"${item.for_sale !== false ? ' checked' : ''} /> En tienda</label>
               <label class="flex items-center gap-1 text-xs">Oro <input type="number" id="profile-cosmetic-price-${esc(id)}" min="1" max="1000000" step="100" value="${item.price}" class="w-24 px-2 py-1 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm text-right" /></label>
+              ${customProfileCosmeticIds.has(id) ? `<button type="button" onclick="deleteProfileCosmetic('${esc(id)}')" class="${DM_SMALL}">Borrar</button>
+              <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="profile-cosmetic-name-${esc(id)}" maxlength="60" value="${esc(item.name)}" aria-label="Nombre" class="${DM_FIELD}" />
+                <input id="profile-cosmetic-desc-${esc(id)}" maxlength="180" value="${esc(item.description)}" aria-label="Descripción" class="${DM_FIELD}" />
+                <select id="profile-cosmetic-type-${esc(id)}" aria-label="Tipo" class="${DM_FIELD}"><option value="static"${item.type === 'animated' ? '' : ' selected'}>Estático</option><option value="animated"${item.type === 'animated' ? ' selected' : ''}>Animado</option></select>
+                <input type="url" id="profile-cosmetic-img-${esc(id)}" maxlength="2048" value="${esc(item.image_url)}" aria-label="URL de la imagen" class="${DM_FIELD}" />
+              </div>` : ''}
             </li>`).join('')}
           </ul>
           <div class="flex justify-end mt-3"><button onclick="saveProfileCosmeticCatalog()" class="${DM_GOLD}">Guardar cambios de fondos</button></div>` : ''}
@@ -9186,9 +9200,13 @@
           throw new Error(`Revisa el precio de «${item.name}»`);
         }
         const entry = { id, price, for_sale: Boolean(saleInput.checked) };
-        if (customProfileCosmeticIds.has(id)) Object.assign(entry, {
-          name: item.name, description: item.description, type: item.type, image_url: item.image_url
-        });
+        if (customProfileCosmeticIds.has(id)) {
+          const val = key => { const el = document.getElementById('profile-cosmetic-' + key + '-' + id); return el ? el.value : ''; };
+          const name = str(val('name')).slice(0, 60), image_url = safeProfileCosmeticImage(val('img'));
+          if (!name) throw new Error('Ponle nombre a «' + item.name + '»');
+          if (!image_url) throw new Error('La imagen de «' + name + '» debe ser una URL HTTPS');
+          Object.assign(entry, { name, description: str(val('desc')).slice(0, 180), type: val('type') === 'animated' ? 'animated' : 'static', image_url });
+        }
         catalog.push(entry);
       }
       return catalog;
@@ -9227,6 +9245,22 @@
         renderGlossary();
         renderDM();
         showToast(`«${name}» ya está en la tienda`);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function deleteProfileCosmetic(id) {
+      if (!configGuard() || !customProfileCosmeticIds.has(id)) return;
+      const item = PROFILE_COSMETICS[id];
+      if (!confirm('¿Borrar el fondo «' + item.name + '»? Quien lo tenga dejará de verlo.')) return;
+      let next;
+      try { next = readProfileCosmeticCatalogEdits().filter(entry => entry.id !== id); }
+      catch (e) { showToast(e.message); return; }
+      try {
+        await saveConfig('profile_cosmetic_catalog', next);
+        applyProfileCosmeticCatalog(next);
+        renderGlossary();
+        renderDM();
+        showToast('Fondo borrado');
       } catch (e) { showToast(e.message); }
     }
 
