@@ -1152,13 +1152,9 @@
     .hs-floor { position: absolute; z-index: 2; left: 50%; bottom: -6%; width: 62%; height: 34%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(232, 200, 119, 0.4), rgba(142, 124, 255, 0.12) 50%, transparent 72%); filter: blur(6px); pointer-events: none; }
     .hs-circle { position: absolute; z-index: 2; left: 50%; bottom: -14%; width: 58%; transform: translateX(-50%) perspective(800px) rotateX(70deg); pointer-events: none; }
     .hs-circle svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 6px rgba(232, 200, 119, 0.8)); }
-    .hs-spin-a { transform-origin: 200px 200px; animation: hs-spin 70s linear infinite; }
-    .hs-spin-b { transform-origin: 200px 200px; animation: hs-spin 45s linear infinite reverse; }
-    .hs-spin-m { transform-origin: 100px 100px; animation: hs-spin 80s linear infinite; }
-    @keyframes hs-spin { to { transform: rotate(360deg); } }
     @keyframes hs-pulse { 50% { opacity: 0.55; } }
     .hs-medal { position: absolute; z-index: 3; left: 50%; top: 5%; height: 82%; aspect-ratio: 1; transform: translateX(-50%); --fc: #E8C877; }
-    .hs-aura { position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 200, 119, 0.5), rgba(232, 200, 119, 0.12) 55%, transparent 72%); animation: hs-pulse 5s ease-in-out infinite; }
+    .hs-aura { position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 200, 119, 0.5), rgba(232, 200, 119, 0.12) 55%, transparent 72%); }
     .hs-ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 5px rgba(232, 200, 119, 0.7)) drop-shadow(0 0 2px #000); }
     .hs-photo { position: absolute; inset: 11.5%; z-index: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--hs-hi); font-size: 5rem; background: radial-gradient(circle at 50% 35%, #2a2160, #0a0820); box-shadow: 0 0 0 2px #06080F, 0 0 20px var(--fc), inset 0 0 24px rgba(0, 0, 0, 0.55); }
     .hs-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1176,11 +1172,7 @@
     .hs-motes { position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
     .hs-motes i { position: absolute; bottom: -6px; border-radius: 50%; background: radial-gradient(circle, #fff6d6, rgba(232, 200, 119, 0.9) 40%, transparent 70%); animation: hs-rise linear infinite; opacity: 0; }
     @keyframes hs-rise { 10% { opacity: 0.9; } 90% { opacity: 0.5; } to { transform: translate(var(--dx), -26rem); opacity: 0; } }
-    .hs-frame { position: absolute; z-index: 6; inset: 0; pointer-events: none; border: 2px solid var(--hs-gold); box-shadow: inset 0 0 0 4px rgba(6, 8, 15, 0.92), inset 0 0 0 5px rgba(201, 162, 75, 0.55), inset 0 0 30px rgba(0, 0, 0, 0.5); }
-    .hs-corner { position: absolute; z-index: 7; width: 3.4rem; height: 3.4rem; pointer-events: none; color: var(--hs-hi); filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8)); }
-    .hs-corner.tl { left: -4px; top: -4px; } .hs-corner.tr { right: -4px; top: -4px; transform: scaleX(-1); }
-    .hs-corner.bl { left: -4px; bottom: -4px; transform: scaleY(-1); } .hs-corner.br { right: -4px; bottom: -4px; transform: scale(-1); }
-    .hs-runes { position: absolute; z-index: 7; top: 0.35rem; left: 4rem; right: 4rem; text-align: center; font: 0.8rem 'Segoe UI Symbol', 'Noto Sans Runic', serif; letter-spacing: 1.1em; color: var(--hs-hi); opacity: 0.8; text-shadow: 0 0 5px rgba(201, 162, 75, 0.7); pointer-events: none; white-space: nowrap; overflow: hidden; }
+    .hs-frame { position: absolute; z-index: 6; inset: 0; pointer-events: none; border: 1px solid var(--hs-gold); box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45); }
     .hs-hexcol { position: absolute; z-index: 8; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2.1rem; }
     .hs-hexcol.l { left: 1.4rem; } .hs-hexcol.r { right: 1.4rem; }
     .hs-hexcol .char-slot-wrap { z-index: 8; } .hs-hexcol .char-slot-wrap.is-picker-open { z-index: 40; }
@@ -1205,8 +1197,8 @@
     .hs-hex.is-open { filter: brightness(1.25); }
     .hs-hex:focus-visible { outline: 2px solid var(--hs-hi); }
     .hs-hex-tag { position: absolute; left: 50%; bottom: -1.15rem; transform: translateX(-50%); font: 0.55rem 'Cinzel', serif; letter-spacing: 0.12em; color: #CFC6B4; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 8px #000; pointer-events: none; }
-    .hs-nameplate { position: absolute; z-index: 9; left: 50%; bottom: 1rem; transform: translateX(-50%); width: 24rem; max-width: 60%; text-align: center; padding: 0.4rem 1rem 0.5rem; background: linear-gradient(180deg, rgba(34, 26, 14, 0.94), rgba(12, 9, 6, 0.96)); border: 1px solid var(--hs-gold); box-shadow: inset 0 0 0 3px rgba(6, 8, 15, 0.9), inset 0 0 0 4px rgba(201, 162, 75, 0.5); clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
-    .hs-nameplate .nm { display: block; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.9rem; line-height: 1.05; color: var(--hs-hi); text-shadow: 0 2px 0 #000; }
+    .hs-nameplate { position: absolute; z-index: 9; left: 50%; bottom: 1rem; transform: translateX(-50%); width: 24rem; max-width: 60%; text-align: center; padding: 0.45rem 1rem 0.55rem; background: rgba(10, 8, 6, 0.82); border: 1px solid rgba(201, 162, 75, 0.7); border-radius: 3px; }
+    .hs-nameplate .nm { display: block; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.7rem; line-height: 1.1; color: var(--hs-hi); text-shadow: 0 1px 0 #000; }
     .hs-nameplate .ep { display: block; margin: 0; font: italic 0.88rem 'Fondamento', cursive; color: #E3C987; }
     .hs-nameplate .profile-epithet-line { justify-content: center; }
     .hs .ab-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.8rem; max-width: 46rem; }
@@ -5480,23 +5472,13 @@
         </div>${charSlot === key ? slotPanel(key) : ''}</div>`;
     }
 
-    const HS_CORNER = '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 56 V14 Q4 4 14 4 H56"/><path d="M12 56 V22 Q12 12 22 12 H56" opacity=".6"/><circle cx="14" cy="14" r="4" fill="#E8C877"/><path d="M24 4 q6 8 0 14 M4 24 q8 6 14 0"/></svg>';
-    const HS_RUNES = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
     const HS_SCENE = '';
-    const HS_CIRCLE = `<div class="hs-circle"><svg viewBox="0 0 400 400" aria-hidden="true">
-      <defs><path id="hs-rr" d="M200 200 m-150 0 a150 150 0 1 1 300 0 a150 150 0 1 1 -300 0"/></defs>
-      <g fill="none" stroke="#E8C877" stroke-width="2"><circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="120" stroke-width="1.5"/><circle cx="200" cy="200" r="178" stroke-dasharray="3 7" stroke="#C9A24B"/></g>
-      <g class="hs-spin-a"><text font-size="27" fill="#F3DE9A" font-family="'Segoe UI Symbol','Noto Sans Runic',serif" letter-spacing="9"><textPath href="#hs-rr">${HS_RUNES} ᚠᚢᚦᚨᚱᚲᚷᚹ</textPath></text></g>
-      <g class="hs-spin-b" fill="none" stroke="#C9A24B" stroke-width="2.5"><polygon points="200,92 293,254 107,254"/><polygon points="200,308 107,146 293,146"/></g>
-    </svg></div>`;
+    const HS_CIRCLE = '';
     const HS_RING = `<svg class="hs-ring" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><path id="hs-mr" d="M100 100 m-89 0 a89 89 0 1 1 178 0 a89 89 0 1 1 -178 0"/>
-        <linearGradient id="hs-gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A22"/><stop offset=".35" stop-color="#F3DE9A"/><stop offset=".6" stop-color="#A9812F"/><stop offset="1" stop-color="#E8C877"/></linearGradient></defs>
+      <defs><linearGradient id="hs-gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A22"/><stop offset=".35" stop-color="#F3DE9A"/><stop offset=".6" stop-color="#A9812F"/><stop offset="1" stop-color="#E8C877"/></linearGradient></defs>
       <circle cx="100" cy="100" r="97.5" fill="none" stroke="url(#hs-gg)" stroke-width="4"/>
       <circle cx="100" cy="100" r="77" fill="none" stroke="url(#hs-gg)" stroke-width="3.5"/>
-      <circle cx="100" cy="100" r="80.5" fill="none" stroke="#06080F" stroke-width="1.5" opacity=".7"/>
-      <g class="hs-spin-m"><text font-size="13" fill="#F3DE9A" font-family="'Segoe UI Symbol','Noto Sans Runic',serif" letter-spacing="5.4"><textPath href="#hs-mr">${HS_RUNES}</textPath></text></g>
-            <g fill="#E8C877"><circle cx="30.8" cy="30.8" r="3"/><circle cx="169.2" cy="30.8" r="3"/><circle cx="30.8" cy="169.2" r="3"/><circle cx="169.2" cy="169.2" r="3"/></g></svg>`;
+      <circle cx="100" cy="100" r="80.5" fill="none" stroke="#06080F" stroke-width="1.5" opacity=".7"/></svg>`;
 
     // Ficha de héroe de escritorio: escenario con medallón y equipo, y hoja de personaje debajo
     function heroDesktop(p, s, perks, epithet) {
@@ -5544,9 +5526,7 @@
             <div class="hs-motes" aria-hidden="true">${motes}</div>
             <div class="hs-hexcol l">${hexSlot('pluma', 'left')}${hexSlot('anillo', 'left')}${hexSlot('marcapaginas', 'left')}</div>
             <div class="hs-hexcol r">${hexSlot('amuleto', 'right')}${hexSlot('capa', 'right')}${hexSlot('tintero', 'right')}</div>
-            <div class="hs-runes" aria-hidden="true">${HS_RUNES.split('').join(' ')}</div>
             <div class="hs-frame"></div>
-            ${['tl', 'tr', 'bl', 'br'].map(c => `<span class="hs-corner ${c}">${HS_CORNER}</span>`).join('')}
             <div class="hs-nameplate"><span class="nm">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'ep') || `<span class="ep">${esc(s.title.name)}</span>`}</div>
           </div>
           ${stats}
