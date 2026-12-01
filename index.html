@@ -1126,6 +1126,142 @@
     }
     .character-mobile-prestige { display: none; }
 
+    /* ---------- Ficha de héroe (escritorio ≥ 1024 px) ---------- */
+    .hs-legacy, .hs-legacy-attrs { display: none !important; }
+    .hs { --hs-gold: #C9A24B; --hs-hi: #E8C877; --hs-lo: #8A6A22; --hs-ink: #EDE5D0; --hs-leaf: linear-gradient(135deg, #7A5A1C 0%, #E8C877 38%, #A9812F 55%, #F3DE9A 75%, #8A6A22 100%); position: relative; padding: 1.1rem; color: var(--hs-ink); border: 1px solid rgba(201, 162, 75, 0.6);
+      background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px), linear-gradient(160deg, #151a2b, #090c16 70%);
+      box-shadow: inset 0 0 0 4px #0B0F1A, inset 0 0 0 5px rgba(201, 162, 75, 0.4), 0 14px 40px rgba(0, 0, 0, 0.35); }
+    .hs *, .hs *::before, .hs *::after { box-sizing: border-box; }
+    .hs-flourish { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin: 1.2rem 0 0.8rem; font: 600 0.78rem 'Cinzel', serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hs-hi); }
+    .hs-flourish::before, .hs-flourish::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--hs-gold)); }
+    .hs-flourish::after { transform: scaleX(-1); }
+    .hs-flourish i { font-style: normal; color: var(--hs-gold); font-size: 0.7rem; }
+    .hs-stage { position: relative; height: 28rem; isolation: isolate; }
+    .hs-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #0d0f16 0%, #090a10 100%); background-size: cover; background-position: center; }
+    .hs-stage.has-bg .hs-bg::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 10, 30, 0.3), rgba(8, 10, 30, 0.5) 60%, rgba(8, 10, 30, 0.85)); pointer-events: none; }
+    .hs-stage.has-bg .hs-scene { display: none; }
+    .hs-scene { position: absolute; inset: 0; }
+    .hs-moon { position: absolute; left: 12%; top: 14%; width: 5rem; height: 5rem; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffbe9, #f1e3b4 55%, #c9ac6a); box-shadow: 0 0 36px 10px rgba(240, 215, 150, 0.35), 0 0 100px 30px rgba(201, 162, 75, 0.18); }
+    .hs-stars { position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 12% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 10%, #fff, transparent), radial-gradient(1.5px 1.5px at 78% 16%, #fff, transparent), radial-gradient(1px 1px at 88% 34%, #fff, transparent), radial-gradient(1px 1px at 20% 42%, #fff, transparent), radial-gradient(1.5px 1.5px at 66% 8%, #fff, transparent), radial-gradient(1px 1px at 52% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 12%, #fff, transparent), radial-gradient(1px 1px at 40% 24%, #fff, transparent), radial-gradient(1px 1px at 72% 40%, #fff, transparent); animation: hs-twinkle 5s ease-in-out infinite; }
+    @keyframes hs-twinkle { 50% { opacity: 0.55; } }
+    .hs-ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
+    .hs-floor { position: absolute; z-index: 2; left: 50%; bottom: -6%; width: 62%; height: 34%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(232, 200, 119, 0.4), rgba(142, 124, 255, 0.12) 50%, transparent 72%); filter: blur(6px); pointer-events: none; }
+    .hs-circle { position: absolute; z-index: 2; left: 50%; bottom: -14%; width: 58%; transform: translateX(-50%) perspective(800px) rotateX(70deg); pointer-events: none; }
+    .hs-circle svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 6px rgba(232, 200, 119, 0.8)); }
+    @keyframes hs-pulse { 50% { opacity: 0.55; } }
+    .hs-medal { position: absolute; z-index: 3; left: 50%; top: 5%; height: 82%; aspect-ratio: 1; transform: translateX(-50%); --fc: #E8C877; }
+    .hs-aura { position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 200, 119, 0.5), rgba(232, 200, 119, 0.12) 55%, transparent 72%); }
+    .hs-ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 3px rgba(232, 200, 119, 0.6)); }
+    .hs-photo { position: absolute; inset: 4.2%; z-index: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--hs-hi); font-size: 5rem; background: radial-gradient(circle at 50% 35%, #2a2160, #0a0820); box-shadow: 0 0 0 2px #06080F, 0 0 20px var(--fc), inset 0 0 24px rgba(0, 0, 0, 0.55); }
+    .hs-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hs-photo.is-empty { border: 2px dashed rgba(232, 200, 119, 0.6); flex-direction: column; gap: 0.5rem; }
+    .hs-photo.is-empty > .gi { font-size: 4.2rem; opacity: 0.35; }
+    .hs-upload { position: relative; z-index: 4; display: inline-block; padding: 0.4rem 1rem; font: 600 0.72rem 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; color: #F3E7C8; cursor: pointer; border: 1px solid var(--hs-gold); background: linear-gradient(180deg, rgba(201, 162, 75, 0.3), rgba(90, 60, 10, 0.4)); }
+    .hs-upload:hover { filter: brightness(1.2); }
+    .hs-upload input { display: none; }
+    .hs-actions { position: absolute; z-index: 6; top: 0.8rem; right: 0.8rem; display: flex; gap: 0.5rem; }
+    .hs-actions .hs-upload, .hs-actions .hs-btn { width: auto; margin: 0; padding: 0.35rem 0.7rem; font-size: 0.6rem; background: rgba(10, 8, 20, 0.85); }
+    .hs-medal[data-frame="escarcha"] { --fc: #A9D3EC; } .hs-medal[data-frame="acebo"] { --fc: #4C8A5C; } .hs-medal[data-frame="brasas"] { --fc: #E07A45; }
+    .hs-medal[data-frame="aurora"] { --fc: #9AEAD4; } .hs-medal[data-frame="eclipse"] { --fc: #C8B2F2; } .hs-medal[data-frame="matices"] { --fc: #C4E4D7; }
+    .hs-medal[data-frame="tinta"] { --fc: #CFC6BA; } .hs-medal[data-frame="oro"], .hs-medal[data-frame="estrella"] { --fc: #F3DE9A; }
+    .hs-medal .profile-effect { border-radius: 50%; }
+    .hs-motes { position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+    .hs-motes i { position: absolute; bottom: -6px; border-radius: 50%; background: radial-gradient(circle, #fff6d6, rgba(232, 200, 119, 0.9) 40%, transparent 70%); animation: hs-rise linear infinite; opacity: 0; }
+    @keyframes hs-rise { 10% { opacity: 0.9; } 90% { opacity: 0.5; } to { transform: translate(var(--dx), -26rem); opacity: 0; } }
+    .hs-frame { position: absolute; z-index: 6; inset: 0; pointer-events: none; border: 1px solid var(--hs-gold); box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45); }
+    .hs-hexcol { position: absolute; z-index: 8; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2.1rem; }
+    .hs-hexcol.l { left: 1.4rem; } .hs-hexcol.r { right: 1.4rem; }
+    .hs-hexcol .char-slot-wrap { z-index: 8; } .hs-hexcol .char-slot-wrap.is-picker-open { z-index: 40; }
+    .hs-hexcol .slot-picker { bottom: auto; top: 50%; transform: translateY(-50%); width: 17rem; }
+    .hs-hexcol.l .slot-picker { left: calc(100% + 0.6rem); right: auto; } .hs-hexcol.r .slot-picker { right: calc(100% + 0.6rem); left: auto; }
+    .hs-hex-wrap { position: relative; --c: #8A6A22; }
+    .hs-hex-wrap.r-raro { --c: #5F8FC9; filter: drop-shadow(0 0 6px #5F8FC9); }
+    .hs-hex-wrap.r-épico { --c: #A070D0; filter: drop-shadow(0 0 7px #A070D0); }
+    .hs-hex-wrap.r-legendario { --c: #E8B54A; filter: drop-shadow(0 0 9px #E8B54A); animation: hs-aura 3.5s ease-in-out infinite; }
+    @keyframes hs-aura { 50% { filter: drop-shadow(0 0 3px #E8B54A); } }
+    .hs-hex { position: relative; width: 4.6rem; height: 5.2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; color: inherit; background: var(--c); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+    .hs-hex::before { content: ''; position: absolute; inset: 2.5px; clip-path: inherit; background: radial-gradient(circle at 50% 35%, #2a2118, #0d0a08 78%); }
+    .hs-hex::after { content: ''; position: absolute; inset: 6px; clip-path: inherit; box-shadow: inset 0 0 0 1px rgba(232, 200, 119, 0.25); }
+    .hs-hex > * { position: relative; z-index: 1; }
+    .hs-hex .gi { font-size: 1.7rem; color: var(--hs-hi); filter: drop-shadow(0 0 4px rgba(232, 200, 119, 0.6)); }
+    .hs-hex-art { display: flex; height: 1.8rem; align-items: center; justify-content: center; }
+    .hs-hex-art > img, .hs-hex-art > span { max-width: 1.8rem; max-height: 1.8rem; }
+    .hs-hex .nm { font: 600 0.48rem/1.1 'Cinzel', serif; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hs-ink); margin-top: 0.15rem; max-width: 3.4rem; max-height: 2.2em; overflow: hidden; white-space: normal; }
+    .hs-ab-note button { padding: 0; border: 0; background: none; color: var(--hs-hi); text-decoration: underline; cursor: pointer; font: inherit; }
+    .hs-hex.is-empty .gi { opacity: 0.3; filter: none; color: #b9a67a; } .hs-hex.is-empty .nm { color: #7d7458; }
+    .hs-hex.is-locked { cursor: default; } .hs-hex.is-locked .gi { font-size: 1.1rem; color: #7d7458; filter: none; }
+    .hs-hex.is-open { filter: brightness(1.25); }
+    .hs-hex:focus-visible { outline: 2px solid var(--hs-hi); }
+    .hs-hex-tag { position: absolute; left: 50%; bottom: -1.15rem; transform: translateX(-50%); font: 0.55rem 'Cinzel', serif; letter-spacing: 0.12em; color: #CFC6B4; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 8px #000; pointer-events: none; }
+    .hs-nameplate { position: absolute; z-index: 9; left: 50%; bottom: 1rem; transform: translateX(-50%); width: 24rem; max-width: 60%; text-align: center; padding: 0.45rem 1rem 0.55rem; background: rgba(10, 8, 6, 0.82); border: 1px solid rgba(201, 162, 75, 0.7); border-radius: 3px; }
+    .hs-nameplate .nm { display: block; font-family: 'LexiumDisplay', 'Grenze Gotisch', serif; font-size: 1.7rem; line-height: 1.1; color: var(--hs-hi); text-shadow: 0 1px 0 #000; }
+    .hs-nameplate .ep { display: block; margin: 0; font: italic 0.88rem 'Fondamento', cursive; color: #E3C987; }
+    .hs-nameplate .profile-epithet-line { justify-content: center; }
+    .hs .ab-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.8rem; max-width: 46rem; }
+    .hs-ab { text-align: center; }
+    .hs-ab .ab-card { max-width: none; aspect-ratio: 5 / 6; padding-top: 0.5rem; justify-content: flex-start; background: var(--hs-leaf) !important; clip-path: polygon(14% 0, 86% 0, 100% 12%, 100% 88%, 86% 100%, 14% 100%, 0 88%, 0 12%); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+    .hs-ab .ab-card::before { inset: 2px; background: linear-gradient(180deg, #1a150d, #0b0907); }
+    .hs-ab .ab-abbr { font: 0.66rem 'Cinzel', serif; letter-spacing: 0.16em; color: var(--hs-gold); }
+    .hs-ab .ab-val { font: 2.6rem/1 'LexiumDisplay', 'Grenze Gotisch', serif; margin-top: 0.1rem; color: #F3E7C8; text-shadow: 0 2px 0 #000; }
+    .hs-ab .ab-mod { position: absolute; bottom: 0.45rem; left: 50%; transform: translateX(-50%); max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 0.58rem 'Cinzel', serif; padding: 0.05rem 0.4rem; border: 1px solid var(--hs-gold); background: #0E0B07; color: var(--hs-hi); }
+    .hs-ab .ab-mod.is-zero { opacity: 0.45; }
+    .hs-ab-name { margin-top: 0.35rem; font: italic 0.8rem 'EB Garamond', serif; color: #9AA0B4; }
+    .hs-ab-plus { display: block; width: 1.5rem; height: 1.5rem; margin: 0.3rem auto 0; line-height: 1; border: 1px solid var(--hs-gold); background: rgba(201, 162, 75, 0.18); color: var(--hs-hi); font-weight: 700; cursor: pointer; }
+    .hs-ab-plus:hover { background: rgba(201, 162, 75, 0.4); }
+    .hs-ab-note { margin: 0.7rem 0 0; text-align: center; font: italic 0.85rem 'EB Garamond', serif; color: #9AA0B4; }
+    .hs-ab-note strong { color: var(--hs-hi); font-style: normal; }
+    .hs-lower { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1rem; margin-top: 1.1rem; }
+    .hs-box { position: relative; padding: 0.9rem 1rem 1rem; border: 1px solid rgba(201, 162, 75, 0.5); background: linear-gradient(160deg, rgba(30, 24, 14, 0.55), rgba(9, 11, 20, 0.9)); box-shadow: inset 0 0 0 3px #0B0F1A, inset 0 0 0 4px rgba(201, 162, 75, 0.22); }
+    .hs-box h4 { margin: 0 0 0.8rem; text-align: center; font: 600 0.7rem 'Cinzel', serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hs-hi); }
+    .hs-bar { position: relative; height: 1.55rem; padding: 3px; background: var(--hs-leaf); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%); }
+    .hs-bar-in { position: relative; height: 100%; background: #0a0706; overflow: hidden; clip-path: inherit; box-shadow: inset 0 2px 4px #000; }
+    .hs-bar-fill { position: absolute; inset: 0 auto 0 0; }
+    .hs-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 45%, rgba(0, 0, 0, 0.3)); }
+    .hs-bar.hp .hs-bar-fill { background: linear-gradient(90deg, #6e0f14, #c8232c); box-shadow: 0 0 10px rgba(200, 35, 44, 0.6); }
+    .hs-bar.xp .hs-bar-fill { background: linear-gradient(90deg, #8A6A22, #E8C877); box-shadow: 0 0 10px rgba(232, 200, 119, 0.5); }
+    .hs-bar-tx { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; font: 600 0.72rem 'Cinzel', serif; letter-spacing: 0.1em; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+    .hs-bl { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin: 0.55rem 0 0.2rem; font: 0.62rem 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hs-gold); }
+    .hs-bl:first-of-type { margin-top: 0; }
+    .hs-bl span:last-child { color: #CFC6B4; font: italic 0.8rem 'EB Garamond', serif; letter-spacing: 0; text-transform: none; }
+    .hs-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; justify-content: center; }
+    .hs-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem; font: 0.62rem 'Cinzel', serif; letter-spacing: 0.08em; text-transform: uppercase; color: #E8D596; border: 1px solid rgba(201, 162, 75, 0.5); background: linear-gradient(135deg, rgba(201, 162, 75, 0.14), rgba(201, 162, 75, 0.02)); }
+    .hs-life-note { margin: 0.6rem 0 0; text-align: center; font-size: 0.8rem; color: #CFC6B4; }
+    .hs-treasure { display: flex; flex-direction: column; gap: 0.5rem; }
+    .hs-tr { display: flex; align-items: center; gap: 0.7rem; padding: 0.35rem 0.6rem; border: 1px solid rgba(201, 162, 75, 0.35); background: linear-gradient(90deg, rgba(201, 162, 75, 0.12), rgba(0, 0, 0, 0.25)); }
+    .hs-tr > .gi { font-size: 1.7rem; flex: none; color: var(--hs-hi); filter: drop-shadow(0 0 4px rgba(232, 200, 119, 0.5)); }
+    .hs-tr.is-life > .gi { color: #D8353D; filter: drop-shadow(0 0 4px rgba(200, 35, 44, 0.6)); }
+    .hs-tr .l { flex: 1; font: 0.62rem 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; color: #CFC6B4; }
+    .hs-tr .v { font: 1.7rem/1 'LexiumDisplay', 'Grenze Gotisch', serif; color: var(--hs-hi); text-shadow: 0 2px 0 #000; }
+    .hs-list { margin: 0; font-size: 0.98rem; }
+    .hs-list > div { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.22rem 0; border-bottom: 1px dotted rgba(201, 162, 75, 0.3); }
+    .hs-list dt { color: #9AA0B4; } .hs-list dd { margin: 0; text-align: right; color: var(--hs-ink); }
+    .hs-btn { display: block; width: 100%; margin-top: 0.9rem; padding: 0.5rem; font: 600 0.68rem 'Cinzel', serif; letter-spacing: 0.12em; text-transform: uppercase; color: #F3E7C8; cursor: pointer; border: 1px solid var(--hs-gold); background: linear-gradient(180deg, rgba(201, 162, 75, 0.3), rgba(90, 60, 10, 0.35)); box-shadow: inset 0 0 0 2px rgba(6, 8, 15, 0.6); }
+    .hs-btn:hover { filter: brightness(1.15); }
+    @media (max-width: 1100px) {
+      .hs-lower { grid-template-columns: 1fr 1fr; } .hs-lower .hs-box:first-child { grid-column: 1 / -1; }
+      .hs-hex { width: 4.1rem; height: 4.6rem; } .hs-hex .gi { font-size: 1.45rem; } .hs-hexcol { gap: 1.9rem; } .hs-hexcol.l { left: 1rem; } .hs-hexcol.r { right: 1rem; }
+      .hs-nameplate .nm { font-size: 1.7rem; }
+    }
+    @media (max-width: 699px) {
+      .hs { padding: 0.6rem; }
+      .hs-stage { height: auto; display: flex; flex-direction: column; align-items: center; padding: 3.4rem 0.8rem 2.4rem; }
+      .hs-actions { top: 0.7rem; left: 0.7rem; right: 0.7rem; justify-content: center; }
+      .hs-actions .hs-upload, .hs-actions .hs-btn { padding: 0.35rem 0.55rem; font-size: 0.55rem; letter-spacing: 0.08em; }
+      .hs-medal { position: relative; left: auto; top: auto; height: auto; width: min(62vw, 14rem); transform: none; margin: 0.6rem 0 1rem; order: 1; }
+      .hs-nameplate { position: relative; left: auto; bottom: auto; transform: none; width: 100%; max-width: 20rem; order: 2; }
+      .hs-hexcol { position: static; transform: none; flex-direction: row; justify-content: center; gap: 1.1rem; margin-top: 1.4rem; order: 3; }
+      .hs-hexcol.r { margin-top: 2.4rem; }
+      .hs-ab .ab-card { aspect-ratio: 1 / 1; }
+      .hs-hexcol.l, .hs-hexcol.r { left: auto; right: auto; }
+      .hs-hex { width: 3.9rem; height: 4.4rem; }
+      .hs-hexcol .char-slot-wrap { position: static; }
+      .hs-hexcol .slot-picker { position: absolute; top: auto; bottom: 0.8rem; left: 50%; right: auto; transform: translateX(-50%); width: min(92%, 19rem); }
+      .hs-hexcol.l .slot-picker, .hs-hexcol.r .slot-picker { left: 50%; right: auto; }
+      .hs .ab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+      .hs-lower { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hs *, .hs *::before, .hs *::after { animation: none !important; } }
+
     .app-header-actions { min-width: 0; }
     .app-brand { min-width: 0; }
     .app-brand-mark { width: 2rem; height: 2rem; flex: none; object-fit: contain; }
@@ -1168,6 +1304,36 @@
       .shop-feature-art .bag-cell { width: 4.2rem; height: 4.2rem; }
       .shop-feature-copy { padding: 0.8rem; }
       .shop-feature-copy .shop-item-name { font-size: 1.2rem; }
+    }
+
+    /* ===== Escritorio y tablet: más aire y tamaño; el móvil (<640px) queda intacto ===== */
+    @media screen and (min-width: 768px) {
+      html { font-size: 17.5px; }
+      header .app-header-bar.px-4, header nav.app-nav.px-4, header #rpgHud, main.px-4 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      main.py-6 { padding-top: 2rem; padding-bottom: 3rem; }
+      header nav.app-nav { gap: 1.75rem; }
+      header nav button[id^="tab-"]:not(.plain) { font-size: 0.8rem !important; }
+      label { font-size: 0.95rem !important; }
+      .label-caps { font-size: 0.88rem !important; }
+      input, textarea, select { font-size: 1rem !important; }
+      .app-header-actions button:not(#btnAddWord) { padding: 0.55rem !important; }
+      .app-brand-mark { width: 2.4rem; height: 2.4rem; }
+    }
+    @media screen and (min-width: 1024px) {
+      html { font-size: 19px; }
+      header .max-w-5xl, body > main.max-w-5xl, header #rpgHud.max-w-5xl { max-width: 76rem; }
+      header .app-header-bar.px-4, header nav.app-nav.px-4, header #rpgHud, main.px-4 { padding-left: 2rem; padding-right: 2rem; }
+      main.py-6 { padding-top: 2.5rem; padding-bottom: 4rem; }
+      #view-reverse { max-width: 48rem; }
+      #view-review { max-width: 44rem; }
+      .tome-book { max-width: 64rem !important; }
+      .bag-detail { max-width: 56rem; }
+      .shop-feature-copy .shop-item-description { font-size: 0.95rem; }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+    }
+    @media screen and (min-width: 1536px) {
+      html { font-size: 20.5px; }
+      header .max-w-5xl, body > main.max-w-5xl, header #rpgHud.max-w-5xl { max-width: 88rem; }
     }
   </style>
 </head>
@@ -3677,7 +3843,7 @@
       const src = safeImage(p.avatar_url);
       const label = esc(stats.className || 'Sin clase');
       const sf = equippedFrame(p.id);
-      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const look = ` ${sf ? 'sf sf-' + sf : 'frame-' + frameTier(stats)}${big ? ' portrait-xl' : ''}`;
       const crown = '';
@@ -3711,7 +3877,7 @@
     function bigPortrait(p, stats) {
       const src = safeImage(p.avatar_url);
       const sf = equippedFrame(p.id);
-      const effectId = equippedProfileCosmetic(p.id, 'companion'), effect = profileCosmeticById('companion', effectId);
+      const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       return `<div class="big-portrait${sf ? ' sf sf-' + sf : ''}" title="${esc(stats.className || 'Sin clase')}">
           ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">` : `<i class="gi gi-${emblem(stats)}"></i>`}${effectMark}
@@ -4353,6 +4519,8 @@
         .filter(row => { const key = row.slot + ':' + row.cosmetic; if (seen.has(key)) return false; seen.add(key); return true; })
         .map(row => ({ id: row.cosmetic, slot: row.slot, source: row.source, equipped: Boolean(row.equipped), row }));
     }
+    // Efectos de retrato (companion) y sellos de epíteto: ocultos salvo que el máster los active (game_config 'ui_flags'). No borra nada.
+    const profileEffectsOn = () => Boolean(configRows.ui_flags && configRows.ui_flags.profileEffects === true);
     function equippedProfileCosmetic(userId, slot) {
       const row = userProfileCosmetics.find(c => c.user_id === userId && c.slot === slot && c.equipped && profileCosmeticById(slot, c.cosmetic));
       return row ? row.cosmetic : '';
@@ -4380,7 +4548,7 @@
       return `<span class="profile-cosmetic-preview profile-cosmetic-${slot} profile-cosmetic-${id}${imageClass}"${imageStyle} aria-hidden="true">${icon}</span>`;
     }
     function profileEpithetMarkup(userId, className = 'quote text-sm') {
-      const epithet = equippedEpithet(userId), sealId = equippedProfileCosmetic(userId, 'seal');
+      const epithet = equippedEpithet(userId), sealId = profileEffectsOn() ? equippedProfileCosmetic(userId, 'seal') : '';
       if (!epithet && !sealId) return '';
       const seal = profileCosmeticById('seal', sealId);
       return `<p class="${className} profile-epithet-line">${seal ? `<span class="profile-seal profile-seal-${sealId}" title="${esc(seal.name)}"><i class="gi gi-${seal.icon}" aria-hidden="true"></i></span>` : ''}${epithet ? `<span>${esc(epithetText(epithet, userId))}</span>` : ''}</p>`;
@@ -4481,7 +4649,7 @@
                 return `<div class="flex items-center gap-3 border border-paper-border dark:border-night-border p-3">
                   ${profileCosmeticPreview(slot.id, id)}
                   <span class="flex-1 min-w-0"><span class="block text-sm">${esc(info.name)}</span><span class="block text-[10px] text-paper-muted dark:text-night-muted">${ownedItem ? esc(ownedItem.source === 'adviento' ? 'Del calendario de adviento' : ownedItem.source === 'tienda' ? 'De la tienda' : 'Recompensa especial') : esc(profileCosmeticUnlockText(slot.id, id))}</span></span>
-                  ${ownedItem ? current === id ? '<span class="text-[10px] text-paper-muted dark:text-night-muted">Equipado</span>' : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
+                  ${ownedItem ? current === id ? `<button onclick="equipProfileCosmetic('${slot.id}', '')" class="px-2.5 py-1 rounded-md text-[10px] border border-paper-border dark:border-night-border">Quitar</button>` : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>` : '<span class="text-[10px] text-paper-muted dark:text-night-muted">Por ganar</span>'}
                 </div>`;
               };
               const choices = ownedCosmetics.map(entry => renderChoice(entry, owned.find(item => item.id === entry[0]))).join('');
@@ -4536,7 +4704,7 @@
           const price = priceFor(item, me);
           const action = !profileCosmeticsReady
             ? '<span class="text-xs text-paper-muted dark:text-night-muted">Migración de cosméticos pendiente</span>'
-            : owned ? equipped ? '<span class="text-xs text-paper-muted dark:text-night-muted">Equipado</span>'
+            : owned ? equipped ? `<button onclick="equipProfileCosmetic('${slot.id}', '')" class="px-2.5 py-1 rounded-md text-[10px] border border-paper-border dark:border-night-border">Quitar</button>`
               : `<button onclick="equipProfileCosmetic('${slot.id}', '${id}')" class="px-2.5 py-1 rounded-md text-[10px] bg-paper-ink text-paper-light dark:bg-night-accent dark:text-night-bg">Equipar</button>`
             : `<button onclick="buyProfileCosmetic('${slot.id}', '${id}')" class="btn-gold btn-sm"${me.gold >= price ? '' : ' disabled'}>Comprar · ${price.toLocaleString('es')} de oro</button>`;
           return `<div class="shop-item shop-item--compact${slot.id === 'plate' ? ' shop-item--background' : ''}">
@@ -5419,6 +5587,113 @@
     }
 
     function pickSlot(key) { charSlot = charSlot === key ? null : key; renderCharacter(); }
+
+    // Casilla hexagonal de la ficha de escritorio (misma lógica que slotBox)
+    function hexSlot(key, side) {
+      const me = currentUser ? guild[currentUser.id] : null;
+      const tag = `<span class="hs-hex-tag">${esc(SLOT_SHORT_NAMES[key])}</span>`;
+      if (!slotOpen(key, me)) return `<div class="hs-hex-wrap"><div class="hs-hex is-locked" title="${esc(SLOTS[key])}: se abre en el nivel ${SLOT_LEVELS[key]}"><i class="gi gi-${SLOT_ICONS[key]}" aria-hidden="true"></i><span class="nm">Nv. ${SLOT_LEVELS[key]}</span></div>${tag}</div>`;
+      const u = myItems().find(x => x.equipped && itemsById[x.item_id].slot === key);
+      const it = uItem(u);
+      const label = esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'));
+      return `<div class="char-slot-wrap char-slot-wrap--${side}${charSlot === key ? ' is-picker-open' : ''}">
+        <div class="hs-hex-wrap${it ? ' r-' + esc(it.rarity) : ''}">
+          <button type="button" onclick="pickSlot('${key}')" class="plain hs-hex${it ? '' : ' is-empty'}${charSlot === key ? ' is-open' : ''}" title="${label}" aria-label="${label}" aria-pressed="${charSlot === key}">
+            <span class="hs-hex-art">${it ? art(it.image, it.icon, 'w-9 h-9', 'text-3xl', (RARITY[it.rarity] || RARITY['común']).color) : `<i class="gi gi-${SLOT_ICONS[key]}"></i>`}</span>
+            <span class="nm">${it ? esc(it.name) : 'Vacío'}</span>
+          </button>${tag}
+        </div>${charSlot === key ? slotPanel(key) : ''}</div>`;
+    }
+
+    const HS_SCENE = '';
+    const HS_CIRCLE = '';
+    const HS_RING = `<svg class="hs-ring" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="hs-gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A22"/><stop offset=".35" stop-color="#F3DE9A"/><stop offset=".6" stop-color="#A9812F"/><stop offset="1" stop-color="#E8C877"/></linearGradient></defs>
+      <circle cx="100" cy="100" r="99" fill="none" stroke="url(#hs-gg)" stroke-width="0.6"/>
+      <circle cx="100" cy="100" r="93.5" fill="none" stroke="url(#hs-gg)" stroke-width="1"/></svg>`;
+
+    // Ficha de héroe de escritorio: escenario con medallón y equipo, y hoja de personaje debajo
+    function heroDesktop(p, s, perks, epithet) {
+      const src = safeImage(p.avatar_url);
+      const sf = equippedFrame(p.id);
+      const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
+      const hasBg = Boolean(equippedProfileCosmetic(p.id, 'plate'));
+      const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
+      const upload = (cls, text) => `<label class="hs-upload ${cls}">${text}<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="changeAvatar(event)"></label>`;
+      const motes = Array.from({ length: 22 }, () => `<i style="left:${(10 + Math.random() * 80).toFixed(0)}%;width:${(2 + Math.random() * 3.5).toFixed(1)}px;height:${(2 + Math.random() * 3.5).toFixed(1)}px;--dx:${((Math.random() - 0.5) * 60).toFixed(0)}px;animation-duration:${(6 + Math.random() * 8).toFixed(1)}s;animation-delay:-${(Math.random() * 12).toFixed(1)}s"></i>`).join('');
+      const me = attrsReady ? s : null;
+      const left = me ? me.attrBudget - me.attrSpent : 0;
+      const hearts = lifeReady && s.life ? s.life.hearts : null;
+      const heart = hearts === null ? '' : `<div class="hs-bl"><span>Puntos de vida</span><span>${hearts} de ${LIFE.hearts} corazones${s.life.shield ? ' · poción activa' : ''}</span></div>
+        <div class="hs-bar hp" title="${hearts} de ${LIFE.hearts} corazones"><div class="hs-bar-in"><div class="hs-bar-fill" style="width:${Math.max(0, Math.min(100, hearts / LIFE.hearts * 100))}%"></div><div class="hs-bar-tx">${hearts} / ${LIFE.hearts}</div></div></div>
+        ${s.life.resting ? '<p class="hs-life-note"><i class="gi gi-night-sleep"></i> En reposo</p>' : ''}`;
+      const stats = me ? `
+        <div class="hs-flourish"><i>❖</i>Puntuaciones de atributo<i>❖</i></div>
+        <div class="ab-grid">
+          ${ATTRS.map(a => { const n = s.attrs[a.key] || 0; return `<div class="hs-ab">
+            <div class="ab-card" title="${esc(a.name + '. Cada punto: ' + attrText(a, 1))}">
+              <span class="ab-abbr">${a.name.slice(0, 3).toUpperCase().replace('Á', 'A')}</span>
+              <span class="ab-val">${n}</span>
+              <span class="ab-mod${n ? '' : ' is-zero'}">${n ? esc(attrShort(a, n)) : '—'}</span>
+            </div>
+            <div class="hs-ab-name">${esc(a.name)}</div>
+            ${left > 0 ? `<button type="button" onclick="setAttr('${a.key}', 1)" class="plain hs-ab-plus" aria-label="Poner un punto en ${esc(a.name)}">+</button>` : ''}
+          </div>`; }).join('')}
+        </div>
+        <p class="hs-ab-note">${left > 0 ? `<strong>Te ${left === 1 ? 'queda un punto' : 'quedan ' + left + ' puntos'}</strong> por repartir. ` : ''}Cada nivel a partir del 2 te da ${ATTR.perLevel === 1 ? 'un punto' : ATTR.perLevel + ' puntos'}; una vez puestos no se quitan.${s.attrSpent ? ` <button type="button" onclick="resetAttrs()" class="plain underline">Recolocar puntos · ${ATTR.respec} de oro</button>` : ''}</p>` : '';
+      return `
+        <div class="hs">
+          <div class="hs-stage${hasBg ? ' has-bg' : ''}">
+            <div class="hs-bg ${profilePlateClass(p.id)}" ${profilePlateStyle(p.id)}>${HS_SCENE}</div>
+            <div class="hs-floor"></div>
+            ${HS_CIRCLE}
+            <div class="hs-medal"${sf ? ` data-frame="${esc(sf)}"` : ''} title="${esc(s.className || 'Sin clase')}">
+              <div class="hs-aura"></div>
+              ${HS_RING}
+              <div class="hs-photo${src ? '' : ' is-empty'}">
+                ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">${effectMark}` : `<i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${upload('', 'Subir foto')}`}
+              </div>
+            </div>
+            <div class="hs-motes" aria-hidden="true">${motes}</div>
+            <div class="hs-hexcol l">${hexSlot('pluma', 'left')}${hexSlot('anillo', 'left')}${hexSlot('marcapaginas', 'left')}</div>
+            <div class="hs-hexcol r">${hexSlot('amuleto', 'right')}${hexSlot('capa', 'right')}${hexSlot('tintero', 'right')}</div>
+            <div class="hs-actions">${src ? upload('', 'Cambiar foto') : ''}<button type="button" onclick="setCharacterView('aspecto', true)" class="plain hs-btn"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar fondo</button></div>
+            <div class="hs-frame"></div>
+            <div class="hs-nameplate"><span class="nm">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'ep') || `<span class="ep">${esc(s.title.name)}</span>`}</div>
+          </div>
+          ${stats}
+          <div class="hs-lower">
+            <div class="hs-box">
+              <h4>Vitalidad y experiencia</h4>
+              <div class="hs-badges">
+                <span class="hs-badge"><i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${esc(s.className || 'Sin clase')}</span>
+                <span class="hs-badge"><i class="gi gi-laurel-crown" aria-hidden="true"></i>Nivel ${s.level}</span>
+              </div>
+              ${heart}
+              <div class="hs-bl"><span>Experiencia</span><span>${xpLine(s)}</span></div>
+              <div class="hs-bar xp"><div class="hs-bar-in"><div class="hs-bar-fill" style="width:${Math.max(0, Math.min(100, s.progress))}%"></div><div class="hs-bar-tx">${Math.round(s.progress)} %</div></div></div>
+            </div>
+            <div class="hs-box">
+              <h4>Tesoro y renombre</h4>
+              <div class="hs-treasure">
+                <div class="hs-tr"><i class="gi gi-two-coins" aria-hidden="true"></i><span class="l">Oro</span><span class="v">${s.gold.toLocaleString('es')}</span></div>
+                <div class="hs-tr" title="${laurelTier(s.prestige || 0) ? 'Laurel de ' + LAUREL_NAMES[laurelTier(s.prestige || 0)] : 'Sin laurel todavía'}"><i class="gi gi-laurel-crown" aria-hidden="true"></i><span class="l">Prestigio</span><span class="v">${s.prestige}</span></div>
+                ${hearts === null ? '' : `<div class="hs-tr is-life"><i class="gi gi-hearts" aria-hidden="true"></i><span class="l">Vidas</span><span class="v">${hearts}</span></div>`}
+              </div>
+            </div>
+            <div class="hs-box">
+              <h4>Ficha</h4>
+              <dl class="hs-list">
+                <div><dt>Clase</dt><dd>${esc(s.className || 'Sin clase')}</dd></div>
+                <div><dt>Título</dt><dd>${esc(s.title.name)}</dd></div>
+                <div><dt>Epíteto</dt><dd>${epithet ? esc(epithetText(epithet, p.id)) : '<span class="opacity-60">Ninguno</span>'}</dd></div>
+                ${perks.length ? `<div><dt>Habilidades</dt><dd>${esc(perks.join(', '))}</dd></div>` : ''}
+              </dl>
+
+            </div>
+          </div>
+        </div>`;
+    }
     function openSlotInventory(key) {
       if (!SLOTS[key]) return;
       charSlot = null;
@@ -5512,7 +5787,7 @@
         </div>`;
       const epi = epiReady ? `<div class="${box}">${epithetChooser().replace('<div class="rule mt-6">', '<div class="rule">')}</div>` : '';
       const views = {
-        ficha: ['Ficha', () => attrsBlock() + classChooser()],
+        ficha: ['Ficha', () => `<div class="hs-legacy-attrs">${attrsBlock()}</div>` + classChooser()],
         aspecto: ['Aspecto', () => `<div id="characterAppearanceContent" class="space-y-4">${epi}${frameChooser()}${profileCosmeticChooser()}</div>`],
         progreso: ['Progreso', () => achievementsLegend()]
       };
@@ -5522,7 +5797,7 @@
         { id: 'aspecto', label: 'Aspecto', hint: 'Cosméticos y epíteto', icon: 'cape', action: "setCharacterView('aspecto')" },
         { id: 'progreso', label: 'Progreso', hint: 'Logros y metas', icon: 'trophy-cup', action: "setCharacterView('progreso')" }
       ], characterView, 'Secciones del personaje');
-      panel.innerHTML = `<div class="space-y-4">${hero}${tabs}${views[characterView][1]()}</div>`;
+      panel.innerHTML = `<div class="space-y-4"><div class="hs-legacy">${hero}</div><div class="hs-desktop">${heroDesktop(p, s, perks, epithet)}</div>${tabs}${views[characterView][1]()}</div>`;
     }
 
     function setCharacterView(view, scrollToOptions = false) {
@@ -8069,6 +8344,7 @@
       profiles[data.id] = data;
       renderAvatarSetting();
       renderGlossary();
+      renderCharacter();
       showToast(url ? 'Foto de perfil actualizada' : 'Foto de perfil quitada');
     }
 
@@ -8153,7 +8429,7 @@
       const sections = {
         mazmorra: ['Mazmorra', () => monsters()],
         objetos: ['Objetos y tienda', () => dmObjectsBlock()],
-        jugadoras: ['Jugadoras', () => dmNoticeBlock() + dmPlayersBlock() + dmGuildBlock()],
+        jugadoras: ['Jugadoras', () => dmNoticeBlock() + dmEffectsBlock() + dmPlayersBlock() + dmGuildBlock()],
         reglas: ['Reglas', () => dmMissionBlock() + dmLevelsBlock() + dmEventsBlock() + dmRulesBlock()],
         clases: ['Clases', () => dmClassesBlock() + dmTitlesBlock()],
         logros: ['Logros y epítetos', () => dmEpithetsBlock() + dmAchievementsBlock()],
@@ -8336,6 +8612,27 @@
             <button onclick="saveNotice()" class="${DM_GOLD}">Publicar aviso</button>
           </div>
         </div>`;
+    }
+
+    function dmEffectsBlock() {
+      if (!configReady) return '';
+      const on = profileEffectsOn();
+      return `
+        <div class="${DM_BOX}">
+          <h2 class="title-outline text-3xl">Efectos de perfil</h2>
+          <p class="text-xs text-paper-muted dark:text-night-muted mt-1">Efectos de retrato y sellos de epíteto: ahora están ${on ? 'activados' : 'desactivados'} para todo el gremio. No se borra nada de lo comprado ni equipado.</p>
+          <div class="flex justify-end mt-3"><button onclick="saveProfileEffects(${!on})" class="${DM_GOLD}">${on ? 'Desactivar efectos' : 'Activar efectos'}</button></div>
+        </div>`;
+    }
+    async function saveProfileEffects(on) {
+      if (!configGuard()) return;
+      try {
+        await saveConfig('ui_flags', { ...(configRows.ui_flags || {}), profileEffects: Boolean(on) });
+        renderGlossary();
+        renderCharacter();
+        renderDM();
+        showToast(on ? 'Efectos de perfil activados' : 'Efectos de perfil desactivados');
+      } catch (e) { showToast(e.message); }
     }
 
     async function saveNotice(clear = false) {
@@ -8830,7 +9127,7 @@
       configRows[key] = value;
       dmLog('Cambió ' + (CONFIG_LABELS[key] || key), key, before);
     }
-    const CONFIG_LABELS = { seasons: 'las temporadas', mission: 'la misión secundaria', collections: 'las colecciones', sets: 'los conjuntos', epithets: 'los epítetos', levels: 'los niveles', notice: 'el aviso al gremio', events: 'los eventos', rules: 'las reglas', classes: 'las clases y habilidades', titles: 'los títulos', achievements: 'los logros', featured: 'el objeto de la semana', profile_cosmetic_catalog: 'la tienda de fondos' };
+    const CONFIG_LABELS = { seasons: 'las temporadas', mission: 'la misión secundaria', collections: 'las colecciones', sets: 'los conjuntos', epithets: 'los epítetos', levels: 'los niveles', notice: 'el aviso al gremio', events: 'los eventos', rules: 'las reglas', classes: 'las clases y habilidades', titles: 'los títulos', achievements: 'los logros', featured: 'el objeto de la semana', ui_flags: 'los efectos de perfil', profile_cosmetic_catalog: 'la tienda de fondos' };
 
     // Apunta una acción del máster. Si fue un cambio de configuración guarda lo que había, para poder deshacerlo.
     async function dmLog(action, key = null, before = null) {
@@ -8999,6 +9296,13 @@
               <span class="flex-1 min-w-[8rem] text-sm">${esc(item.name)} <span class="block text-xs text-paper-muted dark:text-night-muted">${item.type === 'animated' ? 'Animado' : 'Estático'}</span></span>
               <label class="flex items-center gap-1.5 text-xs"><input type="checkbox" id="profile-cosmetic-sale-${esc(id)}"${item.for_sale !== false ? ' checked' : ''} /> En tienda</label>
               <label class="flex items-center gap-1 text-xs">Oro <input type="number" id="profile-cosmetic-price-${esc(id)}" min="1" max="1000000" step="100" value="${item.price}" class="w-24 px-2 py-1 rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border text-sm text-right" /></label>
+              ${customProfileCosmeticIds.has(id) ? `<button type="button" onclick="deleteProfileCosmetic('${esc(id)}')" class="${DM_SMALL}">Borrar</button>
+              <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="profile-cosmetic-name-${esc(id)}" maxlength="60" value="${esc(item.name)}" aria-label="Nombre" class="${DM_FIELD}" />
+                <input id="profile-cosmetic-desc-${esc(id)}" maxlength="180" value="${esc(item.description)}" aria-label="Descripción" class="${DM_FIELD}" />
+                <select id="profile-cosmetic-type-${esc(id)}" aria-label="Tipo" class="${DM_FIELD}"><option value="static"${item.type === 'animated' ? '' : ' selected'}>Estático</option><option value="animated"${item.type === 'animated' ? ' selected' : ''}>Animado</option></select>
+                <input type="url" id="profile-cosmetic-img-${esc(id)}" maxlength="2048" value="${esc(item.image_url)}" aria-label="URL de la imagen" class="${DM_FIELD}" />
+              </div>` : ''}
             </li>`).join('')}
           </ul>
           <div class="flex justify-end mt-3"><button onclick="saveProfileCosmeticCatalog()" class="${DM_GOLD}">Guardar cambios de fondos</button></div>` : ''}
@@ -9015,9 +9319,13 @@
           throw new Error(`Revisa el precio de «${item.name}»`);
         }
         const entry = { id, price, for_sale: Boolean(saleInput.checked) };
-        if (customProfileCosmeticIds.has(id)) Object.assign(entry, {
-          name: item.name, description: item.description, type: item.type, image_url: item.image_url
-        });
+        if (customProfileCosmeticIds.has(id)) {
+          const val = key => { const el = document.getElementById('profile-cosmetic-' + key + '-' + id); return el ? el.value : ''; };
+          const name = str(val('name')).slice(0, 60), image_url = safeProfileCosmeticImage(val('img'));
+          if (!name) throw new Error('Ponle nombre a «' + item.name + '»');
+          if (!image_url) throw new Error('La imagen de «' + name + '» debe ser una URL HTTPS');
+          Object.assign(entry, { name, description: str(val('desc')).slice(0, 180), type: val('type') === 'animated' ? 'animated' : 'static', image_url });
+        }
         catalog.push(entry);
       }
       return catalog;
@@ -9056,6 +9364,22 @@
         renderGlossary();
         renderDM();
         showToast(`«${name}» ya está en la tienda`);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function deleteProfileCosmetic(id) {
+      if (!configGuard() || !customProfileCosmeticIds.has(id)) return;
+      const item = PROFILE_COSMETICS[id];
+      if (!confirm('¿Borrar el fondo «' + item.name + '»? Quien lo tenga dejará de verlo.')) return;
+      let next;
+      try { next = readProfileCosmeticCatalogEdits().filter(entry => entry.id !== id); }
+      catch (e) { showToast(e.message); return; }
+      try {
+        await saveConfig('profile_cosmetic_catalog', next);
+        applyProfileCosmeticCatalog(next);
+        renderGlossary();
+        renderDM();
+        showToast('Fondo borrado');
       } catch (e) { showToast(e.message); }
     }
 
