@@ -1152,6 +1152,7 @@
     .hs-medal .profile-effect { border-radius: 50%; }
     .hs-frame { position: absolute; z-index: 6; inset: 0; pointer-events: none; border: 1px solid var(--line); }
     .hs-hexcol { position: absolute; z-index: 8; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2.1rem; }
+    .hs-hexcol.is-picker-open { z-index: 40; }
     .hs-hexcol.l { left: 1.4rem; } .hs-hexcol.r { right: 1.4rem; }
     .hs-hexcol .char-slot-wrap { z-index: 8; } .hs-hexcol .char-slot-wrap.is-picker-open { z-index: 40; }
     .hs-hexcol .slot-picker { bottom: auto; top: 50%; transform: translateY(-50%); width: 17rem; }
@@ -5592,6 +5593,8 @@
       const sf = equippedFrame(p.id);
       const effectId = profileEffectsOn() ? equippedProfileCosmetic(p.id, 'companion') : '', effect = profileCosmeticById('companion', effectId);
       const hasBg = Boolean(equippedProfileCosmetic(p.id, 'plate'));
+      const leftPickerOpen = ['pluma', 'anillo', 'marcapaginas'].includes(charSlot);
+      const rightPickerOpen = ['amuleto', 'capa', 'tintero'].includes(charSlot);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const upload = (cls, text) => `<label class="hs-upload ${cls}">${text}<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="changeAvatar(event)"></label>`;
       const me = attrsReady ? s : null;
@@ -5623,8 +5626,8 @@
                 ${src ? `<img src="${esc(src)}" alt="Retrato de ${esc(p.display_name)}" onload="if(this.naturalWidth<=160)this.style.imageRendering='pixelated'">${effectMark}` : `<i class="gi gi-${emblem(s)}" aria-hidden="true"></i>${upload('', 'Subir foto')}`}
               </div>
             </div>
-            <div class="hs-hexcol l">${hexSlot('pluma', 'left')}${hexSlot('anillo', 'left')}${hexSlot('marcapaginas', 'left')}</div>
-            <div class="hs-hexcol r">${hexSlot('amuleto', 'right')}${hexSlot('capa', 'right')}${hexSlot('tintero', 'right')}</div>
+            <div class="hs-hexcol l${leftPickerOpen ? ' is-picker-open' : ''}">${hexSlot('pluma', 'left')}${hexSlot('anillo', 'left')}${hexSlot('marcapaginas', 'left')}</div>
+            <div class="hs-hexcol r${rightPickerOpen ? ' is-picker-open' : ''}">${hexSlot('amuleto', 'right')}${hexSlot('capa', 'right')}${hexSlot('tintero', 'right')}</div>
             <div class="hs-actions">${src ? upload('', 'Cambiar foto') : ''}<button type="button" onclick="setCharacterView('aspecto', true)" class="plain hs-btn"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar fondo</button></div>
             <div class="hs-frame"></div>
             <div class="hs-nameplate"><span class="nm">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'ep') || `<span class="ep">${esc(s.title.name)}</span>`}</div>
