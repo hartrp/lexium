@@ -1144,8 +1144,13 @@
     .hs-upload { position: relative; z-index: 4; display: inline-block; padding: 0.4rem 1rem; font: 600 0.72rem 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hs-ink); cursor: pointer; border: 1px solid var(--line); background: var(--cell); }
     .hs-upload:hover { border-color: var(--hs-gold); }
     .hs-upload input { display: none; }
-    .hs-actions { position: absolute; z-index: 6; top: 0.8rem; right: 0.8rem; display: flex; gap: 0.5rem; }
-    .hs-actions .hs-upload, .hs-actions .hs-btn { width: auto; margin: 0; padding: 0.35rem 0.7rem; font-size: 0.6rem; background: var(--cell); }
+    .hs-actions { position: absolute; z-index: 12; top: 0.8rem; right: 0.8rem; display: flex; gap: 0.45rem; opacity: 0; transform: translateY(-0.2rem); pointer-events: none; transition: opacity 0.16s ease, transform 0.16s ease; }
+    .hs-stage:hover .hs-actions, .hs-stage:focus-within .hs-actions { opacity: 1; transform: none; pointer-events: auto; }
+    .hs-actions .hs-upload, .hs-actions .hs-btn { position: relative; display: inline-flex; width: 2.2rem; height: 2.2rem; align-items: center; justify-content: center; margin: 0; padding: 0; font-size: 1rem; letter-spacing: 0; color: var(--hs-ink); background: var(--cell); }
+    .hs-actions .hs-upload input { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .hs-actions .hs-upload:focus-within, .hs-actions .hs-btn:focus-visible { outline: 2px solid var(--hs-gold); outline-offset: 2px; }
+    .hs-actions .hs-upload svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    @media (hover: none), (pointer: coarse) { .hs-actions { opacity: 1; transform: none; pointer-events: auto; } }
     .hs-medal[data-frame="escarcha"] { --fc: #A9D3EC; } .hs-medal[data-frame="acebo"] { --fc: #4C8A5C; } .hs-medal[data-frame="brasas"] { --fc: #E07A45; }
     .hs-medal[data-frame="aurora"] { --fc: #9AEAD4; } .hs-medal[data-frame="eclipse"] { --fc: #C8B2F2; } .hs-medal[data-frame="matices"] { --fc: #C4E4D7; }
     .hs-medal[data-frame="tinta"] { --fc: #CFC6BA; } .hs-medal[data-frame="oro"], .hs-medal[data-frame="estrella"] { --fc: #F3DE9A; }
@@ -1227,8 +1232,8 @@
     @media (max-width: 699px) {
       .hs { padding: 0.6rem; }
       .hs-stage { height: auto; display: flex; flex-direction: column; align-items: center; padding: 3.4rem 0.8rem 2.4rem; }
-      .hs-actions { top: 0.7rem; left: 0.7rem; right: 0.7rem; justify-content: center; }
-      .hs-actions .hs-upload, .hs-actions .hs-btn { padding: 0.35rem 0.55rem; font-size: 0.55rem; letter-spacing: 0.08em; }
+      .hs-actions { top: 0.7rem; left: auto; right: 0.7rem; justify-content: flex-end; }
+      .hs-actions .hs-upload, .hs-actions .hs-btn { width: 2.2rem; height: 2.2rem; padding: 0; font-size: 1rem; letter-spacing: 0; }
       .hs-medal { position: relative; left: auto; top: auto; height: auto; width: min(62vw, 14rem); transform: none; margin: 0.6rem 0 1rem; order: 1; }
       .hs-nameplate { position: relative; left: auto; bottom: auto; transform: none; width: 100%; max-width: 20rem; order: 2; }
       .hs-hexcol { position: static; transform: none; flex-direction: row; justify-content: center; gap: 1.1rem; margin-top: 1.4rem; order: 3; }
@@ -5561,7 +5566,7 @@
       const color = it ? (RARITY[it.rarity] || RARITY['común']).color : '';
       const side = ['amuleto', 'capa', 'tintero'].includes(key) ? 'right' : 'left';
       return `<div class="char-slot-wrap char-slot-wrap--${side}${charSlot === key ? ' is-picker-open' : ''}">
-        <button type="button" onclick="pickSlot('${key}')" class="plain gslot${it ? ' is-full' : ''}${charSlot === key ? ' is-open' : ''}" style="${it ? '--r:' + color : ''}" title="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-label="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-pressed="${charSlot === key}">
+        <button type="button" data-char-slot="${key}" onclick="pickSlot('${key}')" class="plain gslot${it ? ' is-full' : ''}${charSlot === key ? ' is-open' : ''}" style="${it ? '--r:' + color : ''}" title="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-label="${esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'))}" aria-pressed="${charSlot === key}">
           <span class="gslot-label">${esc(SLOT_SHORT_NAMES[key])}</span>
           <span class="gslot-art">${it ? art(it.image, it.icon, 'w-9 h-9', 'text-3xl', color) : `<i class="gi gi-${SLOT_ICONS[key]} text-2xl opacity-25"></i>`}</span>
           <span class="gslot-name">${it ? esc(it.name) : 'Vacío'}</span>
@@ -5569,6 +5574,22 @@
     }
 
     function pickSlot(key) { charSlot = charSlot === key ? null : key; renderCharacter(); }
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !charSlot) return;
+      const key = charSlot;
+      charSlot = null;
+      renderCharacter();
+      Array.from(document.querySelectorAll(`[data-char-slot="${key}"]`))
+        .find(trigger => trigger.getClientRects().length)?.focus();
+    });
+    document.addEventListener('click', event => {
+      if (!charSlot || event.composedPath().some(node => node instanceof Element && node.matches('.slot-picker, .char-slot-wrap'))) return;
+      setTimeout(() => {
+        if (!charSlot) return;
+        charSlot = null;
+        renderCharacter();
+      }, 0);
+    });
 
     // Casilla hexagonal de la ficha de escritorio (misma lógica que slotBox)
     function hexSlot(key, side) {
@@ -5580,7 +5601,7 @@
       const label = esc(SLOTS[key] + (it ? ': ' + it.name : ': vacío'));
       return `<div class="char-slot-wrap char-slot-wrap--${side}${charSlot === key ? ' is-picker-open' : ''}">
         <div class="hs-hex-wrap${it ? ' r-' + esc(it.rarity) : ''}">
-          <button type="button" onclick="pickSlot('${key}')" class="plain hs-hex${it ? ' has-item' : ' is-empty'}${charSlot === key ? ' is-open' : ''}" title="${label}" aria-label="${label}" aria-pressed="${charSlot === key}">
+          <button type="button" data-char-slot="${key}" onclick="pickSlot('${key}')" class="plain hs-hex${it ? ' has-item' : ' is-empty'}${charSlot === key ? ' is-open' : ''}" title="${label}" aria-label="${label}" aria-pressed="${charSlot === key}">
             <span class="hs-hex-art">${it ? art(it.image, it.icon, 'w-9 h-9', 'text-3xl', (RARITY[it.rarity] || RARITY['común']).color) : `<i class="gi gi-${SLOT_ICONS[key]}"></i>`}</span>
             <span class="nm">${it ? esc(it.name) : 'Vacío'}</span>
           </button>${tag}
@@ -5597,6 +5618,10 @@
       const rightPickerOpen = ['amuleto', 'capa', 'tintero'].includes(charSlot);
       const effectMark = effect ? `<span class="profile-effect profile-effect-${effectId}" aria-hidden="true"></span>` : '';
       const upload = (cls, text) => `<label class="hs-upload ${cls}">${text}<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="changeAvatar(event)"></label>`;
+      const photoAction = `<label class="hs-upload hs-action-icon" title="Cambiar foto" aria-label="Cambiar foto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg>
+        <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="Cambiar foto de perfil" onchange="changeAvatar(event)">
+      </label>`;
       const me = attrsReady ? s : null;
       const left = me ? me.attrBudget - me.attrSpent : 0;
       const hearts = lifeReady && s.life ? s.life.hearts : null;
@@ -5628,7 +5653,10 @@
             </div>
             <div class="hs-hexcol l${leftPickerOpen ? ' is-picker-open' : ''}">${hexSlot('pluma', 'left')}${hexSlot('anillo', 'left')}${hexSlot('marcapaginas', 'left')}</div>
             <div class="hs-hexcol r${rightPickerOpen ? ' is-picker-open' : ''}">${hexSlot('amuleto', 'right')}${hexSlot('capa', 'right')}${hexSlot('tintero', 'right')}</div>
-            <div class="hs-actions">${src ? upload('', 'Cambiar foto') : ''}<button type="button" onclick="setCharacterView('aspecto', true)" class="plain hs-btn"><i class="gi gi-cape" aria-hidden="true"></i> Cambiar fondo</button></div>
+            <div class="hs-actions" role="group" aria-label="Editar ficha">
+              ${src ? photoAction : ''}
+              <button type="button" onclick="setCharacterView('aspecto', true)" class="plain hs-btn" title="Cambiar fondo" aria-label="Cambiar fondo"><i class="gi gi-cape" aria-hidden="true"></i></button>
+            </div>
             <div class="hs-frame"></div>
             <div class="hs-nameplate"><span class="nm">${esc(p.display_name)}</span>${profileEpithetMarkup(p.id, 'ep') || `<span class="ep">${esc(s.title.name)}</span>`}</div>
           </div>
